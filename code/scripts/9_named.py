@@ -1,4 +1,4 @@
-"""Named properties (Section 6.3, Figure 1):   python scripts/10_named.py
+"""Named properties (Section 6.3, Figure 1):   python scripts/9_named.py
 -> tables/ade_named.npz:  "names";  "best": for every layer how many of its features are most correlated with every property;  "cut" [sizes, layers, properties]: share read by 64, 256 and 768 features of the layer, at random"""
 
 import os

@@ -11,9 +11,9 @@ import torch
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from layersample import PICTURES
 from layersample.measure import groupings
-from layersample.networks import NETWORKS
+from layersample.networks import others
 from layersample.sample import mixed
-from layersample.store import FOLD, Store
+from layersample.store import Store
 
 narrow, draws = "--narrow" in sys.argv, int(next((a for a in sys.argv[1:] if a.isdigit()), 1))
 device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -23,7 +23,7 @@ tables, right = [], []
 for q, l in layers:
     t, r = [], []
     for _ in range(draws):
-        x = mixed(store, [n for n in NETWORKS if FOLD[n] != FOLD[q]], store.width[q, l], store.depth[q, l], rng, 512 if narrow else None).to(device).float()
+        x = mixed(store, others(q), store.width[q, l], store.depth[q, l], rng, 512 if narrow else None).to(device).float()
         a, b = zip(*[g(x) for g in groups.values()])
         t.append(np.concatenate(a))
         r.append(b)

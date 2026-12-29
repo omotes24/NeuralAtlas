@@ -10,5 +10,5 @@ for i, (a, s) in enumerate((("before", "(a) 学習の前"), ("after", "(b) 学�
 C = Panel(p, X[2], 0, w, h, (0, 1), (0, hi), (0, .5, 1), tk_, "", "層の深さ $s$", "", ygap=0.62, fmt=pct, xfmt=lambda v: f"{v:g}")
 for a, c in (("before", "black!45"), ("after", BLUE)):
     for n in sorted(set(net)): q = net == n; C.line(dep[q], z[f"before|right|{a}"][q, 0], color=c, width=0.7)
-p.text(C.X(.98), C.Y(.79), "学習の後", "east", color=BLUE); p.text(C.X(.98), C.Y(.36), "学習の前", "east", color="black!55"); p.text(X[2] - 0.42, h + 0.14, "(c) 11種類の構造", "south west", "figlab"); p.end()
+p.text(C.X(.98), C.Y(.79), "学習の後", "east", color=BLUE); p.text(C.X(.98), C.Y(.36), "学習の前", "east", color="black!55"); p.text(X[2] - 0.42, h + 0.14, "(c) 11種類のネットワーク", "south west", "figlab"); p.end()
 b_, a_ = z["before|right|before"][:, 0], z["before|right|after"][:, 0]; e = dep == 1; print("last block before", np.sort(100 * b_[e]).round(0), "after", np.sort(100 * a_[e]).round(0))

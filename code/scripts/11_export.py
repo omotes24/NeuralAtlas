@@ -3,8 +3,9 @@
 
 sc|<prediction>      [layers, 15]: for the kinds of places and the four looks  share of the differences between the pairs, the same with a free level, mean difference
 right|<prediction>   [layers, 5]: right answers
-predictions          mean, same, reg (rivals);  any (depth not looked at);  sample;  mixed, narrow;
-                     cnn, other, build, lab, nol: the sample from the networks of one kind;  half: from layers that are at least twice as wide"""
+predictions          mean, same, reg (rivals);  any (depth not looked at);  sample;  mixed, narrow:   never from a network of the same build
+                     same_kin, reg_kin, sample_kin: networks of the same build are used as well, if they are in another fold;  build: only they are used
+                     cnn, other, lab, nol: the sample from the networks of one kind;  same_cnn, ...: the mean at the same depth from them;  half: from layers that are at least twice as wide"""
 
 import itertools
 import json
@@ -15,8 +16,8 @@ import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from layersample import PICTURES, score
-from layersample.networks import CNN, NETWORKS, SIBLINGS
-from layersample.store import FOLD, file
+from layersample.networks import BUILD, CNN, FOLD, NETWORKS, SIBLINGS, others
+from layersample.store import file
 
 ENDS = score.ENDS
 CHARTS = list(zip(ENDS, ENDS[1:]))
@@ -24,7 +25,7 @@ layers, depth, width, real = score.load()
 name = [f"{q}|{l}" for q, l in layers]
 at = {k: i for i, k in enumerate(name)}
 net = [q for q, _ in layers]
-fold, sib = np.array([FOLD[q] for q in net]), np.array([SIBLINGS[q] for q in net])
+fold, sib, build = (np.array([of[q] for q in net]) for of in (FOLD, SIBLINGS, BUILD))
 cnn, label = np.array([q in CNN for q in net]), np.array([NETWORKS[q][2] == "label" for q in net])
 
 
@@ -45,41 +46,52 @@ def full(v, some):
 
 
 blocks = {q: len(json.load(open(f"features/{PICTURES}/{file(q)}.json"))) for q in NETWORKS}
-out = {"te": np.array(name), "dep": depth, "p": width, "fold": fold, "sib": sib, "cnn": cnn, "label": label, "var": np.array([[r[a:b].astype(float).var() for a, b in CHARTS] for r in real]), "right|real": score.load("right")[3]}
+out = {"te": np.array(name), "dep": depth, "p": width, "fold": fold, "sib": sib, "build": build, "cnn": cnn, "label": label, "var": np.array([[r[a:b].astype(float).var() for a, b in CHARTS] for r in real]), "right|real": score.load("right")[3]}
 out["info"] = np.array(json.dumps({q: [*row, blocks[q]] for q, row in NETWORKS.items()}))
-rivals = np.load(f"tables/{PICTURES}_rivals.npz")
-out["sc|mean"], out["sc|same"], out["sc|reg"] = scores(score.mean_table(layers, real)), scores(rivals["same_depth|table"].astype(np.float32)), scores(rivals["regression|table"].astype(np.float32))
-out["right|same"], out["right|reg"] = rivals["same_depth|right"], rivals["regression|right"]
+out["sc|mean"] = scores(score.mean_table(layers, real))
+for kin, f in (("", "rivals"), ("_kin", "rivals_same_build")):
+    z = np.load(f"tables/{PICTURES}_{f}.npz")
+    for k, v in (("same", "same_depth"), ("reg", "regression")):
+        out[f"sc|{k}{kin}"], out[f"right|{k}{kin}"] = scores(z[f"{v}|table"].astype(np.float32)), z[f"{v}|right"]
+    out |= {f"sc|same_{k}": scores(z[f"{k}|table"].astype(np.float32)) for k in ("cnn", "other", "lab", "nol", "build") if f"{k}|table" in z.files}
 
-# ---- the sample, from all networks and from those of one kind
-z = np.load(f"tables/{PICTURES}_two_stage.npz")
-assert [str(k) for k in z["layers"]] == name
-source = [str(k).rsplit("|", 2)[0] for k in z["key"]]
-used = [[int(v) for v in str(u).split()] for u in z["used"]]
-tables, right = z["table"].astype(np.float32), z["right"]
+
+def drawn(what, same_build):
+    """samples: tables of ln d', right answers, network that each comes from, numbers of the samples of every layer, the file"""
+    z = np.load(f"tables/{PICTURES}_{what}.npz")
+    assert [str(k) for k in z["layers"]] == name
+    source, used = [str(k).rsplit("|", 2)[0] for k in z["key"]], [[int(v) for v in str(u).split()] for u in z["used"]]
+    assert all(source[v] in others(net[i], same_build) for i, u in enumerate(used) for v in u)
+    return z["table"].astype(np.float32), z["right"], source, used, z
+
+
+# ---- the sample;  networks of the same build used as well, or alone
+tables, right, source, used, z = drawn("two_stage", False)
 times = np.array([width[at[str(k).rsplit("|", 1)[0]]] / int(str(k).rsplit("|", 1)[1]) for k in z["key"]])  # width of the layer that the sample comes from / size of the sample
 sample, weight = score.foretell(tables, source, used)
 out["sc|sample"], out["right|sample"] = scores(sample), score.foretell(right, source, used)[0]
+tables_, right_, source_, used_, _ = drawn("same_build", True)
+kin, only = score.foretell(tables_, source_, used_)[0], lambda i, v: BUILD[source_[v]] == build[i]
+out["sc|sample_kin"], out["right|sample_kin"] = scores(kin), score.foretell(right_, source_, used_)[0]
+out["sc|build"], out["right|build"] = scores(score.foretell(tables_, source_, used_, only)[0]), score.foretell(right_, source_, used_, only)[0]
 if PICTURES != "ade":
-    np.savez_compressed(f"tables/{PICTURES}_summary.npz", **{k: out[k] for k in ("var", "sc|mean", "sc|same", "sc|reg", "sc|sample", "right|real", "right|sample")})
+    np.savez_compressed(f"tables/{PICTURES}_summary.npz", **{k: v for k, v in out.items() if k == "var" or k.startswith(("sc|", "right|"))})
     sys.exit()
 out["nam|sample"] = score.foretell(z["read"], source, used)[0]
 out["sources"] = np.array([len({SIBLINGS[source[v]] for v in u}) for u in used])
+out["short"] = np.array([max(int(str(z["key"][v]).rsplit("|", 1)[1]) for v in u) < p for u, p in zip(used, width)])  # no network has a layer near this depth that is wide enough
 kinds = {
     "cnn": (lambda i, v: source[v] in CNN, ~cnn),
     "other": (lambda i, v: source[v] not in CNN, cnn),
-    "build": (lambda i, v: (source[v] in CNN) == cnn[i], cnn | ~cnn),
     "lab": (lambda i, v: NETWORKS[source[v]][2] == "label", ~label),
     "nol": (lambda i, v: NETWORKS[source[v]][2] != "label", label),
     "half": (lambda i, v: times[v] >= 2, cnn | ~cnn),
 }
-left = {"raw": real[:, : ENDS[1]] - real[:, : ENDS[1]].mean(0), "left": (real - sample)[:, : ENDS[1]]}
+left = {"raw": real[:, : ENDS[1]] - real[:, : ENDS[1]].mean(0), "left": (real - sample)[:, : ENDS[1]], "kin": (real - kin)[:, : ENDS[1]]}
 for k, (keep, new) in kinds.items():
     t, r = score.foretell(tables, source, used, keep)[0], score.foretell(right, source, used, keep)[0]
     t[~new], r[~new] = np.nan, np.nan
     out[f"sc|{k}"], out[f"right|{k}"] = scores(t), r
-    if k == "build":
-        left["build"] = (real - t)[:, : ENDS[1]]
 
 out["cut|key"], out["cut|right"] = z["key"], right  # every sample by itself: network|block|size, right answers
 
@@ -112,8 +124,8 @@ for k in ("mixed", "narrow", "any_depth"):
     if os.path.exists(f):
         z = np.load(f)
         if k == "any_depth":
-            source_, used_ = [str(v).rsplit("|", 2)[0] for v in z["key"]], [[int(v) for v in str(u).split()] for u in z["used"]]
-            t, r = score.foretell(z["table"], source_, used_)[0], score.foretell(z["right"], source_, used_)[0]
+            t_, r_, source_, used_, _ = drawn(k, False)
+            t, r = score.foretell(t_, source_, used_)[0], score.foretell(r_, source_, used_)[0]
         else:
             t, r = full(z["table"], z["layers"]), full(z["right"], z["layers"])
         out[f"sc|{k.split('_')[0]}"], out[f"right|{k.split('_')[0]}"] = scores(t), r
@@ -124,7 +136,7 @@ for k in ("mixed", "narrow", "any_depth"):
 for k, x in left.items():
     ok = np.isfinite(x[:, 0])
     x = x / np.linalg.norm(x, axis=1, keepdims=True)
-    out[f"corr|{k}"] = np.array([(x[i] @ x[j], (depth[i] + depth[j]) / 2, int(cnn[i]) + int(cnn[j])) for i, j in itertools.combinations(range(len(x)), 2) if fold[i] == fold[j] and sib[i] != sib[j] and abs(depth[i] - depth[j]) < 0.06 and ok[i] and ok[j]], np.float32)
+    out[f"corr|{k}"] = np.array([(x[i] @ x[j], (depth[i] + depth[j]) / 2, int(cnn[i]) + int(cnn[j]), build[i] == build[j]) for i, j in itertools.combinations(range(len(x)), 2) if fold[i] == fold[j] and sib[i] != sib[j] and abs(depth[i] - depth[j]) < 0.06 and ok[i] and ok[j]], np.float32)
 
 # ---- named properties, pairs of layers, siblings, one network as an example
 if os.path.exists("tables/ade_named.npz"):

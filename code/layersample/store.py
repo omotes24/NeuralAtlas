@@ -6,9 +6,7 @@ import numpy as np
 import torch
 
 from . import PICTURES
-from .networks import FOLDS, NETWORKS, SIBLINGS, chosen
-
-FOLD = {q: next(k for k, out in FOLDS.items() if SIBLINGS[q] in out) for q in NETWORKS}
+from .networks import NETWORKS, chosen
 
 
 def file(name):

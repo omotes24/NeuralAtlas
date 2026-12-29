@@ -1,8 +1,8 @@
-# sampledata.py -- the measured values (data/sample.npz: spark code/export_two.py) and the score of a prediction
+# sampledata.py -- the measured values (results/sample.npz, written by code/scripts/11_export.py) and the score of a prediction
 import json
 import numpy as np
 from law import DATA
-z = np.load(f"{DATA}/sample.npz", allow_pickle=True); TE = [str(v) for v in z["te"]]; NET = np.array([t.rsplit("|", 1)[0] for t in TE]); BLOCK = np.array([int(t.rsplit("|", 1)[1]) for t in TE]); DEP, P, FOLD, CNN_, SIB, VAR = z["dep"], z["p"], z["fold"], z["cnn"], z["sib"], z["var"]
+z = np.load(f"{DATA}/sample.npz", allow_pickle=True); TE = [str(v) for v in z["te"]]; NET = np.array([t.rsplit("|", 1)[0] for t in TE]); BLOCK = np.array([int(t.rsplit("|", 1)[1]) for t in TE]); DEP, P, FOLD, CNN_, SIB, BUILD, VAR = z["dep"], z["p"], z["fold"], z["cnn"], z["sib"], z["build"], z["var"]
 PLACE, LOOK = [0], [1, 2, 3, 4]; ALL = DEP > 0; FIRST, SECOND, LAST = DEP <= .5, DEP > .5, DEP == 1; med = np.median
 def err(name, idx):
     """sum of the squared errors of every layer over the pairs of the groupings idx (up to the number of pairs)"""

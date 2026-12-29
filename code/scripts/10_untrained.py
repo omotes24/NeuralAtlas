@@ -1,6 +1,6 @@
 """The same networks before they learn (Section 5.3):   python scripts/10_untrained.py
 The networks that learn from the labels of ImageNet-1K, with their weights as they are drawn at the start.  Only the statistics of the batch normalisation are taken from the pictures (1,024, at random).
-before       every layer foretold by samples from the other networks, before any of them has learned (the folds are those of the paper)
+before       every layer foretold by samples from the other networks, before any of them has learned (which networks are used is the same as in the paper)
 twin         every layer foretold by the same layer of the same network with other weights at the start
 after        the samples of scripts/4_two_stage.py from the same networks only, after they have learned
 All are scored on the same layers.   Needs tables/ade_two_stage.npz.
@@ -17,9 +17,9 @@ import torch.nn.functional as F
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from layersample import score
 from layersample.measure import groupings
-from layersample.networks import NETWORKS, load
+from layersample.networks import NETWORKS, load, others
 from layersample.sample import cut, sources
-from layersample.store import FOLD, Store, file
+from layersample.store import Store, file
 
 NAMES = [q for q, row in NETWORKS.items() if row[2] == "label" and row[3] == 1.28]
 pictures = np.load("data/ade.npy", mmap_mode="r")
@@ -79,7 +79,7 @@ layers, numbers, used = store.layers, {}, []
 real, right = measure(store.x[k] for k in layers)
 for q, l in layers:
     p = store.width[q, l]
-    used.append([numbers.setdefault((*k, min(p, store.width[k])), len(numbers)) for k in sources(store, [n for n in NAMES if FOLD[n] != FOLD[q]], p, store.depth[q, l])])
+    used.append([numbers.setdefault((*k, min(p, store.width[k])), len(numbers)) for k in sources(store, [n for n in NAMES if n in others(q)], p, store.depth[q, l])])
 names = [k[0] for k in numbers]
 before, before_right = (score.foretell(v, names, used)[0] for v in measure(cut(store.x[q, l], p, rng) for q, l, p in numbers))
 print(len(layers), "layers,", len(numbers), "samples", flush=True)

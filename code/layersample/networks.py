@@ -55,7 +55,14 @@ TASKS = ("label", "text", "self", "masked")
 SIBLINGS = {name: row[1] for name, row in NETWORKS.items()}
 TASK = {row[1]: row[2] for row in NETWORKS.values()}
 
-# six folds;  siblings, and other versions of the same build, are left out together
+# the build of a network:  ResNet includes ResNeXt, BiT and the ResNets of CLIP, ConvNeXt its second version, ViT all plain vision transformers
+BUILD = dict.fromkeys(NETWORKS, "ViT")
+BUILD |= dict.fromkeys(["tv:resnet50", "tv:resnet152", "resnetv2_50x1_bit.goog_in21k", "resnext101_32x8d.fb_wsl_ig1b_ft_in1k", "resnet50_clip.openai", "resnet50_clip.cc12m", "resnet50_clip.yfcc15m", "hub:dino_resnet50"], "ResNet")
+BUILD |= dict.fromkeys(["tv:convnext_tiny", "convnext_base.fb_in22k", "convnextv2_tiny.fcmae"], "ConvNeXt")
+BUILD |= dict.fromkeys(["tv:swin_t", "swin_tiny_patch4_window7_224.ms_in22k"], "Swin")
+BUILD |= {q: NETWORKS[q][0] for q in ("tv:vgg16", "efficientnet_b0.ra_in1k", "regnety_032.ra_in1k", "densenet121.tv_in1k", "inception_v3.tv_in1k", "mixer_b16_224.goog_in21k", "hiera_base_224.mae")}
+
+# six folds;  siblings are always in the same fold
 FOLDS = {
     1: ["dinov2", "openai", "mae", "vit", "vit21", "deit"],
     2: ["dinov3", "laion", "hiera", "swin", "swin22"],
@@ -64,16 +71,17 @@ FOLDS = {
     5: ["aim", "beit", "vgg", "inception", "densenet"],
     6: ["effnet", "regnet", "mixer"],
 }
+FOLD = {q: next(k for k, out in FOLDS.items() if SIBLINGS[q] in out) for q in NETWORKS}
 
 
-# groups of networks that have nothing in common:  a population made from the first is tried on the second
+def others(q, same_build=False):
+    """the networks whose features are used to foretell the network q:  those of the other folds that are of another build
+    (same_build: all networks of the other folds, Section 7)"""
+    return [n for n in NETWORKS if FOLD[n] != FOLD[q] and (same_build or BUILD[n] != BUILD[q])]
+
+
+# convolutional networks;  a population made from them is tried on all others, and the other way round (Section 7)
 CNN = [q for q, row in NETWORKS.items() if row[1] in "r50 vgg convnext effnet regnet densenet inception convnext22 bit wsl cc12m yfcc fcmae".split() or q in ("resnet50_clip.openai", "hub:dino_resnet50")]
-GROUPS = {
-    "cnn": (CNN, [q for q in NETWORKS if q not in CNN]),
-    "other": ([q for q in NETWORKS if q not in CNN], CNN),
-    "labels": ([q for q in NETWORKS if NETWORKS[q][2] == "label"], [q for q in NETWORKS if NETWORKS[q][2] != "label"]),
-    "no_labels": ([q for q in NETWORKS if NETWORKS[q][2] != "label"], [q for q in NETWORKS if NETWORKS[q][2] == "label"]),
-}
 
 
 def chosen(blocks, most=14):

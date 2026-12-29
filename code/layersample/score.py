@@ -3,8 +3,8 @@
 import numpy as np
 
 from . import PICTURES
-from .networks import NETWORKS, SIBLINGS, TASK
-from .store import FOLD, file
+from .networks import FOLD, NETWORKS, SIBLINGS, TASK
+from .store import file
 
 SIZES = ({"ade": 25200, "coco": 2016}[PICTURES], 780, 780, 780, 780)  # pairs of the kinds of places (225; COCO: 64 kinds of things) and of the four looks
 ENDS = np.cumsum((0, *SIZES))
@@ -24,21 +24,21 @@ def load(what="table"):
     return layers, place[:, 0], place[:, 1].astype(int), np.stack(value)
 
 
-def weights(layers, fold):
-    """of the layers that are not in the fold:  every task, every group of siblings of a task, every network of the siblings and every layer of the network counts the same"""
-    keep = [k for k in layers if FOLD[k[0]] != fold]
+def weights(layers, networks):
+    """of the layers of these networks:  every task, every group of siblings of a task, every network of the siblings and every layer of the network counts the same"""
+    keep = [k for k in layers if k[0] in networks]
     groups = {SIBLINGS[q] for q, _ in keep}
     tasks = {TASK[g] for g in groups}
     count = lambda f: sum(f(q) for q in {q for q, _ in keep})
-    return np.array([0.0 if FOLD[q] == fold else 1 / len(tasks) / sum(TASK[g] == TASK[SIBLINGS[q]] for g in groups) / count(lambda n: SIBLINGS[n] == SIBLINGS[q]) / sum(k[0] == q for k in keep) for q, _ in layers])
+    return np.array([0.0 if q not in networks else 1 / len(tasks) / sum(TASK[g] == TASK[SIBLINGS[q]] for g in groups) / count(lambda n: SIBLINGS[n] == SIBLINGS[q]) / sum(k[0] == q for k in keep) for q, _ in layers])
 
 
 def mean_table(layers, table):
-    """what is common to all layers:  for every layer the mean over the layers of the other folds"""
+    """what is common to all layers:  for every layer the mean over the layers of the other folds (of every build)"""
     out = np.zeros_like(table)
     fold = np.array([FOLD[q] for q, _ in layers])
     for k in sorted(set(fold)):
-        out[fold == k] = weights(layers, k).astype(table.dtype) @ table
+        out[fold == k] = weights(layers, [q for q in NETWORKS if FOLD[q] != k]).astype(table.dtype) @ table
     return out
 
 
