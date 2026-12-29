@@ -1,0 +1,21 @@
+% written by gen/numbers_sample.py
+\begin{table}[t]
+\centering
+\caption{\textbf{標本を引くだけで, 層による違いの7割から8割が当たる.} 一度も見ていないネットワークの\nBlock 個の層での, 層による違いのうち予測が当てた割合(式\eqref{eq:skill}). 幅と深さの列は, 予測に使ったかどうかを表す. 前半は $s\leq0.5$, 後半は $s>0.5$ の層である.}
+\label{tab:rivals}
+\vspace{2mm}
+\small\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+ & & & 当て & \multicolumn{4}{c}{場所} & \multicolumn{4}{c}{見た目} \\
+\cmidrule(lr){5-8}\cmidrule(l){9-12}
+ & 幅 & 深さ & はめ & 前半 & 後半 & 最後 & 全体 & 前半 & 後半 & 最後 & 全体 \\
+\midrule
+すべての層の平均 & -- & -- & なし & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+同じ深さの層の平均 & -- & $\checkmark$ & なし & 0.78 & 0.52 & 0.68 & 0.65 & 0.14 & 0.18 & 0.38 & 0.16 \\
+標本, 深さを無視 & $\checkmark$ & -- & なし & 0.18 & 0.59 & 0.61 & 0.38 & $-$0.33 & 0.55 & 0.52 & 0.19 \\
+\rowcolor{ownrow}\textbf{標本} & $\checkmark$ & $\checkmark$ & なし & 0.92 & 0.73 & 0.83 & 0.83 & 0.71 & 0.72 & 0.74 & 0.71 \\
+回帰 & $\checkmark$ & $\checkmark$ & あり & 0.92 & 0.68 & 0.77 & 0.80 & 0.61 & 0.52 & 0.63 & 0.56 \\
+\bottomrule
+\end{tabular}
+\end{table}

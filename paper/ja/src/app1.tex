@@ -1,0 +1,38 @@
+% app1.tex -- proofs
+\section{証明}
+\label{app:proof}
+\subsection{命題\ref{prop:exchange}}
+ネットワークのすべての重みを並べたものを $\theta$, 写真 $x$ に対する $j$ 番目の特徴を $\varphi_j(x;\theta)$ とする. 特徴の番号の入れ替え $\pi$ に合わせて, その層に入る重み, その層から出る重み, 特徴ごとにかかる重みを入れ替える操作を $T_\pi$ とする. 残差接続のあるネットワークでは, 接続でつながったすべてのブロックの番号を, 一緒に入れ替える. $T_\pi$ は成分の入れ替えなので, 直交変換である. 次の3つが成り立つ.
+
+第1に, $T_\pi$ は特徴の番号を入れ替えるだけで, 出力を変えない. したがって, 損失関数 $L$ は $L(T_\pi\theta)=L(\theta)$ を満たし, 勾配は
+\begin{equation}
+\nabla L(T_\pi\theta)=T_\pi\nabla L(\theta)
+\end{equation}
+を満たす. 第2に, 学習の規則が特徴の番号によらなければ, 1回の更新 $U$ は
+\begin{equation}
+U(T_\pi\theta)=T_\pi U(\theta)
+\end{equation}
+を満たす. 確率的勾配降下法, モーメンタム, 重み減衰は, 重みと勾配の線形結合である. Adam は, 成分ごとに同じ計算をする. だから, どれもこの式を満たす. 更新をくり返しても同じなので, 初期値が $\theta_0$ のときの学習後の重みを $\theta(\theta_0)$ とすると, 同じ順番で同じ写真を見せる限り
+\begin{equation}
+\theta(T_\pi\theta_0)=T_\pi\,\theta(\theta_0)
+\end{equation}
+である. 第3に, 初期値は特徴ごとに独立に同じ分布から引くので, $T_\pi\theta_0$ と $\theta_0$ は同じ分布に従う. 以上から, $T_\pi\theta(\theta_0)$ と $\theta(\theta_0)$ は同じ分布に従う. つまり, 学習した特徴の番号を入れ替えても, 同時分布は変わらない. 特徴を見ずに番号の組を選ぶとき, 選んだ $k$ 個の同時分布は, $\varphi_1,\dots,\varphi_k$ の同時分布に等しい. 無作為に選んだ場合も同じである. \hfill$\square$
+
+特徴ごとに違う値を最初から決めてあるネットワークでは, 対称性は厳密には成り立たない. たとえば MAE は, 特徴ごとに周期の違う三角関数を, 位置の符号として足している. MAE では, 予測の外れも大きめである(表\ref{tab:networks}).
+
+\subsection{命題\ref{prop:mean}}
+$\mathbf{K}_s$ の固有値を $\kappa_1\geq\kappa_2\geq\cdots$, 固有関数を座標にとる. $j$ 番目の特徴の $i$ 番目の成分は $\sqrt{\kappa_i}\,g_{ji}$ と書ける. $g_{ji}$ は平均0, 分散1の互いに独立な正規乱数である. 特徴を並べた行列を $\mathbf{B}$ とすると, $\mathbf{P}=\mathbf{B}^{\!\top}(\mathbf{B}\mathbf{B}^{\!\top})^{-1}\mathbf{B}$ である. $\mathbf{B}$ から $i$ 列目を除いた行列を $\mathbf{B}_{-i}$, 乱数 $g_{1i},\dots,g_{pi}$ を縦に並べたベクトルを $h_i$ とすると,
+\begin{equation}
+\mathbf{B}\mathbf{B}^{\!\top}=\mathbf{B}_{-i}\mathbf{B}_{-i}^{\!\top}+\kappa_i\,h_i\,h_i^{\!\top}
+\end{equation}
+である. シャーマン・モリソンの公式から, どの $i$ についても厳密に
+\begin{equation}
+\frac{\mathbf{P}_{ii}}{1-\mathbf{P}_{ii}}=\kappa_i\,q_i
+\qquad
+q_i=h_i^{\!\top}\bigl(\mathbf{B}_{-i}\mathbf{B}_{-i}^{\!\top}\bigr)^{-1}h_i
+\end{equation}
+が成り立つ. $h_i$ は $\mathbf{B}_{-i}$ と独立なので, $p$ が大きいとき, $q_i$ は $(\mathbf{B}_{-i}\mathbf{B}_{-i}^{\!\top})^{-1}$ の対角成分の和に集中する. 1つの列を除いても, この和はほとんど変わらない. したがって, $q_i$ は $i$ によらない値 $1/\lambda$ に近づき, $\mathbf{P}_{ii}$ は $\kappa_i/(\kappa_i+\lambda)$ に近づく. $h_i$ の符号を変えても分布は変わらないので, 対角でない成分の平均は0である. 射影行列の対角成分の和は $p$ なので, $\mathrm{tr}\,\mathbf{G}=p$ である. これで式\eqref{eq:mean}が得られる. 無作為な射影の平均がこの形になることは, よく知られている~\cite{derezinski2020precise}. 2つの層が独立なら, $\mathbf{P}$ と $\mathbf{P}'$ も独立なので,
+\begin{equation}
+\mathbb{E}\,\mathrm{tr}(\mathbf{P}\mathbf{P}')=\mathrm{tr}\bigl(\mathbb{E}[\mathbf{P}]\,\mathbb{E}[\mathbf{P}']\bigr)
+\end{equation}
+である. これに式\eqref{eq:mean}を入れると, 式\eqref{eq:overlap}が得られる. \hfill$\square$
