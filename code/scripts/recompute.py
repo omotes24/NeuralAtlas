@@ -128,6 +128,14 @@ reach("segmentation, 90 % of the pairs of names", [(100 * heads(f"segmentation|{
 ap = [100 * heads(f"detection|{n}")[:, :, 0] for n in ELEVEN if f"detection|{n}" in names]
 print(f"  detection: AP of the last layer {np.mean([a[-1, 0] for a in ap]):.1f};  the best layer of one half of the images, scored on the other half: +{np.mean([[a[a[:, i].argmax(), j] - a[-1, j] for i, j in ((1, 2), (2, 1))] for a in ap]):.1f}")
 
+at = {n: depth(BLOCKS.get(n, 12)) for n in ELEVEN if f"detection|{n}" in names}
+best = {n: at[n][a[:, 0].argmax()] for n, a in zip(at, ap)}
+more = []
+for n, a in zip(at, ap):
+    layer = abs(at[n] - np.mean([best[m] for m in at if family(m) != family(n)])).argmin()
+    more.append((a[layer, 0] - a[-1, 0], at[n][layer]))
+print(f"  detection: the layer is foretold from the relative depth of the best layer in networks of other families: +{np.mean([m for m, _ in more]):.1f} on average, better than the last layer in {sum(m > 0 for m, _ in more)} of {len(more)} networks")
+
 print("Section 6   why the way is common")
 whole = Way(list(every.values()), list(depths.values()), weight)
 
