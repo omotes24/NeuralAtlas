@@ -1,4 +1,4 @@
-<h1 align="center">The Single-Peak Law: Class Separability Peaks Only Once Across Vision Transformer Layers</h1>
+<h1 align="center">The Single-Peak Law:<br>画像用トランスフォーマーの識別能力は層に沿って一度だけ上がり一度だけ下がる</h1>
 
 <p align="center"><b>学習したトランスフォーマーでは、画像を識別する能力は、層に沿って一度だけ上がり、その後は一度だけ下がる。<br>後の層は、一度失われた能力を作り直さない。</b></p>
 
@@ -64,7 +64,7 @@ $`\rho`$ は**単峰率**です。再構築がまったくないときに限り1
 | **低下した時点で打ち切る** | **73.0%** | 82% | 70% | **71%** |
 | 全層を評価 | 73.1% | 100% | 71% | 71% |
 
-23個のネットワークと16課題の368通りのうち 98% で、全層を調べた場合と同じ層を選びました。最後の層を用いる場合と比べると、CLIP や DINOv3 など23個のトランスフォーマーの推論時間 (1枚の画像の特徴を計算する時間) は平均 29% 短く、16課題の正答率は平均 4.4 ポイント高くなります。判定方法は11個で選び、残りの12個は、判定方法を固定した後に評価しました。
+23個のネットワークと16課題の368通りのうち 98% で、全層を調べた場合と同じ層を選びました。最後の層を用いる場合と比べると、CLIP や DINOv3 など23個のトランスフォーマーの推論時間 (1枚の画像の特徴を計算する時間) は平均 29% 短く、16の画像分類課題の正答率は平均 4.4 ポイント高くなります。判定方法は11個で選び、残りの12個は、判定方法を固定した後に評価しました。
 
 ## すぐに試す
 
@@ -98,7 +98,7 @@ python scripts/recompute.py     # 論文の表と主な数値を、測定値か�
 
 ```bibtex
 @misc{omote2026singlepeak,
-  title  = {The Single-Peak Law: Class Separability Peaks Only Once Across Vision Transformer Layers},
+  title  = {The Single-Peak Law: 画像用トランスフォーマーの識別能力は層に沿って一度だけ上がり一度だけ下がる},
   author = {Kotaro Omote and Jin Nakazawa},
   year   = {2026},
   url    = {https://github.com/omotes24/NeuralAtlas}

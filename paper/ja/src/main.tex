@@ -1,17 +1,17 @@
-% The Single-Peak Law: Class Separability Peaks Only Once Across Vision Transformer Layers -- Japanese manuscript, preprint (style file: the official neurips_2026.sty, unmodified, with its option preprint)
+% The Single-Peak Law: 画像用トランスフォーマーの識別能力は層に沿って一度だけ上がり一度だけ下がる -- Japanese manuscript, preprint (style file: the official neurips_2026.sty, unmodified, with its option preprint)
 % build: latexmk main.tex  (latexmkrc: upLaTeX + upBibTeX + dvipdfmx).  Overleaf: Menu > Compiler > LaTeX.
 \documentclass[dvipdfmx,uplatex]{article}
 \PassOptionsToPackage{numbers,compress}{natbib}
 \usepackage[preprint]{neurips_2026}
 \input{preamble}
 \input{numbers}
-\title{The Single-Peak Law: Class Separability Peaks\\Only Once Across Vision Transformer Layers}
+\title{The Single-Peak Law:\\画像用トランスフォーマーの識別能力は\\層に沿って一度だけ上がり一度だけ下がる}
 \author{Kotaro Omote\\Keio University\\\texttt{kotaro3150@keio.jp}\And Jin Nakazawa\\Keio University\\\texttt{jin.nakazawa@keio.jp}}
-\hypersetup{pdftitle={The Single-Peak Law: Class Separability Peaks Only Once Across Vision Transformer Layers},pdfauthor={Kotaro Omote, Jin Nakazawa}}
+\hypersetup{pdftitle={The Single-Peak Law: 画像用トランスフォーマーの識別能力は層に沿って一度だけ上がり一度だけ下がる},pdfauthor={Kotaro Omote, Jin Nakazawa}}
 \begin{document}
 \maketitle
 \begin{abstract}
-学習済みのネットワークでは, 画像を最もよく識別できる層が, 課題によって異なる. 本研究は, その背後にある法則として, 単峰則(Single-Peak Law)を示す. 学習したトランスフォーマーでは, 2種類の画像を識別する能力は, 層に沿って一度だけ上がり, その後は一度だけ下がる. 後の層は, 一度失われた能力を作り直さない. この法則は, 一度も測定していなかった\nTr 個のトランスフォーマーで, 能力の変動の平均\trPercent\%を説明した. 本研究は, 残差接続がこの法則を生む仕組みを, 定理と介入実験で示す. さらに, 本研究は, 単峰則を用いて, 新しい課題の正答率が低下した時点で層の探索を打ち切り, それより後の層を計算せずに取り除く. この方法は, 最後の層を用いる場合と比べて, CLIP や DINOv3 など\stopNets 個のトランスフォーマーの推論時間を平均\stopTime\%短縮し, 16の課題の正答率を平均\stopUp ポイント高めた.\\
+学習済みのネットワークでは, 画像を最もよく識別できる層が, 課題によって異なる. 本研究は, その背後にある法則として, 単峰則(Single-Peak Law)を示す. 学習したトランスフォーマーでは, 2種類の画像を識別する能力は, 層に沿って一度だけ上がり, その後は一度だけ下がる. 後の層は, 一度失われた能力を作り直さない. この法則は, 一度も測定していなかった\nTr 個のトランスフォーマーで, 能力の変動の平均\trPercent\%を説明した. 本研究は, 残差接続がこの法則を生む仕組みを, 定理と介入実験で示す. さらに, 本研究は, 単峰則を用いて, 新しい課題の正答率が低下した時点で層の探索を打ち切り, それより後の層を計算せずに取り除く. この方法は, 最後の層を用いる場合と比べて, CLIP や DINOv3 など\stopNets 個のトランスフォーマーの推論時間を平均\stopTime\%短縮し, 16の画像分類課題の正答率を平均\stopUp ポイント高めた.\\
 コードは\url{https://github.com/omotes24/NeuralAtlas}で利用できる.
 \end{abstract}
 \begin{figure}[H]   % the paper at a glance, right below the abstract
