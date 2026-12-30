@@ -1,6 +1,4 @@
 __pycache__/
 code/data/
-code/features/
-code/measured/
 code/tables/
-code/figures/out/
+code/nets/

@@ -1,9 +1,8 @@
 numpy
-torch
-torchvision
-timm
-transformers
+torch>=2.2
+timm>=1.0.20
+huggingface_hub
+Pillow
 pyarrow
-pillow
 scikit-learn
-matplotlib
+transformers

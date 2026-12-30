@@ -1,38 +1,50 @@
-% app1.tex -- proofs
-\section{証明}
-\label{app:proof}
-\subsection{命題\ref{prop:exchange}}
-ネットワークのすべての重みを並べたものを $\theta$, 写真 $x$ に対する $j$ 番目の特徴を $\varphi_j(x;\theta)$ とする. 特徴の番号の入れ替え $\pi$ に合わせて, その層に入る重み, その層から出る重み, 特徴ごとにかかる重みを入れ替える操作を $T_\pi$ とする. 残差接続のあるネットワークでは, 接続でつながったすべてのブロックの番号を, 一緒に入れ替える. $T_\pi$ は成分の入れ替えなので, 直交変換である. 次の3つが成り立つ.
+% app1.tex -- estimates, noise, pictures, networks
+\section{可分性の推定}
+\label{app:estimate}
+各クラスの画像を2つに分け, 特徴の平均の差をそれぞれから求めて $\Delta_1$, $\Delta_2$ とする. クラス内共分散行列の推定値 $\widehat{\Sm}$ は, 分けた画像の集合ごとに平均を引き, すべてのクラスについて合併して求める. 自由度を $\nu$, 特徴の次元を $p$ とすると,
+\begin{equation}
+\widehat{d'^2}=\frac{\nu-p-1}{\nu}\;\Delta_1^{\!\top}\,\widehat{\Sm}^{-1}\Delta_2
+\end{equation}
+は, 正規分布のもとで $d'^2$ の不偏推定量である. 推定値が0.05を下回るクラス対は0と区別できないので, 0.05とする. 標準偏差が, その層の最大値の$10^{-6}$ 倍以下である特徴の次元は除く.
 
-第1に, $T_\pi$ は特徴の番号を入れ替えるだけで, 出力を変えない. したがって, 損失関数 $L$ は $L(T_\pi\theta)=L(\theta)$ を満たし, 勾配は
-\begin{equation}
-\nabla L(T_\pi\theta)=T_\pi\nabla L(\theta)
-\end{equation}
-を満たす. 第2に, 学習の規則が特徴の番号によらなければ, 1回の更新 $U$ は
-\begin{equation}
-U(T_\pi\theta)=T_\pi U(\theta)
-\end{equation}
-を満たす. 確率的勾配降下法, モーメンタム, 重み減衰は, 重みと勾配の線形結合である. Adam は, 成分ごとに同じ計算をする. したがって, いずれもこの式を満たす. 更新をくり返しても同じなので, 初期値が $\theta_0$ のときの学習後の重みを $\theta(\theta_0)$ とすると, 同じ順番で同じ写真を見せる限り
-\begin{equation}
-\theta(T_\pi\theta_0)=T_\pi\,\theta(\theta_0)
-\end{equation}
-である. 第3に, 初期値は特徴ごとに独立に同じ分布から引くので, $T_\pi\theta_0$ と $\theta_0$ は同じ分布に従う. 以上から, $T_\pi\theta(\theta_0)$ と $\theta(\theta_0)$ は同じ分布に従う. つまり, 学習した特徴の番号を入れ替えても, 同時分布は変わらない. 特徴を見ずに番号の組を選ぶとき, 選んだ $k$ 個の同時分布は, $\varphi_1,\dots,\varphi_k$ の同時分布に等しい. 無作為に選んだ場合も同じである. \hfill$\square$
+\section{単峰率の推定}
+\label{app:noise}
+画像を, クラスごとに同数になるように, 互いに素な2群 $A$, $B$ に分ける. 両方の群に40枚以上の画像があるクラスを用いる. それぞれの群で測定した軌跡を $v^A$, $v^B$ とする.
 
-特徴ごとに違う値を最初から決めてあるネットワークでは, 対称性は厳密には成り立たない. たとえば MAE は, 特徴ごとに周期の違う三角関数を, 位置の符号として足している. MAE では, 予測の外れも大きめである(表\ref{tab:networks}).
+\para{全変動.} 隣り合う層の間の増減の符号を $A$ で決め, 変化の大きさを $B$ で測る.
+\begin{equation}
+\sum_{\ell=1}^{L-1}\mathrm{sign}\bigl\{v^A(\ell+1)-v^A(\ell)\bigr\}\bigl\{v^B(\ell+1)-v^B(\ell)\bigr\}
+\end{equation}
+\para{単峰な軌跡に必要な変動.} 最大となる層を $A$ で決め, 式\eqref{eq:rho}の分子を $B$ で測る. 全変動と同様に, $A$ と $B$ を入れ替えた値と平均する.
 
-\subsection{命題\ref{prop:mean}}
-$\mathbf{K}_s$ の固有値を $\kappa_1\geq\kappa_2\geq\cdots$, 固有関数を座標にとる. $j$ 番目の特徴の $i$ 番目の成分は $\sqrt{\kappa_i}\,g_{ji}$ と書ける. $g_{ji}$ は平均0, 分散1の互いに独立な正規乱数である. 特徴を並べた行列を $\mathbf{B}$ とすると, $\mathbf{P}=\mathbf{B}^{\!\top}(\mathbf{B}\mathbf{B}^{\!\top})^{-1}\mathbf{B}$ である. $\mathbf{B}$ から $i$ 列目を除いた行列を $\mathbf{B}_{-i}$, 乱数 $g_{1i},\dots,g_{pi}$ を縦に並べたベクトルを $h_i$ とすると,
-\begin{equation}
-\mathbf{B}\mathbf{B}^{\!\top}=\mathbf{B}_{-i}\mathbf{B}_{-i}^{\!\top}+\kappa_i\,h_i\,h_i^{\!\top}
-\end{equation}
-である. シャーマン・モリソンの公式から, どの $i$ についても厳密に
-\begin{equation}
-\frac{\mathbf{P}_{ii}}{1-\mathbf{P}_{ii}}=\kappa_i\,q_i
-\qquad
-q_i=h_i^{\!\top}\bigl(\mathbf{B}_{-i}\mathbf{B}_{-i}^{\!\top}\bigr)^{-1}h_i
-\end{equation}
-が成り立つ. $h_i$ は $\mathbf{B}_{-i}$ と独立なので, $p$ が大きいとき, $q_i$ は $(\mathbf{B}_{-i}\mathbf{B}_{-i}^{\!\top})^{-1}$ の対角成分の和に集中する. 1つの列を除いても, この和はほとんど変わらない. したがって, $q_i$ は $i$ によらない値 $1/\lambda$ に近づき, $\mathbf{P}_{ii}$ は $\kappa_i/(\kappa_i+\lambda)$ に近づく. $h_i$ の符号を変えても分布は変わらないので, 対角でない成分の平均は0である. 射影行列の対角成分の和は $p$ なので, $\mathrm{tr}\,\mathbf{G}=p$ である. これで式\eqref{eq:mean}が得られる. 無作為な射影の平均がこの形になることは, よく知られている~\cite{derezinski2020precise}. 2つの層が独立なら, $\mathbf{P}$ と $\mathbf{P}'$ も独立なので,
-\begin{equation}
-\mathbb{E}\,\mathrm{tr}(\mathbf{P}\mathbf{P}')=\mathrm{tr}\bigl(\mathbb{E}[\mathbf{P}]\,\mathbb{E}[\mathbf{P}']\bigr)
-\end{equation}
-である. これに式\eqref{eq:mean}を入れると, 式\eqref{eq:overlap}が得られる. \hfill$\square$
+\para{偏りの補正.} 変化が雑音より小さいとき, 符号の半数は誤って決まり, その変化は全変動に現れない. そのため, 再構築がない場合にも, $\rho$ の推定値は1をわずかに超える. この偏りは次のように推定する. 測定した軌跡の平均に最も近い単峰な軌跡を, 最小二乗法で求める. 同じ分類に属し, 可分性の近い別のクラス対の $v^A-v^B$ を雑音として加え, 2群の軌跡を生成する. 生成した軌跡から同じ手順で $\rho$ を求め, 測定した $\rho$ をその平均で割る. 単調の仮説のもとでの割合は, 単調な軌跡を用いて, 同様に補正する. 補正前の $\rho$ は, \nNew 個のネットワークで平均\rawMean(最小\rawMin, 最大\rawMax)である.
+
+\section{画像と分類}
+\label{app:looks}
+ADE20K では, 学習用と検証用を合わせた\nPicA 枚を用いる. 短辺を256画素に縮小し, 中央の正方形を切り出す. 場所のクラスは, データセットに付与されたラベルである. COCO では\nPicC 枚を用いる. COCO には場所のラベルがないので, 画像内で最大の面積を占める領域のラベルで代用する.
+
+他の4種類の分類では, 次の画像統計量を計算し, $k$ 平均法で画像を40クラスに分ける. 色は, 赤, 緑, 青をそれぞれ5段階に量子化した125色のヒストグラムである. 質感は, 6つの解像度のそれぞれにおける, 輪郭の強さの統計量(8方向別の2乗平均, 平均, 4乗平均)の対数である. 配置は, 輝度を$12\times12$ の格子で平均した値である. 輪郭は, 画像を$4\times4$ に分けた各領域における, 輪郭の方向のヒストグラムである. これらの計算に, 学習したネットワークは用いない.
+
+VTAB の19課題のうち, SUN397, Diabetic Retinopathy, DMLab を除く16課題を用いる. 各課題では, 画像を切り抜かずに$224\times224$ 画素に縮小し, 学習用から最大10\,000枚, 評価用から最大5\,000枚を無作為に選ぶ. $\rho$ の測定には両方を合わせて用い, 2群のそれぞれに40枚以上の画像があるクラスを対象とする. 画像数が特徴の次元を下回ると, $d'$ は定義できない. この条件に該当する1つの組み合わせ(1\,152次元の SigLIP-So400m と花の分類)は除く.
+
+\section{ネットワーク}
+\label{app:networks}
+重みは timm~\cite{wightman2019timm}で公開されているものを用いる. ImageGPT の重みは, 著者らが公開したものである. 入力の解像度は, 各ネットワークの学習時の値に合わせる. 特徴は画像の各位置のトークンの平均であり, クラストークンは含めない. 表\ref{tab:new}に\nNew 個, 表\ref{tab:big}に4億以上のパラメータをもつ\nBig 個のネットワークを示す. 名称は timm の表記に従う. 表\ref{tab:task}に, VTAB の課題別の $\rho$ を示す.
+\begin{table}[H]
+\centering
+\caption{\textbf{\nNew 個のトランスフォーマーの $\rho$.} 昇順に並べた.}
+\label{tab:new}
+\input{tab_new}
+\end{table}
+\begin{table}[H]
+\centering
+\caption{\textbf{4億以上のパラメータをもつ\nBig 個のトランスフォーマーの $\rho$.}}
+\label{tab:big}
+\input{tab_big}
+\end{table}
+\begin{table}[H]
+\centering
+\caption{\textbf{VTAB の課題別の $\rho$.} 11個のトランスフォーマーの平均.}
+\label{tab:task}
+\input{tab_task}
+\end{table}

@@ -1,0 +1,15 @@
+% written by a script from the measured values
+\small\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& & & \multicolumn{3}{c}{単峰率 $\rho$} & 単調の仮説\\
+\cmidrule(lr){4-6}\cmidrule(l){7-7}
+画像と分類 & ネットワーク & クラス対 & 平均 & 最小 & 最大 & 平均\\
+\midrule
+ADE20K & 48 & 3\,786 & \textbf{0.99} & 0.91 & 1.01 & 0.77 \\
+COCO & 48 & 4\,306 & \textbf{0.99} & 0.93 & 1.01 & 0.80 \\
+ADE20K(4億パラメータ以上) & 14 & 3\,786 & \textbf{0.99} & 0.92 & 1.01 & 0.73 \\
+VTAB(16課題) & 11 & 9\,573 & \textbf{0.99} & 0.98 & 0.99 & 0.79 \\
+\midrule
+ADE20K, 層の順序を無作為化 & 48 & 3\,786 & 0.18 & 0.10 & 0.25 & --\\
+\bottomrule
+\end{tabular}

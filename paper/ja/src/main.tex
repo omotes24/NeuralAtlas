@@ -1,26 +1,26 @@
-% A Layer Is a Sample -- Japanese manuscript, preprint (style file: the official neurips_2026.sty, unmodified, with its option preprint)
+% The Single-Peak Law: Nothing Is Built Twice -- Japanese manuscript, preprint (style file: the official neurips_2026.sty, unmodified, with its option preprint)
 % build: latexmk main.tex  (latexmkrc: upLaTeX + upBibTeX + dvipdfmx).  Overleaf: Menu > Compiler > LaTeX.
 \documentclass[dvipdfmx,uplatex]{article}
 \PassOptionsToPackage{numbers,compress}{natbib}
 \usepackage[preprint]{neurips_2026}
 \input{preamble}
 \input{numbers}
-\title{A Layer Is a Sample}
+\title{The Single-Peak Law: Nothing Is Built Twice}
 \author{Kotaro Omote\\Keio University\\\texttt{kotaro3150@keio.jp}\And Jin Nakazawa\\Keio University\\\texttt{jin.nakazawa@keio.jp}}
-\hypersetup{pdftitle={A Layer Is a Sample},pdfauthor={Kotaro Omote, Jin Nakazawa}}
+\hypersetup{pdftitle={The Single-Peak Law: Nothing Is Built Twice},pdfauthor={Kotaro Omote, Jin Nakazawa}}
 \begin{document}
 \maketitle
 \begin{abstract}
-ニューラルネットワークの1つの層には, 何が見えているのか. 本論文は, 層が標本であることを示す. 学習を終えると, 同じ深さの特徴は, どのネットワークのものでも, 1つの母集団からの標本とみなせる. 層の幅は, 標本の大きさである. この法則には, 当てはめる数が1つもない. 構造の違うネットワークの層から, 幅の数だけ特徴を無作為に抜き出す. それだけで, 一度も見たことのないネットワークの層に何が見えるかを予測できる. \nNet 種類の公開ネットワークで, 予測した正解率と測った正解率の相関係数は\rightR だった. 数をいくつも当てはめた回帰では\regR だった. 母集団には, 構造による違いも残る.\\
+深層ネットワークの各層の特徴が何を識別できるかは, 層とともに変化する. 本研究は, この変化が従う法則として, 単峰則(Single-Peak Law)を示す. 学習したトランスフォーマーでは, どの2つのクラスの可分性も, 層に沿って一度だけ上昇し, その後は一度だけ低下する. 一度低下した可分性が, 後の層で再び構築されることはない. この単峰性の度合いは, 一度も測定していなかった\nTr 個のトランスフォーマーで, 予測値1に対し, 平均\trMean, 最小\trMin であった. 予測は, 推定するパラメータを含まない. 単峰性は, 後の層が特徴に対してもつ需要が, 残差接続を通って前の層に伝わることから導かれる. 本研究は, 正規化をもたない残差ネットワークについて, これを証明する. 正規化をもつネットワークでは, 需要の伝達を遮断すると再構築が生じ, 伝達を回復させると, その大部分が消失した. 単峰性を用いると, 転移学習に用いる層を, 全層の4割以下の評価で選択できる. 全層を評価した場合に対する正答率の低下は, 平均\searchLoss ポイントである.\\
 コードは\url{https://github.com/omotes24/NeuralAtlas}で利用できる.
 \end{abstract}
 \begin{figure}[H]   % the paper at a glance, right below the abstract
 \centering
-\figinput{fig_sample}
-\caption{\textbf{層は標本である.} (a) 深さごとに, すべてのネットワークの特徴を集めた母集団がある. 印は特徴を表し, 色と形は, その特徴が最もよく表すものの種類を表す. 印の割合は測った値である. 層は, 母集団から幅の数だけ特徴を抜き出した標本である. (b) 一度も見ていないネットワークの\nBlock 個の層が, 写真の場所を言い当てる正解率. 横軸は, 構造の違うネットワークの層から, 同じ数だけ特徴を抜き出した標本の正解率である.}
-\label{fig:sample}
+\figinput{fig_glance}
+\caption{\textbf{可分性の軌跡は単峰である.} (a) CLIP ViT-B/16 における16課題の軌跡. 赤点は最大値を示す. (b) 軌跡の全変動と, 単峰な軌跡に必要な変動. 青点は, 一度も測定していなかったトランスフォーマーである. 対角線上の点は, 再構築がないことを表す. (c) 色課題の勾配をブロック1から6で遮断したときの, 色の可分性の再構築.}
+\label{fig:glance}
 \end{figure}
-\suppressfloats[t]   % the next figure goes to the second page
+\suppressfloats[t]
 \input{sec1}
 \input{sec2}
 \input{sec3}
@@ -29,6 +29,7 @@
 \input{sec6}
 \input{sec7}
 \input{sec8}
+\input{sec9}
 {\footnotesize\setlength{\bibsep}{2pt plus 0.5pt}\bibliographystyle{unsrtnat}\bibliography{refs_atlas}}
 \clearpage
 \appendix

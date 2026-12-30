@@ -1,0 +1,29 @@
+% written by a script from the measured values
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=0.4pt] (0.850,3.220) -- (0.850,0.620) -- (4.450,0.620);
+\draw[line width=0.4pt] (0.850,0.620) -- ++(0,-0.06) node[below=-0.2mm, inner sep=1.5pt] {\figsml 1};
+\draw[line width=0.4pt] (2.650,0.620) -- ++(0,-0.06) node[below=-0.2mm, inner sep=1.5pt] {\figsml 14};
+\draw[line width=0.4pt] (4.450,0.620) -- ++(0,-0.06) node[below=-0.2mm, inner sep=1.5pt] {\figsml 27};
+\draw[line width=0.4pt] (0.850,0.967) -- ++(-0.06,0) node[left=-0.2mm, inner sep=1pt] {\figsml 1.4};
+\draw[line width=0.4pt] (0.850,1.660) -- ++(-0.06,0) node[left=-0.2mm, inner sep=1pt] {\figsml 1.6};
+\draw[line width=0.4pt] (0.850,2.353) -- ++(-0.06,0) node[left=-0.2mm, inner sep=1pt] {\figsml 1.8};
+\draw[line width=0.4pt] (0.850,3.047) -- ++(-0.06,0) node[left=-0.2mm, inner sep=1pt] {\figsml 2};
+\node[anchor=base west, inner sep=1pt, black] at (0.130,3.380) {\figlab (a) 色};
+\node[anchor=north, inner sep=1pt, black] at (2.650,0.280) {\figsml 層(最長のステージ内)};
+\node[rotate=90, anchor=south, inner sep=1pt] at (0.190,1.920) {\figsml 可分性 $\ln d'$};
+\draw[redc, line width=1.3pt] (0.850,2.897) -- (1.127,2.772) -- (1.404,2.637) -- (1.681,2.513) -- (1.958,2.366) -- (2.235,2.289) -- (2.512,2.238) -- (2.788,2.194) -- (3.065,2.163) -- (3.342,2.151) -- (3.619,2.155) -- (3.896,2.135) -- (4.173,2.253) -- (4.450,2.458);
+\draw[navyc, line width=1.3pt] (0.850,2.695) -- (1.127,2.580) -- (1.404,2.496) -- (1.681,2.410) -- (1.958,2.330) -- (2.235,2.265) -- (2.512,2.165) -- (2.788,2.062) -- (3.065,1.991) -- (3.342,1.888) -- (3.619,1.807) -- (3.896,1.719) -- (4.173,1.608) -- (4.450,1.538);
+\draw[line width=0.4pt] (6.450,3.220) -- (6.450,0.620) -- (10.050,0.620);
+\draw[line width=0.4pt] (6.450,0.620) -- ++(0,-0.06) node[below=-0.2mm, inner sep=1.5pt] {\figsml 1};
+\draw[line width=0.4pt] (8.250,0.620) -- ++(0,-0.06) node[below=-0.2mm, inner sep=1.5pt] {\figsml 14};
+\draw[line width=0.4pt] (10.050,0.620) -- ++(0,-0.06) node[below=-0.2mm, inner sep=1.5pt] {\figsml 27};
+\draw[line width=0.4pt] (6.450,0.837) -- ++(-0.06,0) node[left=-0.2mm, inner sep=1pt] {\figsml 2.2};
+\draw[line width=0.4pt] (6.450,1.703) -- ++(-0.06,0) node[left=-0.2mm, inner sep=1pt] {\figsml 2.6};
+\draw[line width=0.4pt] (6.450,2.570) -- ++(-0.06,0) node[left=-0.2mm, inner sep=1pt] {\figsml 3};
+\node[anchor=base west, inner sep=1pt, black] at (5.730,3.380) {\figlab (b) 場所};
+\node[anchor=north, inner sep=1pt, black] at (8.250,0.280) {\figsml 層(最長のステージ内)};
+\draw[redc, line width=1.3pt] (6.450,0.985) -- (6.727,1.087) -- (7.004,1.229) -- (7.281,1.392) -- (7.558,1.653) -- (7.835,1.800) -- (8.112,1.966) -- (8.388,1.996) -- (8.665,1.978) -- (8.942,1.996) -- (9.219,1.964) -- (9.496,1.812) -- (9.773,1.683) -- (10.050,1.532);
+\draw[navyc, line width=1.3pt] (6.450,0.998) -- (6.727,1.114) -- (7.004,1.239) -- (7.281,1.380) -- (7.558,1.613) -- (7.835,1.771) -- (8.112,1.952) -- (8.388,2.133) -- (8.665,2.200) -- (8.942,2.341) -- (9.219,2.505) -- (9.496,2.541) -- (9.773,2.588) -- (10.050,2.587);
+\node[anchor=west, inner sep=1pt, redc] at (10.300,2.350) {\figsml マスク画像の復元};
+\node[anchor=west, inner sep=1pt, navyc] at (10.300,1.950) {\figsml 物体分類で追加学習};
+\end{tikzpicture}
