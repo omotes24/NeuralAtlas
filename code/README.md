@@ -26,6 +26,16 @@ timm のネットワークは、名前を渡すだけで測れます。
 python scripts/2_measure.py ade vit_base_patch16_clip_224.openai
 ```
 
+## 新しい課題で、使う層を決める
+
+```python
+from unimodal.stopping import stop
+
+chosen, computed = stop(rates, n)      # rates: 層1, 2, ... の正答率 (学習用画像 n 枚の一個抜き交差検証)
+```
+
+`rates` には、ブロックを1つずつ計算するジェネレータも渡せます。正答率が有意に低下すると、そこで止まり、それより後のブロックは計算されません。`chosen` の層までを残し、後のブロックを取り除きます。
+
 ## 手順
 
 すべて、このフォルダで実行します。データの置き場所は、各スクリプトの先頭に書いてあります。
@@ -43,6 +53,7 @@ python scripts/2_measure.py ade vit_base_patch16_clip_224.openai
 | `python scripts/9_demand.py nets/cut6/0.5.pt` | 各ブロックが受け取る需要 | 付録I |
 | `python scripts/10_theorem.py` | 性質1、性質2、定理1の数値検証と、最小の例 | 5章、付録E |
 | `python scripts/11_exceptions.py elevation` | 単峰性が成り立たない場合 (`imagegpt`, `stage <名前>` も同じ) | 7章、付録H |
+| `python scripts/12_speed.py` | 残すブロックの数ごとの推論時間 | 8章、付録K |
 | `python scripts/recompute.py` | 論文の表と主な数値を、`results/` の測定値から計算し直す | 表2–4 |
 
 論文で使った画像の分類は、`results/ade_labels.npz` と `results/coco_labels.npz` にあります。$`k`$ 平均法の結果は計算環境によって変わるので、論文と同じ値を得るには、手順1の後に、この2つを `data/` にコピーします。
@@ -56,4 +67,4 @@ python scripts/2_measure.py ade vit_base_patch16_clip_224.openai
 | `unimodal/cues.py` | 色、質感、配置、輪郭を画素から計算する |
 | `unimodal/names.py`, `networks.py` | 測定したネットワークの一覧と、層の特徴の取り出し |
 | `unimodal/models.py`, `tasks.py` | 介入実験のネットワークと、物体課題、色課題 |
-| `unimodal/search.py` | フィボナッチ探索による層の選択 |
+| `unimodal/stopping.py` | 層の探索の打ち切り (式14) |

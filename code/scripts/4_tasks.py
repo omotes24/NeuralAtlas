@@ -3,6 +3,7 @@
 reads   data/vtab (scripts/3_vtab.py)
 writes  tables/tasks_<set>.npz:  probe|<network>|<task> = share of right answers of a linear probe [layers, 2]: leave-one-out on the training images, and on the test images
                                  pairs|<network>|<task> = ln d' of all pairs of classes [2 halves, layers, pairs] (for the set eleven)
+stopping.stop says at which layer the search could have stopped.  All layers are computed here to see whether a better one comes later.
 The probe is a ridge regression on one-against-the-rest targets;  its strength is chosen by the leave-one-out error, which has a closed form."""
 
 import os

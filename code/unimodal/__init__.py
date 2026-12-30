@@ -7,4 +7,4 @@ names.py          the public networks and the tasks (Appendix C and D)
 networks.py       the features of the layers of a public network (Appendix D)
 models.py         the 12-block networks that are trained here (Section 6, Appendix F)
 tasks.py          the object task and the colour task (Section 6, Appendix F)
-search.py         the best layer for a new task (Section 8)"""
+stopping.py       the layer for a new task: where the search can stop (Section 8, Appendix K)"""

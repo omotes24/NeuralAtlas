@@ -1,4 +1,4 @@
-\begin{thebibliography}{24}
+\begin{thebibliography}{25}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -96,6 +96,21 @@ Yulin Wang, Zanlin Ni, Shiji Song, Le~Yang, and Gao Huang.
   training.
 \newblock In \emph{International Conference on Learning Representations}, 2021.
 
+\bibitem[Evci et~al.(2022)Evci, Dumoulin, Larochelle, and
+  Mozer]{evci2022head2toe}
+Utku Evci, Vincent Dumoulin, Hugo Larochelle, and Michael~C. Mozer.
+\newblock {Head2Toe}: Utilizing intermediate representations for better
+  transfer learning.
+\newblock In \emph{International Conference on Machine Learning}, pages
+  6009--6033, 2022.
+
+\bibitem[Gromov et~al.(2025)Gromov, Tirumala, Shapourian, Glorioso, and
+  Roberts]{gromov2025deeper}
+Andrey Gromov, Kushal Tirumala, Hassan Shapourian, Paolo Glorioso, and
+  Daniel~A. Roberts.
+\newblock The unreasonable ineffectiveness of the deeper layers.
+\newblock In \emph{International Conference on Learning Representations}, 2025.
+
 \bibitem[Zhou et~al.(2019)Zhou, Zhao, Puig, Xiao, Fidler, Barriuso, and
   Torralba]{zhou2019ade}
 Bolei Zhou, Hang Zhao, Xavier Puig, Tete Xiao, Sanja Fidler, Adela Barriuso,
@@ -162,12 +177,6 @@ Sanghyun Woo, Shoubhik Debnath, Ronghang Hu, Xinlei Chen, Zhuang Liu, In~So
   autoencoders.
 \newblock In \emph{IEEE/CVF Conference on Computer Vision and Pattern
   Recognition}, 2023.
-
-\bibitem[Kiefer(1953)]{kiefer1953sequential}
-Jack Kiefer.
-\newblock Sequential minimax search for a maximum.
-\newblock \emph{Proceedings of the American Mathematical Society}, 4\penalty0
-  (3):\penalty0 502--506, 1953.
 
 \bibitem[Wightman(2019)]{wightman2019timm}
 Ross Wightman.

@@ -4,6 +4,7 @@ results/ade.npz          ln d' of 3,786 pairs of classes of ADE20K in the layers
 results/coco.npz         the same for 4,306 pairs of classes of COCO in 48 networks
 results/trained.npz      the same for the networks that were trained for the interventions
 results/tasks.npz        16 tasks of VTAB: ln d' in the layers of 11 networks (pairs), rates of right answers of linear probes (probe)
+results/speed.npz        milliseconds for one image when only the first 1, 2, ... blocks of a network are kept
 results/elevation.npz    the elevation of a toy, with and without the input embedding
 results/other.json       values whose tables are too large for this repository
 ade_labels.npz and coco_labels.npz hold the class of every image in the five classifications;  they are not needed here.
@@ -19,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, f"{HERE}/..")
 from unimodal.names import BIG, DEEP, ELEVEN, LARGE, NEW, TASKS
 from unimodal.ratio import classifications, only, ratio, rebuilt, rho
-from unimodal.search import fibonacci
+from unimodal.stopping import stop
 
 R = f"{HERE}/../results"
 
@@ -61,25 +62,19 @@ for k in ("both", "cut6", "cut9", "release6", "release9", "keep6", "small6", "sm
     right = other["right"].get(k)
     print(f"  {k:28s} {all_:5.2f}   " + "   ".join(f"{q:.2f}" for q in alone) + (f"     {100 * right[0]:.1f}  {100 * right[1]:.1f}" if right else ""), flush=True)
 
-print("Table 4   the best layer for a new task")
-same = {}
-for name, networks in (("12 to 27 layers", ELEVEN), ("32 or 40 layers", DEEP), ("24 layers", LARGE)):
-    try:
-        A = [tasks(f"probe|{n}|{t}") for n in networks for t in TASKS]
-    except KeyError:
-        continue
-    seen = [fibonacci(lambda l: a[l, 0], len(a)) for a in A]
-    chosen = {
-        "last layer": [len(a) - 1 for a in A],
-        "evenly spaced, as many": [max(sorted(set(np.round(np.linspace(0, len(a) - 1, len(s))).astype(int))), key=lambda l: a[l, 0]) for a, s in zip(A, seen)],
-        "Fibonacci search": [max(sorted(s), key=s.get) for s in seen],
-    }
-    print(f"  {len(networks)} networks with {name}: the search looks at {np.mean([len(s) for s in seen]):.1f} of {np.mean([len(a) for a in A]):.1f} layers")
-    for k, c in chosen.items():
-        v = 100 * np.array([a[a[:, 0].argmax(), 1] - a[l, 1] for a, l in zip(A, c)])
-        same.setdefault(k, []).extend(a[:, 0].argmax() == l for a, l in zip(A, c))
-        print(f"    {k:24s} loses {v.mean():5.2f} points on average, {v.max():4.1f} at most;  at most one point in {100 * (v <= 1 + 1e-6).mean():.0f} %")
-print("  the layer that all layers would choose:  " + ",  ".join(f"{k} {100 * np.mean(v):.0f} %" for k, v in same.items()) + f"   ({len(same['last layer'])} cases)")
+print("Table 4   the search for the best layer stops at the first significant decline")
+kept_time = {n: v / v[-1] for n, v in np.load(f"{R}/speed.npz").items()}
+images = {t: int(tasks(f"images|{t}")[0]) for t in TASKS}
+for text, networks in (("11 networks, on which the test was chosen", ELEVEN), ("12 other networks", DEEP + LARGE), ("all", ELEVEN + DEEP + LARGE)):
+    rows = []
+    for n in networks:
+        for t in TASKS:
+            a = tasks(f"probe|{n}|{t}")  # [layers, 2]: leave-one-out on the training images, test images
+            chosen, computed = stop(a[:, 0], images[t])
+            best = int(a[:, 0].argmax()) + 1
+            rows.append((a[-1, 1], a[chosen - 1, 1], a[best - 1, 1], computed / len(a), chosen / len(a), kept_time[n][chosen - 1], chosen == best))
+    last, rate, full, computed, kept, seconds, same = 100 * np.mean(np.array(rows, float), 0)
+    print(f"  {text:42s} right answers: last layer {last:.1f} %, stop {rate:.1f} %, all layers looked at {full:.1f} %;  computed {computed:.0f} %, kept {kept:.0f} % of the layers, {seconds:.0f} % of the time;  the same layer as all layers in {same:.0f} % of {len(rows)} cases")
 
 print("Section 7   where it does not hold")
 for size in ("small", "medium", "large"):

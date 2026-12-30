@@ -29,7 +29,7 @@ VTAB の19課題のうち, SUN397, Diabetic Retinopathy, DMLab を除く16課題
 
 \section{ネットワーク}
 \label{app:networks}
-重みは timm~\cite{wightman2019timm}で公開されているものを用いる. ImageGPT の重みは, 著者らが公開したものである. 入力の解像度は, 各ネットワークの学習時の値に合わせる. 特徴は画像の各位置のトークンの平均であり, クラストークンは含めない. 表\ref{tab:new}に\nNew 個, 表\ref{tab:big}に4億以上のパラメータをもつ\nBig 個のネットワークを示す. 名称は timm の表記に従う. 表\ref{tab:task}に, VTAB の課題別の $\rho$ を示す.
+重みは timm~\cite{wightman2019timm}で公開されているものを用いる. ImageGPT の重みは, 著者らが公開したものである. 入力の解像度は, 各ネットワークの学習時の値に合わせる. 特徴は画像の各位置のトークンの平均であり, クラストークンは含めない. 表\ref{tab:new}は\nNew 個, 表\ref{tab:big}は4億以上のパラメータをもつ\nBig 個のネットワークを示す. 名称は timm の表記に従う. 表\ref{tab:task}は, VTAB の課題別の $\rho$ を示す.
 \begin{table}[H]
 \centering
 \caption{\textbf{\nNew 個のトランスフォーマーの $\rho$.} 昇順に並べた.}
