@@ -705,7 +705,6 @@
  },
  "parameters_million": {
   "vit_so400m_patch14_siglip_224.webli": 428,
-  "vit_huge_patch14_224.mae": 631,
   "deit3_huge_patch14_224.fb_in22k_ft_in1k": 632,
   "vit_huge_patch14_clip_224.dfn5b": 632,
   "vit_huge_plus_patch16_dinov3.lvd1689m": 841,

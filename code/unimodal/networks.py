@@ -1,4 +1,4 @@
-"""The features of the layers of a public network (Appendix D).
+"""The features of the layers of a public network (Appendix E and F).
 
 A layer is the output of one block;  its features are the means of the channels over the positions, class tokens are not used.
 All weights come from timm (Hugging Face)."""
@@ -38,14 +38,30 @@ class Layers:
         return o[:, self.first :].float().mean(1) if o.ndim == 3 else o.float().mean((2, 3))
 
     @torch.no_grad()
+    def run(self, x):
+        """x: pictures [n, 3, H, W] in 0 ... 1  ->  the features of every layer"""
+        if x.shape[-1] != self.side:
+            x = F.interpolate(x, size=self.side, mode="bicubic", antialias=True).clamp(0, 1)
+        with torch.autocast(self.device, dtype=torch.bfloat16):
+            self.net.forward_features(((x - self.mean) / self.std).to(self.kind))
+        return [self.got[l] for l in self.use]
+
     def __call__(self, images, batch=128):
         """images: uint8 [n, H, W, 3] (an array or a memory map)  ->  [n, layers, features]"""
-        out = []
-        for i in range(0, len(images), batch):
-            y = torch.from_numpy(np.array(images[i : i + batch])).to(self.device).permute(0, 3, 1, 2).float() / 255
-            if y.shape[-1] != self.side:
-                y = F.interpolate(y, size=self.side, mode="bicubic", antialias=True).clamp(0, 1)
-            with torch.autocast(self.device, dtype=torch.bfloat16):
-                self.net.forward_features(((y - self.mean) / self.std).to(self.kind))
-            out.append(torch.stack([self.got[l] for l in self.use], 1))
-        return torch.cat(out)
+        return torch.cat([torch.stack(self.run(pictures(images[i : i + batch], self.device)), 1) for i in range(0, len(images), batch)])
+
+
+class Tokens(Layers):
+    """the tokens of the layers of a public network:  run(x)  ->  [layers, n, g * g, features]"""
+
+    def pool(self, o):
+        g = int(o.shape[1] ** 0.5)  # class and register tokens stand in front of the tokens of the picture
+        return o[:, o.shape[1] - g * g :].float()
+
+    def run(self, x):
+        return torch.stack(super().run(x))
+
+
+def pictures(images, device):
+    """uint8 [n, H, W, 3]  ->  [n, 3, H, W] in 0 ... 1"""
+    return torch.from_numpy(np.array(images)).to(device).permute(0, 3, 1, 2).float() / 255

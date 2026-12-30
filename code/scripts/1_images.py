@@ -1,4 +1,4 @@
-"""The images on which the separability is measured (Appendix C):   python scripts/1_images.py ade | coco
+"""The images on which the separability is measured (Appendix D):   python scripts/1_images.py ade | coco
 
 ade     reads   data/ade/*.parquet: huggingface.co/datasets/1aurent/ADE20K
                 data/categories_places365.txt: github.com/CSAILVision/places365 (the names of the kinds of places)

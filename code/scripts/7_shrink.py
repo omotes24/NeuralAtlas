@@ -1,4 +1,4 @@
-"""A finished network is taught to give the same last features with less weight (Section 6.4)
+"""A finished network is taught to give the same last features with less weight (Section 7.4)
 
 python scripts/7_shrink.py --start nets/cut6/1.pt --out small6
 python scripts/7_shrink.py --start nets/cut6/1.pt --out small6_fixed --fixed      the input embedding is not taught

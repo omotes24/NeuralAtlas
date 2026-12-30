@@ -1,4 +1,4 @@
-\begin{thebibliography}{25}
+\begin{thebibliography}{32}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -31,6 +31,14 @@ Oscar Skean, Md~Rifat Arefin, Dan Zhao, Niket Patel, Jalal Naghiyev, Yann
 \newblock Layer by layer: Uncovering hidden representations in language models.
 \newblock In \emph{International Conference on Machine Learning}, 2025.
 
+\bibitem[Bolya et~al.(2025)Bolya, Huang, Sun, Cho, Madotto, Wei, Ma, Zhi,
+  Rajasegaran, Bangalath, et~al.]{bolya2025perception}
+Daniel Bolya, Po-Yao Huang, Peize Sun, Jang~Hyun Cho, Andrea Madotto, Chen Wei,
+  Tengyu Ma, Jiale Zhi, Jathushan Rajasegaran, Hanoona Bangalath, et~al.
+\newblock Perception encoder: The best visual embeddings are not at the output
+  of the network.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2025.
+
 \bibitem[Sawmya et~al.(2025)Sawmya, Adler, and Shavit]{sawmya2025birth}
 Shashata Sawmya, Micah Adler, and Nir Shavit.
 \newblock The birth of knowledge: Emergent features across time, space, and
@@ -44,6 +52,17 @@ Mark Chen, Alec Radford, Rewon Child, Jeffrey Wu, Heewoo Jun, David Luan, and
 \newblock Generative pretraining from pixels.
 \newblock In \emph{International Conference on Machine Learning}, pages
   1691--1703, 2020.
+
+\bibitem[Kornblith et~al.(2019)Kornblith, Norouzi, Lee, and
+  Hinton]{kornblith2019cka}
+Simon Kornblith, Mohammad Norouzi, Honglak Lee, and Geoffrey Hinton.
+\newblock Similarity of neural network representations revisited.
+\newblock In \emph{ICML}, 2019.
+
+\bibitem[Huh et~al.(2024)Huh, Cheung, Wang, and Isola]{huh2024platonic}
+Minyoung Huh, Brian Cheung, Tongzhou Wang, and Phillip Isola.
+\newblock Position: The {Platonic} representation hypothesis.
+\newblock In \emph{ICML}, 2024.
 
 \bibitem[Karkar et~al.(2020)Karkar, Ayed, de~B{\'e}zenac, and
   Gallinari]{karkar2020least}
@@ -134,13 +153,6 @@ Oriane Sim{\'e}oni, Huy~V. Vo, Maximilian Seitzer, Federico Baldassarre, Maxime
 \newblock {DINOv3}.
 \newblock \emph{arXiv preprint arXiv:2508.10104}, 2025.
 
-\bibitem[He et~al.(2022)He, Chen, Xie, Li, Doll{\'a}r, and Girshick]{he2022mae}
-Kaiming He, Xinlei Chen, Saining Xie, Yanghao Li, Piotr Doll{\'a}r, and Ross
-  Girshick.
-\newblock Masked autoencoders are scalable vision learners.
-\newblock In \emph{IEEE/CVF Conference on Computer Vision and Pattern
-  Recognition}, 2022.
-
 \bibitem[Zhai et~al.(2019)Zhai, Puigcerver, Kolesnikov, Ruyssen, Riquelme,
   Lucic, Djolonga, Pinto, Neumann, Dosovitskiy, et~al.]{zhai2019vtab}
 Xiaohua Zhai, Joan Puigcerver, Alexander Kolesnikov, Pierre Ruyssen, Carlos
@@ -182,5 +194,38 @@ Sanghyun Woo, Shoubhik Debnath, Ronghang Hu, Xinlei Chen, Zhuang Liu, In~So
 Ross Wightman.
 \newblock {PyTorch} image models.
 \newblock \url{https://github.com/huggingface/pytorch-image-models}, 2019.
+
+\bibitem[Song et~al.(2015)Song, Lichtenberg, and Xiao]{song2015sunrgbd}
+Shuran Song, Samuel~P. Lichtenberg, and Jianxiong Xiao.
+\newblock {SUN RGB-D}: A {RGB-D} scene understanding benchmark suite.
+\newblock In \emph{IEEE Conference on Computer Vision and Pattern Recognition},
+  2015.
+
+\bibitem[Xu et~al.(2018)Xu, Yang, Fan, Yue, Liang, Yang, and
+  Huang]{xu2018youtubevos}
+Ning Xu, Linjie Yang, Yuchen Fan, Dingcheng Yue, Yuchen Liang, Jianchao Yang,
+  and Thomas Huang.
+\newblock {YouTube-VOS}: A large-scale video object segmentation benchmark.
+\newblock \emph{arXiv preprint arXiv:1809.03327}, 2018.
+
+\bibitem[Tian et~al.(2019)Tian, Shen, Chen, and He]{tian2019fcos}
+Zhi Tian, Chunhua Shen, Hao Chen, and Tong He.
+\newblock {FCOS}: Fully convolutional one-stage object detection.
+\newblock In \emph{IEEE/CVF International Conference on Computer Vision}, 2019.
+
+\bibitem[Wolf et~al.(2020)Wolf, Debut, Sanh, Chaumond, Delangue, Moi, Cistac,
+  Rault, Louf, Funtowicz, et~al.]{wolf2020transformers}
+Thomas Wolf, Lysandre Debut, Victor Sanh, Julien Chaumond, Clement Delangue,
+  Anthony Moi, Pierric Cistac, Tim Rault, R{\'e}mi Louf, Morgan Funtowicz,
+  et~al.
+\newblock Transformers: State-of-the-art natural language processing.
+\newblock In \emph{Conference on Empirical Methods in Natural Language
+  Processing: System Demonstrations}, 2020.
+
+\bibitem[Vitale(2000)]{vitale2000comparisons}
+Richard~A. Vitale.
+\newblock Some comparisons for {Gaussian} processes.
+\newblock \emph{Proceedings of the American Mathematical Society},
+  128:\penalty0 3043--3046, 2000.
 
 \end{thebibliography}

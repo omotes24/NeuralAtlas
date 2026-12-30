@@ -1,4 +1,4 @@
-"""Four statistics of an image, computed from its pixels; no trained network is used (Appendix C).
+"""Four statistics of an image, computed from its pixels; no trained network is used (Appendix D).
 
     CUES[name](x)       x: images [n, 3, H, W] in [-1, 1]  ->  [n, D]
 

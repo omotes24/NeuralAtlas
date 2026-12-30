@@ -1,6 +1,6 @@
-"""The names of the public networks (in timm) and of the tasks (Appendix C and D)."""
+"""The names of the public networks (in timm) and of the tasks (Appendix D, E, F and H)."""
 
-NEW = (  # the 48 transformers of Table 2; six of them (Mixer, gMixer, ResMLP) mix the positions with an MLP
+NEW = (  # the 48 transformers of Tables 2, 3 and 8; six of them (Mixer, gMixer, ResMLP) mix the positions with an MLP
     "vit_base_patch16_224.orig_in21k",
     "vit_large_patch16_224.augreg_in21k",
     "vit_base_patch32_224.augreg_in21k",
@@ -51,9 +51,8 @@ NEW = (  # the 48 transformers of Table 2; six of them (Mixer, gMixer, ResMLP) m
     "vit_base_patch16_siglip_gap_224.webli",
 )
 
-BIG = (  # the 14 transformers with 0.4 to 6.7 billion parameters
+BIG = (  # the 13 transformers of Tables 2, 3 and 9 with 0.4 to 6.7 billion parameters
     "vit_so400m_patch14_siglip_224.webli",
-    "vit_huge_patch14_224.mae",
     "deit3_huge_patch14_224.fb_in22k_ft_in1k",
     "vit_huge_patch14_clip_224.dfn5b",
     "vit_huge_plus_patch16_dinov3.lvd1689m",
@@ -68,7 +67,7 @@ BIG = (  # the 14 transformers with 0.4 to 6.7 billion parameters
     "vit_7b_patch16_dinov3.lvd1689m",
 )
 
-ELEVEN = (  # the networks of the 16 tasks of VTAB (12 to 27 layers)
+ELEVEN = (  # the networks of the 16 tasks of VTAB and of the tasks of small regions (12 to 27 layers)
     "vit_base_patch16_224.augreg_in21k",
     "deit3_base_patch16_224.fb_in1k",
     "vit_base_patch16_clip_224.openai",
@@ -82,7 +81,7 @@ ELEVEN = (  # the networks of the 16 tasks of VTAB (12 to 27 layers)
     "vit_so400m_patch14_siglip_224.webli",
 )
 
-DEEP = (  # 32 or 40 layers, for the choice of a layer (Section 8)
+DEEP = (  # 32 or 40 layers, for the choice of a layer (Section 9)
     "vit_huge_patch14_clip_224.dfn5b",
     "vit_huge_plus_patch16_dinov3.lvd1689m",
     "deit3_huge_patch14_224.fb_in22k_ft_in1k",
@@ -91,7 +90,7 @@ DEEP = (  # 32 or 40 layers, for the choice of a layer (Section 8)
     "vit_giant_patch16_gap_224.in22k_ijepa",
 )
 
-LARGE = (  # 24 layers, for the choice of a layer (Section 8)
+LARGE = (  # 24 layers, for the choice of a layer (Section 9)
     "vit_large_patch16_224.augreg_in21k",
     "vit_large_patch14_clip_224.datacompxl",
     "vit_large_patch16_siglip_256.v2_webli",
@@ -118,4 +117,77 @@ TASKS = (  # 16 of the 19 tasks of VTAB (all but SUN397, Diabetic Retinopathy an
     "pets",
     "resisc45",
 )
+REGIONS = {  # the tasks of small regions (Table 4, Appendix F)
+    "names": "segmentation",
+    "kind": "detection: kind",
+    "box": "detection: box",
+    "roi": "things inside boxes",
+    "parts": "segmentation of parts",
+    "pose": "pose",
+    "edge": "borders of objects",
+    "stroke": "directions of edges",
+    "colour": "colour",
+    "place": "place in the picture",
+    "depth": "depth",
+    "normal": "directions of surfaces",
+    "track": "tracking",
+}
+
+OTHER = {  # transformers that were trained for another task than image classification, by their names in the library transformers (Table 11, Appendix H)
+    "hustvl/yolos-small": "detection",
+    "hustvl/yolos-base": "detection",
+    "google/owlvit-base-patch16": "detection",
+    "google/owlvit-large-patch14": "detection",
+    "google/owlv2-base-patch16": "detection",
+    "facebook/sam-vit-base": "segmentation",
+    "tue-mps/ade20k_semantic_eomt_large_512": "segmentation",
+    "tue-mps/coco_panoptic_eomt_large_640": "segmentation",
+    "microsoft/beit-base-finetuned-ade-640-640": "segmentation",
+    "microsoft/beit-large-finetuned-ade-640-640": "segmentation",
+    "depth-anything/Depth-Anything-V2-Small-hf": "depth",
+    "depth-anything/Depth-Anything-V2-Base-hf": "depth",
+    "depth-anything/Depth-Anything-V2-Large-hf": "depth",
+    "Intel/dpt-large": "depth",
+    "Intel/dpt-beit-large-512": "depth",
+    "usyd-community/vitpose-base-simple": "pose",
+    "usyd-community/vitpose-base": "pose",
+    "microsoft/trocr-base-printed": "reading",
+}
+
+BLOCKS = {  # the networks with more than 14 blocks, of which 14 at equal distances were measured
+    "vit_pwee_patch16_reg1_gap_256.sbb_in1k": 16,
+    "vit_so150m_patch16_reg4_gap_256.sbb_e250_in12k": 18,
+    "vit_mediumd_patch16_reg4_gap_256.sbb2_e200_in12k": 20,
+    "vit_large_patch16_224.augreg_in21k": 24,
+    "vit_large_patch14_clip_224.laion2b": 24,
+    "vit_large_patch14_clip_224.datacompxl": 24,
+    "vit_large_patch14_clip_224.metaclip_400m": 24,
+    "vit_large_patch14_clip_224.dfn2b": 24,
+    "beit_large_patch16_224.in22k_ft_in22k": 24,
+    "beitv2_large_patch16_224.in1k_ft_in22k": 24,
+    "eva02_large_patch14_224.mim_m38m": 24,
+    "mixer_l16_224.goog_in21k": 24,
+    "gmixer_24_224.ra3_in1k": 24,
+    "cait_xxs24_224.fb_dist_in1k": 24,
+    "aimv2_large_patch14_224.apple_pt_dist": 24,
+    "vit_large_patch16_dinov3.lvd1689m": 24,
+    "vit_large_patch16_siglip_256.webli": 24,
+    "vit_large_patch16_siglip_256.v2_webli": 24,
+    "aimv2_1b_patch14_224.apple_pt": 24,
+    "aimv2_3b_patch14_224.apple_pt": 24,
+    "vit_so400m_patch14_siglip_224.webli": 27,
+    "deit3_huge_patch14_224.fb_in22k_ft_in1k": 32,
+    "vit_huge_patch14_clip_224.dfn5b": 32,
+    "vit_huge_plus_patch16_dinov3.lvd1689m": 32,
+    "resmlp_36_224.fb_in1k": 36,
+    "cait_xxs36_224.fb_dist_in1k": 36,
+    "vit_giant_patch16_gap_224.in22k_ijepa": 40,
+    "eva_giant_patch14_clip_224.laion400m": 40,
+    "vit_giant_patch14_dinov2.lvd142m": 40,
+    "vit_giantopt_patch16_siglip_256.v2_webli": 40,
+    "vit_7b_patch16_dinov3.lvd1689m": 40,
+    "vit_gigantic_patch14_clip_224.laion2b": 48,
+    "eva02_enormous_patch14_clip_224.laion2b": 64,
+}
+
 SETS = dict(new=NEW, big=BIG, eleven=ELEVEN, deep=DEEP, large=LARGE)
