@@ -1,4 +1,4 @@
-"""The networks that are trained here: 12 blocks, 256 features in every layer, residual connections (Section 7, Appendix K).
+"""The networks that are trained here: 12 blocks, 256 features in every layer, residual connections (Section 7, Appendix M).
 
     conv          x + W2 gelu(W1 norm(depthwise 7 x 7 x))
     transformer   x + attention(norm x), then x + W2 gelu(W1 norm x)

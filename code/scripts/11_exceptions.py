@@ -1,4 +1,4 @@
-"""Where the trajectories are not unimodal (Section 8, Appendix M)
+"""Where the trajectories are not unimodal (Section 8, Appendix O)
 
 python scripts/11_exceptions.py elevation                   the elevation of a toy, with and without the input embedding, in the eleven transformers of Section 4.5
 python scripts/11_exceptions.py imagegpt                    ImageGPT, which predicts the pixels one after the other

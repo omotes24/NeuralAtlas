@@ -1,4 +1,4 @@
-"""The images for the training (Appendix K):   python scripts/5_imagenet.py <folder with one folder of JPEG files for each of the 1,000 classes>
+"""The images for the training (Appendix M):   python scripts/5_imagenet.py <folder with one folder of JPEG files for each of the 1,000 classes>
 
 writes  data/imagenet/x_00.npy ... x_63.npy   uint8 [n, 128, 128, 3], the shorter side 128 pixels, the middle square;  every image goes to a file drawn at random, so that every file is a random sample of all
         data/imagenet/y_00.npy ... y_63.npy   class 0 ... 999, in the order of the names of the folders

@@ -1,4 +1,4 @@
-"""The two tasks, and the random crops (Section 7, Appendix K).
+"""The two tasks, and the random crops (Section 7, Appendix M).
 
 object task   the class of the image
 colour task   the mean colour of the crop on three axes (lightness, red - blue, green - violet), each in one of four equally frequent steps"""

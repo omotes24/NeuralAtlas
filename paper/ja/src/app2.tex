@@ -24,52 +24,129 @@ A=\mathbb{E}\Bigl[\max_k\,\pi_k\exp\Bigl(X_k-\frac{1}{2}C_{kk}\Bigr)\Bigr]
 
 \section{理論の導出}
 \label{app:theory}
-\subsection{性質1と性質2}
-ブロック $\ell$ の計算を
+\subsection{定理\ref{thm:same}の前提と学習の速さ}
+\label{app:speed}
+\para{前提.} 一般の $\mathbf{A}_\ell$ について, 成分 $a$ の強さを $c_a(\ell)=\langle z_a\,u_a\!\cdot x_\ell\rangle$ と定義する. $\langle\cdot\rangle$ は画像についての平均である. すべての $\mathbf{A}_\ell$ が対角のとき, 成分 $a$ と $b$ を混ぜる要素($a\neq b$)は最後の層の強さを変えない. したがって, 損失が強さだけで決まるとき, この要素の勾配は0であり, $\mathbf{A}_\ell$ は学習を通じて対角のままである. 損失が画像の特徴の内積だけで決まり, $z_a$ が互いに独立で符号について対称に分布するときも, この要素の勾配は0である. $z_a$ の符号を変えると, 損失は変わらないが, この要素の勾配は符号を変えるからである. 対照学習の損失はこの場合にあたる.
+
+\para{学習の速さ.} ブロック $\ell$ の学習の速さを $\eta_\ell$ とすると, 式\eqref{eq:flow}の右辺は $\eta_\ell$ 倍になり, 解は $(1+\alpha_{a\ell})^2=1+2\eta_\ell T_a$ である. $T_a=\int E_a\,\mathrm{d}t$ はブロックによらない. 1つのブロックによる変化が小さいとき, $\ln(1+\alpha_{a\ell})\approx\eta_\ell T_a$ である. すなわち, 変化の大きさは $\eta_\ell$ に比例し, 変化の向き $(T_1,T_2,\dots)$ はすべてのブロックで等しい.
+
+\para{数値検証.} 本研究は6個の成分をもつ線形の残差ネットワークを勾配法で学習させた. 層の数は4, 12, 24である. 学習のどの時点でも, ブロックの間の倍率の差は$10^{-15}$ 以下であり, 層の占有率と式\eqref{eq:straight}の差は$10^{-14}$ 以下であった. 両端が等しいネットワークの占有率は, 層の数によらず0.01以下の差で同じ経路の上に並んだ. 12個のブロックの学習の速さが最大16倍異なるとき, 経路から最も離れた層の距離は経路の長さの\toyOff\%であった.
+
+\para{学習済みのブロックの違い.} 定理\ref{thm:same}の条件のもとではすべてのブロックが同じ計算を行うので, ブロックを交換しても出力は変わらない. 学習済みのトランスフォーマーはこの性質をもたなかった. 本研究は\swN 個のトランスフォーマーで隣り合う2つのブロックを交換し, 最後の層の $\ln d'$ の変化を測定した. この変化の大きさは, ブロックを1つ除いたときの変化の\swLo 倍から\swHi 倍であった. すなわち, 学習済みのブロックは互いに異なる計算を行う. 定理\ref{thm:same}が学習済みのトランスフォーマーについて説明するのは, 各ブロックが可分性を変える向きであり, 各ブロックの計算ではない.
+
+\subsection{占有率と可分性}
+\label{app:share}
+\para{式\eqref{eq:share}.} 特徴の次元 $j$ が $\sum_a\omega_{ja}c_az_a$ であり, $\omega_{ja}$ が互いに独立な標準正規乱数であるとする. $p$ が成分の数より十分に小さく, $z_a$ のクラス内の分散が1であるとき, クラス内共分散行列は $\bigl(\sum_ac_a^2\bigr)\mathbf{I}$ に, クラス対 $i$ の平均の差の2乗長は $p\sum_ac_a^2\delta_{ia}^2$ に近づく. この2つの比が式\eqref{eq:share}である.
+
+\para{式\eqref{eq:straight}.} 定理\ref{thm:same}より $c_a(\ell)=c_a(0)^{1-s}c_a(L)^s$ である. 占有率は $c_a(\ell)^2$ を全成分の和で割った値なので, 式\eqref{eq:straight}が成り立ち,
+\begin{equation}
+H(s)=-\ln\sum_a\pi_a(0)^{1-s}\pi_a(1)^s
+\label{eq:common}
+\end{equation}
+である. 和の各項は $s$ の指数関数なので, 和は対数凸であり, $H$ は上に凸である. $H(0)=H(1)=0$ なので $H\geq0$ である. 上に凸な関数と1次関数の和は上に凸なので, $\ln\pi_a$ は単峰である.
+
+\para{可分性.} クラス対 $i$ を区別する成分の占有率が同じ割合で変わるとき, 式\eqref{eq:share}と式\eqref{eq:straight}より,
+\begin{equation}
+v_i(s)=(1-s)\,v_i(0)+s\,v_i(1)+\frac{1}{2}H(s)
+\label{eq:pairline}
+\end{equation}
+が成り立つ. 右辺の第3項はすべてのクラス対に共通であり, $v_i$ は単峰である. クラス対 $i$ を区別する成分の占有率が異なる割合で変わるとき, 右辺に $s$ について下に凸な項が加わる. この項が第3項より大きく曲がるとき, 可分性は一度下がった後に再び上がる.
+
+\para{帰結の検証.} \ref{sec:straight}節の検証では, 本研究は各層の $\ln d'$ から全クラス対についての加重平均を引いた. この加重平均が共通の量である. 残りの変化のうち1本の直線の上にある割合は, 共通の経路の14点の分散に第1主成分が占める割合である. 予測に用いる直線は, 測定対象と異なる系統のトランスフォーマーの全層の平均と第1主成分が定める. 本研究は半数のクラス対から層ごとの共通の量と直線上の位置を求め, 残りのクラス対の可分性を予測した. COCO の48個のトランスフォーマーでは, 誤差は直線を用いる場合に\whyCLine\%, 曲線を用いる場合に\whyCCurve\%であった. 共通の量が上に凸であることは, 直線上の位置の2次関数で共通の量を近似したときの2次の係数が負であることで判定した.
+
+\subsection{非線形のブロックをもつネットワーク}
+\label{app:once}
+非線形のブロックをもつネットワークでは, 成分の価値は層によって変わりうる. 本節は価値が層の間でどのように変わるかを導き, 正規化をもたないネットワークで成分の強さが層に沿って単峰になることを証明する. ブロック $\ell$ の計算を
 \begin{equation}
 x_\ell=x_{\ell-1}+\mathbf{V}_\ell\,h_\ell(x_{\ell-1})
 \label{eq:block}
 \end{equation}
-と書く. $\mathbf{V}_\ell$ は残差を出力する線形写像であり, $h_\ell$ はブロックの残りの計算である. $h_\ell$ は正規化, 畳み込み, 自己注意, 活性化関数を含んでよい. 学習は損失 $\mathcal{L}$ と重み減衰 $\frac{\lambda}{2}\sum\|\cdot\|^2$ の和に対する勾配流とする. $\delta_\ell=\partial\mathcal{L}/\partial x_\ell$ とおく. 成分は直交射影 $\mathbf{P}$ を用いて $\mathbf{P}x_\ell=c_\ell a$ と表され, 需要は $q_\ell=-\langle a\cdot\delta_\ell\rangle$, 書き込む重みの2乗和は $w_\ell=\|\mathbf{P}\mathbf{V}_\ell\|^2$ である.
+と書く. $\mathbf{V}_\ell$ は残差を出力する線形写像であり, $h_\ell$ はブロックの残りの計算である. $h_\ell$ は正規化, 畳み込み, 自己注意, 活性化関数を含んでよい. 学習は損失 $\mathcal{L}$ と重み減衰 $\frac{\lambda}{2}\sum\|\cdot\|^2$ の和に対する勾配流とする. $\delta_\ell=\partial\mathcal{L}/\partial x_\ell$ とおく.
 
-\para{性質1.} 勾配流のもとで $\dot{\mathbf{V}}_\ell=-\langle\delta_\ell h_\ell^\top\rangle-\lambda\mathbf{V}_\ell$ である. 両辺と $\mathbf{P}\mathbf{V}_\ell$ の内積をとると,
+成分は直交射影 $\mathbf{P}$ を用いて $\mathbf{P}x_\ell=c_\ell\,a$ と表される. $a$ は層によらない画像の関数, $c_\ell\geq0$ は強さである. 強さを高めたときに損失が減る速さ $q_\ell=-\langle a\cdot\delta_\ell\rangle$ を\term{需要}と呼ぶ. 価値は強さと需要の積 $c_\ell q_\ell$ であり, その符号は需要の符号と等しい.
+
+\para{性質1(ブロックは需要に従って強さを変える).} 成分に書き込む重みの2乗和を $w_\ell=\|\mathbf{P}\mathbf{V}_\ell\|^2$ とする. 勾配流のもとで $\dot{\mathbf{V}}_\ell=-\langle\delta_\ell h_\ell^\top\rangle-\lambda\mathbf{V}_\ell$ である. 両辺と $\mathbf{P}\mathbf{V}_\ell$ の内積をとると,
 \begin{equation}
-\frac{1}{2}\frac{\mathrm{d}w_\ell}{\mathrm{d}t}=-\bigl\langle\mathbf{P}(x_\ell-x_{\ell-1})\cdot\delta_\ell\bigr\rangle-\lambda w_\ell
-\label{eq:general}
+\frac{1}{2}\frac{\mathrm{d}w_\ell}{\mathrm{d}t}=(c_\ell-c_{\ell-1})\,q_\ell-\lambda w_\ell
+\label{eq:write}
 \end{equation}
-を得る. $\mathbf{P}(x_\ell-x_{\ell-1})=(c_\ell-c_{\ell-1})a$ を代入すると, 式\eqref{eq:write}になる. $\mathbf{V}_\ell$ が0で初期化されるとき, 式\eqref{eq:write}の解は
+を得る. $\mathbf{V}_\ell$ が0で初期化されるとき, この式の解は
 \begin{equation}
-w_\ell(t)=2\int_0^te^{-2\lambda(t-s)}(c_\ell-c_{\ell-1})\,q_\ell\,\mathrm{d}s
+w_\ell(t)=2\int_0^te^{-2\lambda(t-r)}(c_\ell-c_{\ell-1})\,q_\ell\,\mathrm{d}r
 \label{eq:history}
 \end{equation}
-である. $w_\ell\geq0$ より, 強さの変化と需要の積は学習を通じた加重平均として負にならない. この性質は$\lambda=0$ でも成り立つ.
+である. $w_\ell\geq0$ より, 強さの変化と需要の積は学習を通じた加重平均として負にならない. すなわち, ブロックは需要が正の成分を強め, 需要が負の成分を弱める.
 
-\para{性質2.} 式\eqref{eq:block}に連鎖律を適用すると $\delta_{\ell-1}=\delta_\ell+(\partial h_\ell/\partial x_{\ell-1})^{\!\top}\mathbf{V}_\ell^\top\delta_\ell$ となる. 両辺と $-a$ の内積をとって平均すると, 式\eqref{eq:stack}を得る. ここで $u_\ell=-\langle(\partial h_\ell/\partial x_{\ell-1})\,a\cdot\mathbf{V}_\ell^\top\delta_\ell\rangle$ である.
+\para{性質2(残差接続は需要を前の層に伝える).} 式\eqref{eq:block}に連鎖律を適用すると $\delta_{\ell-1}=\delta_\ell+(\partial h_\ell/\partial x_{\ell-1})^{\!\top}\mathbf{V}_\ell^\top\delta_\ell$ となる. 両辺と $-a$ の内積をとって平均すると,
+\begin{equation}
+q_{\ell-1}=q_\ell+u_\ell
+\label{eq:stack}
+\end{equation}
+を得る. $u_\ell=-\langle(\partial h_\ell/\partial x_{\ell-1})\,a\cdot\mathbf{V}_\ell^\top\delta_\ell\rangle$ は, ブロック $\ell$ が成分を入力として用いることで減らす損失である. ブロック $\ell$ が成分を用いなければ $u_\ell=0$ であり, 需要はそのまま前の層に伝わる. 線形の残差ネットワークでは $u_\ell=\alpha_{a\ell}q_\ell$ であり, 価値 $c_\ell q_\ell$ は層によらない.
 
-\subsection{定理\ref{thm:once}の証明}
-正規化をもたないネットワークを$h_\ell(x)=\phi_\ell(\mathbf{U}_\ell x)$ の形で定義する. $\mathbf{U}_\ell$ は入力を読み出す線形写像であり, $\phi_\ell$ は重みをもたない任意の関数である. MLP では $\phi_\ell$ は活性化関数であり, 自己注意ではクエリ, キー, バリューから出力を求める計算である.
-
-$g_\ell=\partial\mathcal{L}/\partial(\mathbf{U}_\ell x_{\ell-1})$ とおくと, $\delta_{\ell-1}=\delta_\ell+\mathbf{U}_\ell^\top g_\ell$, $\dot{\mathbf{U}}_\ell=-\langle g_\ell x_{\ell-1}^\top\rangle-\lambda\mathbf{U}_\ell$ である. 後者と $\mathbf{U}_\ell\mathbf{P}$ の内積をとると,
+\begin{theorem}[単峰性]
+\label{thm:once}
+残差ネットワークの各ブロックの残差が学習する2つの線形写像と, その間の重みをもたない関数からなり, 正規化を含まないとする. 重み減衰($\lambda>0$)のもとでの学習が停留点に達したとき, 任意の成分の需要は層に沿って増加せず, 任意の成分の強さは層に沿って単峰である.
+\end{theorem}
+\begin{proof}
+$h_\ell(x)=\phi_\ell(\mathbf{U}_\ell x)$ と書く. $\mathbf{U}_\ell$ は入力を読み出す線形写像であり, $\phi_\ell$ は重みをもたない任意の関数である. MLP では $\phi_\ell$ は活性化関数であり, 自己注意ではクエリ, キー, バリューから出力を求める計算である. $g_\ell=\partial\mathcal{L}/\partial(\mathbf{U}_\ell x_{\ell-1})$ とおくと, $\delta_{\ell-1}=\delta_\ell+\mathbf{U}_\ell^\top g_\ell$, $\dot{\mathbf{U}}_\ell=-\langle g_\ell x_{\ell-1}^\top\rangle-\lambda\mathbf{U}_\ell$ である. 後者と $\mathbf{U}_\ell\mathbf{P}$ の内積をとると,
 \begin{equation}
 \frac{1}{2}\frac{\mathrm{d}}{\mathrm{d}t}\|\mathbf{U}_\ell\mathbf{P}\|^2=c_{\ell-1}u_\ell-\lambda\|\mathbf{U}_\ell\mathbf{P}\|^2
 \label{eq:read}
 \end{equation}
 を得る. 停留点では左辺が0なので, $c_{\ell-1}u_\ell=\lambda\|\mathbf{U}_\ell\mathbf{P}\|^2\geq0$ である. $c_{\ell-1}>0$ のとき, $u_\ell\geq0$ である. $c_{\ell-1}=0$ のとき, $\mathbf{U}_\ell\mathbf{P}=\mathbf{0}$ なので, $u_\ell=0$ である. よって, 式\eqref{eq:stack}より $q_{\ell-1}\geq q_\ell$ が成り立つ.
 
-停留点では式\eqref{eq:write}の左辺も0なので, $(c_\ell-c_{\ell-1})q_\ell=\lambda w_\ell\geq0$ である. $c_\ell\neq c_{\ell-1}$ であれば $w_\ell>0$ なので, $c_\ell-c_{\ell-1}$ と $q_\ell$ の符号は等しい. $q_\ell$ は $\ell$ について増加しないので, その符号は正から負へ高々一度だけ変わる. したがって, $c_\ell$ は単峰である. \hfill$\square$
+停留点では式\eqref{eq:write}の左辺も0なので, $(c_\ell-c_{\ell-1})q_\ell=\lambda w_\ell\geq0$ である. $c_\ell\neq c_{\ell-1}$ であれば $w_\ell>0$ なので, $c_\ell-c_{\ell-1}$ と $q_\ell$ の符号は等しい. $q_\ell$ は $\ell$ について増加しないので, その符号は正から負へ高々一度だけ変わる. したがって, $c_\ell$ は単峰である.
+\end{proof}
+この証明は, 停留点での各層の重みを入力と損失の勾配で表す関係~\cite{boix2026fact}を, 残差接続を通して全ブロックについて結びつける. \ref{sec:law}章で測定したネットワークのうち, 定理の仮定に最も近いのは, データに依存する正規化を用いない ResMLP~\cite{touvron2021resmlp}の\resN 個である. この\resN 個の $\rho$ は\resMin から\resMax であった.
+\begin{figure}[t]
+\centering
+\figinput{fig_need}
+\caption{\textbf{停留点における強さと需要.} 1次元の入力をもつ8ブロックの残差ネットワークの例である. (a) 入力の向きの成分の強さ. (b) 同じ成分の需要. 縦線は需要の符号が変わる位置を示す.}
+\label{fig:need}
+\end{figure}
 
-\para{数値検証.} 本研究は5ブロック, 幅8のネットワークを無作為な重みで構成し, 式\eqref{eq:general}と式\eqref{eq:read}に対応する等式の両辺を, 無作為な3次元の射影について独立に計算した. MLP だけのネットワークと, 自己注意と MLP を交互に重ねたネットワークの両方で, 両辺の差は$4\times10^{-15}$ 以下である. 図\ref{fig:need}の例では停留点での等式 $(c_\ell-c_{\ell-1})q_\ell=\lambda w_\ell$ と $c_{\ell-1}u_\ell=\lambda\|\mathbf{U}_\ell\mathbf{P}\|^2$ の両辺の差は$3\times10^{-15}$ 以下である. 両辺の値は$5\times10^{-6}$ から$6\times10^{-3}$ である.
+\para{例と数値検証.} 図\ref{fig:need}は定理の最小の例を示す. ネットワークは1次元の変数を入力として受け取る. 課題は, この変数を別の向きに6倍で出力し元の向きには残さないことである. 停留点まで学習させると, 元の向きの成分の強さは一度上がった後に下がった. 強さが最大となる層は需要の符号が変わる層と一致した. この例では, 停留点での等式 $(c_\ell-c_{\ell-1})q_\ell=\lambda w_\ell$ と $c_{\ell-1}u_\ell=\lambda\|\mathbf{U}_\ell\mathbf{P}\|^2$ の両辺の差は$3\times10^{-15}$ 以下であり, 両辺の値は$5\times10^{-6}$ から$6\times10^{-3}$ である. 本研究は5ブロック, 幅8のネットワークを無作為な重みで構成し, 式\eqref{eq:write}と式\eqref{eq:read}に対応する等式の両辺を, 無作為な3次元の射影について独立に計算した. MLP だけのネットワークと, 自己注意と MLP を交互に重ねたネットワークの両方で, 両辺の差は$4\times10^{-15}$ 以下である.
 
-\subsection{正規化の影響}
-ブロックの入力をその長さで正規化する場合を考える. 特徴の次元を $d$, $r=\|x_{\ell-1}\|/\sqrt{d}$ とし, $h_\ell(x)=\phi_\ell(\mathbf{U}_\ell x/r)$ とする. 入力の2乗長に占める成分の割合 $s=\|\mathbf{P}x_{\ell-1}\|^2/\|x_{\ell-1}\|^2$ が画像によらないとき, 停留点での関係は
+\para{再構築の必要条件.} 前のブロックが弱めた成分を後のブロックが再び強めるには, 学習を通じた平均として, 需要が層に沿って負から正へ変わらなければならない(式\eqref{eq:history}). 性質2より, 需要がこのように変わるのは, 途中のブロックで $u_\ell<0$ になる場合と, 前のブロックと後のブロックが異なる損失の勾配を受け取る場合に限られる.
+
+\para{正規化の影響.} ブロックの入力をその長さで正規化する場合を考える. $r=\|x_{\ell-1}\|/\sqrt{p}$ とし, $h_\ell(x)=\phi_\ell(\mathbf{U}_\ell x/r)$ とする. 入力の2乗長に占める成分の割合 $\pi=\|\mathbf{P}x_{\ell-1}\|^2/\|x_{\ell-1}\|^2$ が画像によらないとき, 停留点での関係は
 \begin{equation}
-c_{\ell-1}u_\ell=\lambda\bigl(\|\mathbf{U}_\ell\mathbf{P}\|^2-s\|\mathbf{U}_\ell\|^2\bigr)
+c_{\ell-1}u_\ell=\lambda\bigl(\|\mathbf{U}_\ell\mathbf{P}\|^2-\pi\|\mathbf{U}_\ell\|^2\bigr)
 \end{equation}
-となる. 読み出す重みに占める割合が入力に占める割合 $s$ より小さい成分では$u_\ell<0$ になる. 正規化された入力の長さは一定なので, 読み出されない成分は他の成分の長さを減らすからである. そのため, 定理\ref{thm:once}は正規化をもつネットワークには適用できない.
+となる. 読み出す重みに占める割合が入力に占める割合 $\pi$ より小さい成分では$u_\ell<0$ になる. 正規化された入力の長さは一定なので, 読み出されない成分は他の成分の長さを減らすからである. そのため, 定理\ref{thm:once}は正規化をもつネットワークには適用できない.
 
 正規化は重み減衰の作用も変える. すべてのブロックと出力が正規化した特徴だけを用いるとき, 入力の埋め込みと $\mathbf{V}_\ell$ のすべてに同じ正の数を掛けても出力は変わらない. したがって, 重み減衰による縮小は特徴全体の尺度の縮小に吸収されうる. 入力の埋め込みを固定する条件(\ref{sec:lighter}節)は, この影響を除くためのものである.
 
-\para{AdamW.} 重みごとに勾配を正の数で割る最適化手法では, その数の時間変化を無視すると, 座標軸に平行な射影について重みの2乗和を重みつきの2乗和に置き換えた等式が成り立つ. 符号に関する議論は変わらない.
+\section{経路の両端の計算}
+\label{app:ends}
+\para{フィルタの応答.} 本研究は画像を明るさ(赤, 緑, 青の和), 赤と緑の差, 青と黄の差の3枚の画像に変換し, それぞれを半分に縮小する操作を5回繰り返した. 本研究は6つの解像度のすべてに同じ18個のフィルタを適用した. 16個は8つの向きと2つの位相をもつガボールフィルタ(波長4画素, 帯域幅1オクターブ, 縦横比0.5)である. 残りの2個は, 点に応答するフィルタと, 点とその周囲の差に応答するフィルタである. 正の応答と負の応答を分けると, 応答は$3\times18\times6\times2=648$ 枚の地図になる. 本研究は各地図を$64\times64$ の位置にそろえ, 全画像の全位置で平均0, 分散1に標準化し, 各位置で648個の値をその二乗平均平方根で割った. この計算は視覚野の標準的なモデル~\cite{graham2011beyond}と同じ形であり, 学習したネットワークを用いない.
+
+\para{始点.} 本研究は各位置で648個の値を標準正規乱数の重みで足し合わせ, 負の値を0とした. この値を画像全体で平均した値が始点の特徴である. 本研究は重みの異なる16\,384個の特徴を計算した.
+
+\para{終点.} 終点の特徴は, 始点と同じ各位置の値に, その位置に写る物の名称ごとに定めた標準正規乱数を掛け, 画像全体で平均した値である. 名称はADE20K の注釈に現れる3\,113種類である. 注釈のない位置は1つの名称とみなした. 名称を入れ替える対照では, 本研究は名称を注釈の領域の間で無作為に入れ替えた.
+
+\para{$p$ 次元の特徴の可分性.} 本研究は16\,384個の特徴から $p$ 個を重複なく選び, 付録\ref{app:estimate}と同じ方法でクラス対の可分性を求めた. 値は最大8組の $p$ 個の特徴についての $d'^2$ の平均である. 誤差と相関係数の計算には $p=768$ の値を用いた.
+
+\para{両端の間.} 両端の間の可分性は式\eqref{eq:pairline}から求めた. 占有率の比 $\pi_a(1)/\pi_a(0)$ が対数正規分布に従うとき, 式\eqref{eq:common}の共通の量は $\frac{1}{2}H(s)=s(1-s)\,\mathrm{Var}_i\{v_i(1)-v_i(0)\}$ である. 本研究はクラス対についての分散をこの式に代入した. 共通の量を0とすると, 誤差は\whyErrFlat\%であった. 計算した水準は経路の上での平均の値である. 本研究は, 後戻りが経路の全長の1\%以下であるトランスフォーマーを, 計算した経路を前へだけ進んだと判定した.
+\begin{table}[H]
+\centering
+\caption{\textbf{計算した両端と測定した両端の相関係数.} 測定した両端は, \nTr 個のトランスフォーマーから求めた共通の経路の始点と終点である.}
+\label{tab:ends}
+\input{tab_ends}
+\end{table}
+
+\section{学習の問いを替える実験}
+\label{app:asks}
+\para{学習.} ネットワークはResNet-18, 画像はImageNet の学習用から無作為に選んだ10万枚を$128\times128$ 画素に縮小したものである. 入力は面積の25\%以上を切り抜いた$112\times112$ 画素の画像である. 最適化手法はモーメンタム0.9の確率的勾配降下法, バッチサイズは256, 重み減衰は$10^{-4}$ である. 学習率は最初の5\%で0.1まで上げ, その後コサイン関数で0まで下げた. 学習に用いた画像はのべ200万枚である. 問い以外の条件はすべてのネットワークで等しい.
+
+\para{測定.} 本研究は8個のブロックの出力で\nPair 組のクラス対の $\ln d'$ を測定し, 最後のブロックの値から最初のブロックの値を引き, 全クラス対に共通の量を除いた. この変化の向きと, 共通の経路の始点から終点までの変化の向きの余弦を求めた. \nTr 個のトランスフォーマーのそれぞれについて同じ方法で求めた余弦は, 平均\ownMean, 最小\ownMin であった. 表\ref{tab:asks}はすべての問いの結果を示す. 意味の近い画像の群は DINOv2 の特徴をクラスタリングして求めたので, この行は共通の経路と独立ではない. 共通の経路に最も近い向きに進んだのも, DINOv2 の特徴を問われたネットワークであった.
+\begin{table}[H]
+\centering
+\caption{\textbf{学習の問いと進む向き.} 余弦は共通の経路の向きとの一致を示す.}
+\label{tab:asks}
+\input{tab_asks}
+\end{table}
 
 \section{学習の設定}
 \label{app:train}

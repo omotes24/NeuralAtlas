@@ -1,10 +1,12 @@
-"""The images on which the separability is measured (Appendix D):   python scripts/1_images.py ade | coco
+"""The images on which the separability is measured (Appendix D):   python scripts/1_images.py ade | coco | names
 
 ade     reads   data/ade/*.parquet: huggingface.co/datasets/1aurent/ADE20K
                 data/categories_places365.txt: github.com/CSAILVision/places365 (the names of the kinds of places)
         writes  data/ade.npy, data/ade_labels.npz: places, and 40 classes by each of colour, texture, layout and outline
 coco    reads   data/coco/*.parquet: huggingface.co/datasets/detection-datasets/coco, the validation images and parts 0-7 of the 40 parts of the training images
         writes  data/coco.npy, data/coco_labels.npz: instead of the place, the kind of thing that covers most of the image, if it covers at least 5 %
+names   reads   data/ade/*.parquet
+        writes  data/ade_names.npy: the number of what is at each of 64 x 64 places of the images of ADE20K (for scripts/17_two_ends.py)
 
 Every image: the shorter side 256 pixels, the middle square.
 k-means gives other classes on another machine.  The classes of the paper are in results/ade_labels.npz and results/coco_labels.npz:  copy them to data/ to measure the same pairs."""
@@ -63,6 +65,16 @@ def coco(job):
     return np.stack(x), kinds
 
 
+def names(job):
+    file, group = job
+    out = []
+    for r in pq.ParquetFile(file).read_row_group(group, columns=["segmentations"]).to_pylist():
+        m = np.array(Image.open(io.BytesIO(r["segmentations"][0]["bytes"])).convert("RGB")).astype(np.int32)
+        m = square(Image.fromarray((m[..., 0] // 10 * 256 + m[..., 1]).astype(np.int32), mode="I"), Image.NEAREST)
+        out.append(m[2::4, 2::4].astype(np.int16))
+    return np.stack(out)
+
+
 def by_cues(images, device="cuda"):
     """40 classes of images by each of the four statistics"""
     import torch
@@ -84,9 +96,13 @@ def by_cues(images, device="cuda"):
 
 if __name__ == "__main__":
     which = sys.argv[1]
-    jobs = [(f, g) for f in sorted(glob.glob(f"data/{which}/*.parquet")) for g in range(pq.ParquetFile(f).metadata.num_row_groups)]
+    folder = "ade" if which == "names" else which
+    jobs = [(f, g) for f in sorted(glob.glob(f"data/{folder}/*.parquet")) for g in range(pq.ParquetFile(f).metadata.num_row_groups)]
     with Pool() as pool:
-        parts = pool.map({"ade": ade, "coco": coco}[which], jobs, chunksize=1)
+        parts = pool.map({"ade": ade, "coco": coco, "names": names}[which], jobs, chunksize=1)
+    if which == "names":
+        np.save("data/ade_names.npy", np.concatenate(parts))
+        sys.exit()
     x, told = np.concatenate([p[0] for p in parts]), [r for p in parts for r in p[1]]
     np.save(f"data/{which}.npy", x)
     if which == "ade":

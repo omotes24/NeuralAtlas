@@ -1,4 +1,4 @@
-\begin{thebibliography}{32}
+\begin{thebibliography}{36}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -64,6 +64,20 @@ Minyoung Huh, Brian Cheung, Tongzhou Wang, and Phillip Isola.
 \newblock Position: The {Platonic} representation hypothesis.
 \newblock In \emph{ICML}, 2024.
 
+\bibitem[Simon et~al.(2026)Simon, Kunin, Atanasov, Boix-Adser{\`a}, Bordelon,
+  Cohen, Ghosh, Guth, Jacot, Kamb, Karkada, Michaud, Ottlik, and
+  Turnbull]{simon2026theory}
+Jamie Simon, Daniel Kunin, Alexander Atanasov, Enric Boix-Adser{\`a}, Blake
+  Bordelon, Jeremy Cohen, Nikhil Ghosh, Florentin Guth, Arthur Jacot, Mason
+  Kamb, Dhruva Karkada, Eric~J. Michaud, Berkan Ottlik, and Joseph Turnbull.
+\newblock There will be a scientific theory of deep learning.
+\newblock arXiv preprint arXiv:2604.21691, 2026.
+
+\bibitem[Ziyin and Chuang(2025)]{ziyin2025platonic}
+Liu Ziyin and Isaac Chuang.
+\newblock Proof of a perfect {P}latonic representation hypothesis.
+\newblock \emph{arXiv preprint arXiv:2507.01098}, 2025.
+
 \bibitem[Karkar et~al.(2020)Karkar, Ayed, de~B{\'e}zenac, and
   Gallinari]{karkar2020least}
 Skander Karkar, Ibrahim Ayed, Emmanuel de~B{\'e}zenac, and Patrick Gallinari.
@@ -96,18 +110,18 @@ Richard~D. Lange, Devin Kwok, Jordan Matelsky, Xinyue Wang, David~S. Rolnick,
 \newblock Neural networks as paths through the space of representations.
 \newblock \emph{arXiv preprint arXiv:2206.10999}, 2022.
 
-\bibitem[Du et~al.(2018)Du, Hu, and Lee]{du2018balanced}
-Simon~S. Du, Wei Hu, and Jason~D. Lee.
-\newblock Algorithmic regularization in learning deep homogeneous models:
-  Layers are automatically balanced.
-\newblock In \emph{Advances in Neural Information Processing Systems}, 2018.
+\bibitem[Saxe et~al.(2014)Saxe, McClelland, and Ganguli]{saxe2014exact}
+Andrew~M. Saxe, James~L. McClelland, and Surya Ganguli.
+\newblock Exact solutions to the nonlinear dynamics of learning in deep linear
+  neural networks.
+\newblock \emph{arXiv preprint arXiv:1312.6120}, 2014.
 
-\bibitem[Boix-Adser{\`a} et~al.(2026)Boix-Adser{\`a}, Mallinar, Simon, and
-  Belkin]{boix2026fact}
-Enric Boix-Adser{\`a}, Neil Mallinar, James~B. Simon, and Mikhail Belkin.
-\newblock {FACT}: A first-principles alternative to the neural feature ansatz
-  for how networks learn representations.
-\newblock In \emph{International Conference on Learning Representations}, 2026.
+\bibitem[Wang et~al.(2023)Wang, Li, Yaras, Zhu, Balzano, Hu, and
+  Qu]{wang2023layerwise}
+Peng Wang, Xiao Li, Can Yaras, Zhihui Zhu, Laura Balzano, Wei Hu, and Qing Qu.
+\newblock Understanding deep representation learning via layerwise feature
+  compression and discrimination.
+\newblock \emph{arXiv preprint arXiv:2311.02960}, 2023.
 
 \bibitem[Wang et~al.(2021)Wang, Ni, Song, Yang, and Huang]{wang2021infopro}
 Yulin Wang, Zanlin Ni, Shiji Song, Le~Yang, and Gao Huang.
@@ -161,15 +175,6 @@ Xiaohua Zhai, Joan Puigcerver, Alexander Kolesnikov, Pierre Ruyssen, Carlos
 \newblock A large-scale study of representation learning with the {V}isual
   {T}ask {A}daptation {B}enchmark.
 \newblock \emph{arXiv preprint arXiv:1910.04867}, 2019.
-
-\bibitem[Touvron et~al.(2021)Touvron, Bojanowski, Caron, Cord, El-Nouby, Grave,
-  Izacard, Joulin, Synnaeve, Verbeek, and J{\'e}gou]{touvron2021resmlp}
-Hugo Touvron, Piotr Bojanowski, Mathilde Caron, Matthieu Cord, Alaaeldin
-  El-Nouby, Edouard Grave, Gautier Izacard, Armand Joulin, Gabriel Synnaeve,
-  Jakob Verbeek, and Herv{\'e} J{\'e}gou.
-\newblock {ResMLP}: Feedforward networks for image classification with
-  data-efficient training.
-\newblock \emph{arXiv preprint arXiv:2105.03404}, 2021.
 
 \bibitem[Russakovsky et~al.(2015)Russakovsky, Deng, Su, Krause, Satheesh, Ma,
   Huang, Karpathy, Khosla, Bernstein, Berg, and
@@ -227,5 +232,27 @@ Richard~A. Vitale.
 \newblock Some comparisons for {Gaussian} processes.
 \newblock \emph{Proceedings of the American Mathematical Society},
   128:\penalty0 3043--3046, 2000.
+
+\bibitem[Boix-Adser{\`a} et~al.(2026)Boix-Adser{\`a}, Mallinar, Simon, and
+  Belkin]{boix2026fact}
+Enric Boix-Adser{\`a}, Neil Mallinar, James~B. Simon, and Mikhail Belkin.
+\newblock {FACT}: A first-principles alternative to the neural feature ansatz
+  for how networks learn representations.
+\newblock In \emph{International Conference on Learning Representations}, 2026.
+
+\bibitem[Touvron et~al.(2021)Touvron, Bojanowski, Caron, Cord, El-Nouby, Grave,
+  Izacard, Joulin, Synnaeve, Verbeek, and J{\'e}gou]{touvron2021resmlp}
+Hugo Touvron, Piotr Bojanowski, Mathilde Caron, Matthieu Cord, Alaaeldin
+  El-Nouby, Edouard Grave, Gautier Izacard, Armand Joulin, Gabriel Synnaeve,
+  Jakob Verbeek, and Herv{\'e} J{\'e}gou.
+\newblock {ResMLP}: Feedforward networks for image classification with
+  data-efficient training.
+\newblock \emph{arXiv preprint arXiv:2105.03404}, 2021.
+
+\bibitem[Graham(2011)]{graham2011beyond}
+Norma~V. Graham.
+\newblock Beyond multiple pattern analyzers modeled as linear filters (as
+  classical {V1} simple cells): Useful additions of the last 25 years.
+\newblock \emph{Vision Research}, 51\penalty0 (13):\penalty0 1397--1430, 2011.
 
 \end{thebibliography}

@@ -6,6 +6,8 @@ results/coco.npz            the same for 4,306 pairs of classes of COCO in 48 ne
 results/regions.npz         ln d' of small regions: 13 tasks in 11 networks (<task>|<network>);  track_grey: the videos without their colours
 results/heads.npz           scores by layer (all images, two halves) of heads on the frozen tokens: detection (AP, AP50), segmentation (mIoU)
 results/other_training.npz  networks that were trained for other tasks: looks (as ade.npz), names (segmentation)
+results/two_ends.npz        both ends of the common way, calculated from images and names for 192 ... 4,096 features (start|768, end|768);  dealt|768: the end when the names are dealt out at random
+results/questions.npz       networks that saw the same images and were asked different questions [2 halves, 8 blocks, pairs]
 results/trained.npz         the networks that were trained for the interventions
 results/tasks.npz           16 tasks of VTAB: ln d' in the layers of 11 networks (pairs), rates of right answers of linear probes (probe)
 results/speed.npz           milliseconds for one image when only the first 1, 2, ... blocks of a network are kept
@@ -25,8 +27,9 @@ sys.path.insert(0, f"{HERE}/..")
 from unimodal.names import BIG, BLOCKS, DEEP, ELEVEN, LARGE, NEW, OTHER, REGIONS, TASKS
 from unimodal.ratio import classifications, only, ratio, rebuilt, rho
 from unimodal.reach import by_chance, lost, span
+from unimodal.reason import cosine, direction, foretell_by_layer, line_through, unshared, way_between
 from unimodal.stopping import stop
-from unimodal.universal import DEPTHS, Way, back, depth, error, half_of_pairs, read_at, ways
+from unimodal.universal import DEPTHS, Way, back, depth, error, family, half_of_pairs, read_at, ways
 
 R = f"{HERE}/../results"
 
@@ -125,8 +128,52 @@ reach("segmentation, 90 % of the pairs of names", [(100 * heads(f"segmentation|{
 ap = [100 * heads(f"detection|{n}")[:, :, 0] for n in ELEVEN if f"detection|{n}" in names]
 print(f"  detection: AP of the last layer {np.mean([a[-1, 0] for a in ap]):.1f};  the best layer of one half of the images, scored on the other half: +{np.mean([[a[a[:, i].argmax(), j] - a[-1, j] for i, j in ((1, 2), (2, 1))] for a in ap]):.1f}")
 
-print("Table 6   the interventions      back     all  places colour texture layout outline   right answers (%): objects, colour")
+print("Section 6   why the way is common")
 whole = Way(list(every.values()), list(depths.values()), weight)
+
+
+def by_layer(name, v, of, weight, halves):
+    lines = {f: line_through([v[m] for m in v if family(m) != f], weight) for f in {family(n) for n in v}}
+    said = [foretell_by_layer(q, unshared(of(n).curve, weight), lines[family(n)], halves) for n, q in v.items()]
+    print(f"  {name}: a shared quantity for every layer, and a place on   the common way {100 * np.mean([r['curve'] for r in said]):.1f},  the straight line {100 * np.mean([r['line'] for r in said]):.1f},  no place {100 * np.mean([r['level'] for r in said]):.1f}", flush=True)
+
+
+by_layer("ADE20K", every, way, weight, halves)
+by_layer("COCO  ", seen, of_coco, w_, half_of_pairs(e))
+middle = unshared(whole.values, weight)
+size = np.linalg.svd((middle - middle.mean(0)) * np.sqrt(weight), compute_uv=False) ** 2
+along = direction(whole.values, weight)
+bend = []
+for v in every.values():  # the shared quantity against the place on the straight line between the two ends of the common way
+    m = v.mean(0)
+    bend.append(np.polyfit((unshared(m, weight) - middle[0]) @ (weight * along) / ((along**2) @ weight), m @ weight, 2)[0])
+print(f"  without the shared quantity {100 * size[0] / size.sum():.1f} % of the change lies on one line;  the shared quantity is concave in {sum(b < 0 for b in bend)} of {len(bend)} networks")
+features, level = np.array([other["features"][n] for n in every]), np.array([way(n).locate(v.mean(0))[0] for n, v in every.items()])
+groups = [level[features == p] for p in np.unique(features) if (features == p).sum() > 1]
+print(f"  level: standard deviation among networks with the same number of features {np.sqrt(sum(((g - g.mean()) ** 2).sum() for g in groups) / sum(len(g) - 1 for g in groups)):.3f};  range of all {np.ptp(level):.2f}")
+said, _ = read("two_ends")
+start, end, dealt = said("start|768"), said("end|768"), said("dealt|768")
+print("  two ends from images and names;  correlation with the ends of the common way   start " + " ".join(f"{np.corrcoef(start[s], whole.values[0][s])[0, 1]:.2f}" for s in sets) + "   end " + " ".join(f"{np.corrcoef(end[s], whole.values[-1][s])[0, 1]:.2f}" for s in sets))
+for text, (a, b, shared) in {"calculated way": (start, end, True), "without the shared quantity": (start, end, False), "names dealt out at random": (start, dealt, True)}.items():
+    given = Way.given(way_between(a, b, weight, shared), weight)
+    missed, steps = [], []
+    for v in every.values():
+        for x, y in (halves, halves[::-1]):
+            level_, _, points = given.locate(v.mean(0), x)
+            missed.append(error(v, level_ + points, y))
+        steps.append(back(given.locate(v.mean(0))[1]))
+    print(f"  {text:28s} error {100 * np.mean(missed):.1f}   {sum(s <= 0.01 for s in steps)} of {len(steps)} networks go only forwards", flush=True)
+told = np.array([(way_between(said(f"start|{p}"), said(f"end|{p}"), weight) @ weight).mean() for p in features])
+print(f"  the level, calculated from images, names and the number of features: off by {abs(level - told).mean():.2f} on average, {abs(level - told).max():.2f} at most")
+own = [cosine(direction(v.mean(0), weight), along, weight) for v in every.values()]
+print(f"  direction of the public networks and of the common way: cosine {np.mean(own):.2f} on average, {min(own):.2f} at least")
+asked, names = read("questions")
+turned = {k: cosine(direction(asked(k).mean(0), weight), along, weight) for k in names if k != "ends"}
+print("  the question alone is changed (cosine):  " + "  ".join(f"{k} {c:.2f}" for k, c in sorted(turned.items(), key=lambda q: -q[1])))
+swapped = [np.mean(r["exchange"]) / np.mean((np.array(r["left_out"])[1:] + np.array(r["left_out"])[:-1]) / 2) for r in other["exchange"].values()]
+print(f"  neighbouring blocks change places: {min(swapped):.1f} to {max(swapped):.1f} times the change when one block is left out ({len(swapped)} networks)")
+
+print("Table 6   the interventions      back     all  places colour texture layout outline   right answers (%): objects, colour")
 for k in ("both", "cut6", "cut9", "release6", "release9", "keep6", "small6", "small9", "small6_fixed", "small9_fixed", "t_both", "t_cut6"):
     all_, alone = rho(trained(k), ends)
     right = other["right"].get(k)

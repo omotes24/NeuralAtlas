@@ -1,6 +1,7 @@
-"""The demand for colour that reaches every block (Appendix N, Table 13):   python scripts/9_demand.py nets/cut6/0.5.pt ...
+"""The value of colour that reaches every block (Appendix P, Table 15):   python scripts/9_demand.py nets/cut6/0.5.pt ...
 
-demand at layer l = - < (m_g - m) . dLoss / dx_l >      m_g: mean of x_l over the images of the class, m: over all images;  the means come from one half of the images, the gradients from the other
+value at layer l = - < (m_g - m) . dLoss / dx_l >      the loss that is saved when the differences between the mean colours grow by a share
+                                                       m_g: mean of x_l over the images of the class, m: over all images;  the means come from one half of the images, the gradients from the other
 The blocks 1 ... cut receive the gradient of the object task alone, the later ones that of both tasks.
 The output layer of the colour task is not kept with the networks:  it is taught again on the last features, which stay as they are.
 reads   data/imagenet/x_00.npy, y_00.npy (images from which the network has learned)"""
@@ -64,4 +65,4 @@ for file in sys.argv[1:]:
             for t, g in enumerate((objects, colours)):
                 demand[t] -= torch.einsum("ng,nlp,glp->l", O[b], g[b], m) / b.sum() / 6
     felt = [float(demand[0, l] + (demand[1, l] if l > z["cut"] else 0)) for l in range(13)]
-    print(file, "  demand for colour x 100, layers 1-12: " + " ".join(f"{100 * q:.2f}" for q in felt[1:]), flush=True)
+    print(file, "  value of colour x 100, layers 1-12: " + " ".join(f"{100 * q:.2f}" for q in felt[1:]), flush=True)

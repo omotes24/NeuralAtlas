@@ -45,6 +45,15 @@ class Way:
         self.fine = np.linspace(0, 1, 401)
         self.curve, self.mean = self.at(self.fine), self.values.mean(0)
 
+    @classmethod
+    def given(cls, curve, weight):
+        """a way whose points at equal distances from 0 to 1 are given"""
+        way = cls.__new__(cls)
+        way.weight, way.fine = weight, np.linspace(0, 1, len(curve))
+        way.curve = curve - (curve @ weight).mean()
+        way.mean = way.curve.mean(0)
+        return way
+
     def at(self, x):
         return PchipInterpolator(DEPTHS, self.values, axis=0)(x)
 
