@@ -61,16 +61,25 @@ def error(v, said, weight):
 def on_way(v, points, lift, level, a, b):
     """the layers between the first and the last one are placed on the points of a way [2 halves, points, pairs]
 
-    points + G * lift   G: one number for the network (near `level`), lift: how far each point moves with it
-    G and the places are chosen on the pairs with the weights a  ->  error on the pairs with the weights b, G, the point of every layer"""
-    m, middle = v.mean(0)[1:-1], points.mean(0)
+    points + G * lift   G: one number for the network, lift: how far each point moves with it
+    G and the places are chosen on the pairs with the weights a  ->  error on the pairs with the weights b, G, the point of every layer
+    G is the best of all values: every G within 3 of `level` in steps of 0.02 is tried, and the best five are moved to the mean that is best for the points they have chosen"""
+    m, middle, rows = v.mean(0)[1:-1], points.mean(0), np.arange(v.shape[1] - 2)
     size, gap, best = nearest(m, middle, a), (m @ a)[:, None] - (middle @ a)[None], None
     miss = lambda G: size - 2 * G * lift * gap + (G * lift) ** 2
-    for step in (0.06, 0.02, 0.007):
-        for G in (level if best is None else best[1]) + step * np.arange(-3, 4):
-            total = miss(G).min(1).sum()
-            if best is None or total < best[0]:
-                best = (total, G)
+    tried = level + np.arange(-3, 3.001, 0.02)
+    for G in tried[np.argsort([miss(G).min(1).sum() for G in tried], kind="stable")[:5]]:
+        for _ in range(50):
+            j = miss(G).argmin(1)
+            if lift[j] @ lift[j] < 1e-12:
+                break
+            better = (lift[j] * gap[rows, j]).sum() / (lift[j] @ lift[j])
+            if abs(better - G) < 1e-10:
+                break
+            G = better
+        total = miss(G).min(1).sum()
+        if best is None or total < best[0]:
+            best = (total, G)
     G = best[1]
     j = miss(G).argmin(1)
     return error(v[:, 1:-1], points[:, j] + G * lift[j][:, None], b), G, j
