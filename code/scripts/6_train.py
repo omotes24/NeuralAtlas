@@ -13,7 +13,6 @@ writes  nets/<out>/<share of the training>.pt: the network, and [loss, share of 
 import argparse
 import os
 import sys
-import threading
 import time
 
 import numpy as np
@@ -22,6 +21,7 @@ import torch.nn.functional as F
 from torch.utils.checkpoint import checkpoint
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from unimodal.feed import batches, part
 from unimodal.models import Net, load, save
 from unimodal.tasks import Colour, crop, groups, rate
 
@@ -45,36 +45,8 @@ torch.backends.cudnn.benchmark = True
 os.makedirs(f"nets/{a.out}", exist_ok=True)
 
 
-def file(i):
-    return np.load(f"{a.folder}/x_{i:02d}.npy", mmap_mode="r"), torch.from_numpy(np.load(f"{a.folder}/y_{i:02d}.npy").astype(np.int64))
-
-
-def batches(together=2):
-    """batches without end: files in a new order in every round, two at a time on the card, mixed;  the next two are read while the present ones are used"""
-    order, box, ready, free = np.random.RandomState(11), [], threading.Semaphore(0), threading.Semaphore(1)
-
-    def read():
-        while True:
-            for g in np.array_split(order.permutation(a.files), max(1, a.files // together)):
-                parts = [file(i) for i in g]
-                parts = torch.from_numpy(np.concatenate([x for x, _ in parts])), torch.cat([y for _, y in parts])
-                free.acquire()
-                box.append(parts)
-                ready.release()
-
-    threading.Thread(target=read, daemon=True).start()
-    while True:
-        ready.acquire()
-        x, y = (v.to(dev) for v in box.pop())
-        free.release()
-        for i in torch.randperm(len(x), device=dev).split(a.batch):
-            if len(i) == a.batch:
-                yield x[i], y[i]
-        del x, y
-
-
 net = (load(a.start, dev)[0] if a.start else Net(a.net)).to(dev, memory_format=torch.channels_last)
-first = torch.from_numpy(np.array(file(0)[0]))
+first = torch.from_numpy(np.array(part(a.folder, 0)[0]))
 torch.manual_seed(5)
 colour = Colour(net.norm.normalized_shape[0], Colour.find_borders([crop(first[i : i + 512].to(dev)) for i in range(0, len(first) - 511, 512)])).to(dev)
 torch.manual_seed(1)
@@ -98,7 +70,7 @@ def back(x):
 
 @torch.no_grad()
 def test():
-    x, y = file(63)  # never used for the training
+    x, y = part(a.folder, 63)  # never used for the training
     net.eval()
     state = torch.get_rng_state(), torch.cuda.get_rng_state()
     torch.manual_seed(1)
@@ -125,7 +97,7 @@ steps = int(a.shows / a.batch)
 marks = {int(round(float(m) * steps)): m for m in a.marks.split(",") if m}
 if a.start:
     keep("0")
-for k, (images, c) in enumerate(batches(), 1):
+for k, (images, c) in enumerate(batches(a.folder, a.files, a.batch, dev), 1):
     for g in opt.param_groups:
         g["lr"] = rate(k, steps, a.lr)
     v = crop(images)

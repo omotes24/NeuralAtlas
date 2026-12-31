@@ -1,0 +1,24 @@
+% written by a script from the measured values
+\footnotesize\setlength{\tabcolsep}{4.5pt}\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& \multicolumn{4}{c}{自己注意を用いるトランスフォーマー} & \multicolumn{4}{c}{MLP を用いるネットワーク}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+課題 & 個数 & 平均 & 最小 & 範囲内(\%) & 個数 & 平均 & 最小 & 範囲内(\%)\\
+\midrule
+セグメンテーション & 63 & \textbf{0.99} & 0.90 & 97 & 6 & \textbf{0.90} & 0.73 & 33 \\
+物体検出(種類) & 58 & \textbf{0.98} & 0.82 & 91 & 6 & \textbf{0.91} & 0.75 & 50 \\
+物体検出(枠) & 58 & \textbf{0.98} & 0.88 & 95 & 6 & \textbf{0.96} & 0.89 & 67 \\
+\addlinespace
+枠内の物体の分類 & 58 & \textbf{0.99} & 0.90 & 98 & 6 & \textbf{0.94} & 0.83 & 50 \\
+部品のセグメンテーション & 63 & \textbf{0.99} & 0.96 & 100 & 6 & \textbf{0.87} & 0.66 & 50 \\
+姿勢推定 & 63 & \textbf{1.00} & 0.99 & 100 & 6 & \textbf{0.95} & 0.80 & 67 \\
+物体の境界の検出 & 63 & \textbf{1.00} & 0.98 & 100 & 6 & \textbf{1.00} & 0.99 & 100 \\
+輪郭の方向 & 63 & \textbf{1.00} & 0.98 & 100 & 6 & \textbf{1.00} & 0.98 & 100 \\
+色 & 63 & \textbf{0.99} & 0.84 & 90 & 6 & \textbf{0.96} & 0.87 & 67 \\
+画像内の位置 & 63 & \textbf{0.98} & 0.71 & 87 & 6 & \textbf{0.89} & 0.78 & 33 \\
+\addlinespace
+深度推定 & 63 & \textbf{0.98} & 0.82 & 83 & 6 & \textbf{0.89} & 0.66 & 67 \\
+面の向きの推定 & 63 & \textbf{0.98} & 0.92 & 87 & 6 & \textbf{0.88} & 0.65 & 67 \\
+物体追跡 & 63 & \textbf{0.94} & 0.80 & 52 & 6 & \textbf{0.87} & 0.71 & 33 \\
+\bottomrule
+\end{tabular}

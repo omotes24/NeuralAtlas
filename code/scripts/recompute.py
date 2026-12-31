@@ -3,11 +3,11 @@
 results/ade.npz             ln d' of 3,786 pairs of classes of ADE20K in the layers of public networks [2 halves of the images, layers, pairs]
 results/ade_other.npz       the same for the networks of the small regions that are not among the 61
 results/coco.npz            the same for 4,306 pairs of classes of COCO in 48 networks
-results/regions.npz         ln d' of small regions: 13 tasks in 11 networks (<task>|<network>);  track_grey: the videos without their colours
+results/regions.npz         ln d' of small regions: 13 tasks in 11 networks (<task>|<network>);  track_grey: the videos without their colours;  regions_all.json: rho of the tasks in all transformers
 results/heads.npz           scores by layer (all images, two halves) of heads on the frozen tokens: detection (AP, AP50), segmentation (mIoU)
 results/other_training.npz  networks that were trained for other tasks: looks (as ade.npz), names (segmentation)
 results/two_ends.npz        both ends of the common way, calculated from images and names for 192 ... 4,096 features (start|768, end|768);  dealt|768: the end when the names are dealt out at random
-results/questions.npz       networks that saw the same images and were asked different questions [2 halves, 8 blocks, pairs]
+results/questions.npz       networks that saw the same images and were asked different questions [2 halves, 8 blocks, pairs];  questions_transformer.npz: the same with a transformer [2, 12, pairs], after 10, 50 and 100 % of the training
 results/trained.npz         the networks that were trained for the interventions
 results/tasks.npz           16 tasks of VTAB: ln d' in the layers of 11 networks (pairs), rates of right answers of linear probes (probe)
 results/speed.npz           milliseconds for one image when only the first 1, 2, ... blocks of a network are kept
@@ -24,7 +24,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, f"{HERE}/..")
-from unimodal.names import BIG, BLOCKS, DEEP, ELEVEN, LARGE, NEW, OTHER, REGIONS, TASKS
+from unimodal.names import BIG, BLOCKS, DEEP, ELEVEN, LARGE, LATER, NEW, OTHER, REGIONS, TASKS
 from unimodal.ratio import classifications, only, ratio, rebuilt, rho
 from unimodal.reach import by_chance, lost, span
 from unimodal.reason import cosine, direction, foretell_by_layer, line_through, unshared, way_between
@@ -178,6 +178,8 @@ print(f"  direction of the public networks and of the common way: cosine {np.mea
 asked, names = read("questions")
 turned = {k: cosine(direction(asked(k).mean(0), weight), along, weight) for k in names if k != "ends"}
 print("  the question alone is changed (cosine):  " + "  ".join(f"{k} {c:.2f}" for k, c in sorted(turned.items(), key=lambda q: -q[1])))
+asked, names = read("questions_transformer")
+print("  the same with a transformer:  " + "  ".join(f"{k} {cosine(direction(asked(k).mean(0), weight), along, weight):.2f}" for k in ("names", "pairs", "near", "colour")) + "   names after 10 % and 50 % of the training: " + "  ".join(f"{cosine(direction(asked(f'names|{q}').mean(0), weight), along, weight):.2f}" for q in ("0.1", "0.5")))
 swapped = [np.mean(r["exchange"]) / np.mean((np.array(r["left_out"])[1:] + np.array(r["left_out"])[:-1]) / 2) for r in other["exchange"].values()]
 print(f"  neighbouring blocks change places: {min(swapped):.1f} to {max(swapped):.1f} times the change when one block is left out ({len(swapped)} networks)")
 
@@ -190,16 +192,22 @@ for k in ("both", "cut6", "cut9", "release6", "release9", "keep6", "small6", "sm
 print("Table 7   the search for the best layer stops at the first significant decline")
 kept_time = {n: v / v[-1] for n, v in np.load(f"{R}/speed.npz").items()}
 images = {t: int(tasks(f"images|{t}")[0]) for t in TASKS}
-for text, networks in (("11 networks, on which the test was chosen", ELEVEN), ("12 other networks", DEEP + LARGE), ("all", ELEVEN + DEEP + LARGE)):
-    rows = []
+first = ELEVEN + DEEP + LARGE  # the layer is also foretold from the best layers of these networks, as far as they are of another family
+deep = {(n, t): (lambda a: a[:, 0].argmax() / (len(a) - 1))(tasks(f"probe|{n}|{t}")) for n in first for t in TASKS}
+for text, networks in (("11 networks, on which the test was chosen", ELEVEN), ("12 networks of 24 to 40 layers", DEEP + LARGE), ("12 networks of other families", LATER), ("all", first + LATER)):
+    rows, told = [], []
     for n in networks:
         for t in TASKS:
             a = tasks(f"probe|{n}|{t}")  # [layers, 2]: leave-one-out on the training images, test images
             chosen, computed = stop(a[:, 0], images[t])
             best = int(a[:, 0].argmax()) + 1
             rows.append((a[-1, 1], a[chosen - 1, 1], a[best - 1, 1], computed / len(a), chosen / len(a), kept_time[n][chosen - 1], chosen == best))
+            layer = int(round(np.mean([deep[m, t] for m in first if family(m) != family(n)]) * (len(a) - 1)))
+            told.append((a[layer, 1], (layer + 1) / len(a), kept_time[n][layer]))
     last, rate, full, computed, kept, seconds, same = 100 * np.mean(np.array(rows, float), 0)
     print(f"  {text:42s} right answers: last layer {last:.1f} %, stop {rate:.1f} %, all layers looked at {full:.1f} %;  computed {computed:.0f} %, kept {kept:.0f} % of the layers, {seconds:.0f} % of the time;  the same layer as all layers in {same:.0f} % of {len(rows)} cases")
+    rate, kept, seconds = 100 * np.mean(told, 0)
+    print(f"  {'':42s} no layer evaluated, the layer foretold from other networks: {rate:.1f} %, kept {kept:.0f} % of the layers, {seconds:.0f} % of the time")
 
 print("Section 8   exceptions")
 for size in ("small", "medium", "large"):
@@ -215,7 +223,12 @@ for t in ("depth", "normal"):
 c = np.array([v["quarters"] for v in other["convolution"].values() if v["group"] == "main"])
 print(f"  {len(c)} networks with convolutions: median {np.median(c):.2f}, {(abs(c - 1) <= 0.05).sum()} between 0.95 and 1.05, least {c.min():.2f}")
 
-print("Table 11   transformers that were trained for other tasks: rho of the five classifications, rho of segmentation, step back")
+print("Table 11   tasks of small regions in all transformers: rho as it was measured (results/regions_all.json)")
+for t, r in json.load(open(f"{R}/regions_all.json")).items():
+    both = [[v for n, v in r.items() if ("mixer" in n or "resmlp" in n) == q] for q in (False, True)]
+    print(f"  {REGIONS[t]:26s}" + "".join(f" {text}: {len(v):2d} networks, mean {np.mean(v):.2f}, least {min(v):.2f}, within 0.05 {100 * np.mean(abs(np.array(v) - 1) <= 0.05):3.0f} %   " for text, v in zip(("attention", "MLP"), both) if v))
+
+print("Table 12   transformers that were trained for other tasks: rho of the five classifications, rho of segmentation, step back")
 looks, names = read("other_training")
 for n, task in OTHER.items():
     if f"looks|{n}" in names:

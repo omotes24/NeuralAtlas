@@ -99,6 +99,21 @@ LARGE = (  # 24 layers, for the choice of a layer (Section 9)
     "beitv2_large_patch16_224.in1k_ft_in22k",
 )
 
+LATER = (  # of other families, for the choice of a layer (Section 9)
+    "vit_base_patch16_224.orig_in21k",
+    "deit_base_distilled_patch16_224.fb_in1k",
+    "vit_relpos_base_patch16_224.sw_in1k",
+    "vit_base_patch16_rope_224.naver_in1k",
+    "vit_base_patch16_224.sam_in1k",
+    "vit_base_patch32_clip_224.metaclip_400m",
+    "vit_mediumd_patch16_reg4_gap_256.sbb2_e200_in12k",
+    "beit_large_patch16_224.in22k_ft_in22k",
+    "mixer_b16_224.miil_in21k",
+    "resmlp_36_224.fb_in1k",
+    "convit_base.fb_in1k",
+    "vit_small_patch8_224.dino",
+)
+
 TASKS = (  # 16 of the 19 tasks of VTAB (all but SUN397, Diabetic Retinopathy and DMLab)
     "dtd",
     "eurosat",
@@ -133,7 +148,7 @@ REGIONS = {  # the tasks of small regions (Table 4, Appendix F)
     "track": "tracking",
 }
 
-OTHER = {  # transformers that were trained for another task than image classification, by their names in the library transformers (Table 11, Appendix H)
+OTHER = {  # transformers that were trained for another task than image classification, by their names in the library transformers (Table 12, Appendix H)
     "hustvl/yolos-small": "detection",
     "hustvl/yolos-base": "detection",
     "google/owlvit-base-patch16": "detection",
@@ -190,4 +205,4 @@ BLOCKS = {  # the networks with more than 14 blocks, of which 14 at equal distan
     "eva02_enormous_patch14_clip_224.laion2b": 64,
 }
 
-SETS = dict(new=NEW, big=BIG, eleven=ELEVEN, deep=DEEP, large=LARGE)
+SETS = dict(new=NEW, big=BIG, eleven=ELEVEN, deep=DEEP, large=LARGE, later=LATER)

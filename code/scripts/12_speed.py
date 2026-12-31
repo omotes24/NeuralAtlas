@@ -12,12 +12,12 @@ import timm
 import torch
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from unimodal.names import DEEP, ELEVEN, LARGE
+from unimodal.names import DEEP, ELEVEN, LARGE, LATER
 
 REPEATS, path = 12, "tables/speed.npz"
 os.makedirs("tables", exist_ok=True)
 out = dict(np.load(path)) if os.path.exists(path) else {}
-for name in ELEVEN + DEEP + LARGE:
+for name in ELEVEN + DEEP + LARGE + LATER:
     if name in out:
         continue
     net = timm.create_model(name, pretrained=False, num_classes=0).cuda().half().eval()
