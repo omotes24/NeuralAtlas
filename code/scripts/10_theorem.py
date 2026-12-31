@@ -1,4 +1,4 @@
-"""Numerical check of Properties 1 and 2 and of Theorem 3 (Appendix J.3), and the smallest example (Figure 10):   python scripts/10_theorem.py
+"""Numerical check of Properties 1 and 2 and of Theorem 3 (Appendix J.3), and the smallest example (Figure 12):   python scripts/10_theorem.py
 
 x_l = x_{l-1} + V_l phi(U_l x_{l-1}),  loss + lam / 2 (|U|^2 + |V|^2).   For every orthogonal projection P, along the gradient flow:
     write   1/2 d|P V_l|^2 / dt = - < P (x_l - x_{l-1}) . d_l >       - lam |P V_l|^2        d_l: gradient of the loss with respect to x_l

@@ -9,3 +9,4 @@ scikit-learn
 transformers
 pycocotools
 torchvision
+open_clip_torch

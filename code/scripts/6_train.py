@@ -1,4 +1,4 @@
-"""A network of 12 blocks learns the object task and the colour task;  the gradient of the colour task can be kept from the first blocks (Section 7, Table 6)
+"""A network of 12 blocks learns the object task and the colour task;  the gradient of the colour task can be kept from the first blocks (Section 7, Table 8)
 
 python scripts/6_train.py --out both                                            no block is cut off
 python scripts/6_train.py --out cut6 --cut 6                                    the gradient of the colour task does not reach the input embedding and the blocks 1-6

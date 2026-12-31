@@ -7,10 +7,27 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
+from .names import AMOUNT
+
 
 def evenly(layers, most=14):
     """all layers, or 14 at equal distances from the first to the last"""
     return np.unique(np.linspace(0, layers - 1, min(most, layers)).round().astype(int)).tolist()
+
+
+def build(name):
+    """a network of timm by its name, or the vision part of a CLIP of huggingface.co/laion (names.AMOUNT)"""
+    import timm
+
+    if name not in AMOUNT:
+        return timm.create_model(name, pretrained=True, **({"img_size": 224} if "dinov2" in name else {}))
+    from huggingface_hub import list_repo_files
+
+    repo = f"laion/{name}"
+    files = list_repo_files(repo)
+    file = next((f for f in files if f.endswith("model.safetensors")), None) or next(f for f in files if f.endswith("pytorch_model.bin"))
+    like = f"vit_base_patch{16 if 'B-16' in name else 32}_clip_224.openai"
+    return timm.create_model(like, pretrained=True, num_classes=0, pretrained_cfg_overlay=dict(hf_hub_id=repo, hf_hub_filename=file, url="", file=None, custom_load=False))
 
 
 class Layers:
@@ -22,7 +39,7 @@ class Layers:
         import timm
 
         half = any(k in name for k in ("7b", "3b", "enormous"))
-        self.net = timm.create_model(name, pretrained=True, **({"img_size": 224} if "dinov2" in name else {})).to(torch.bfloat16 if half else torch.float32).to(device).eval().requires_grad_(False)
+        self.net = build(name).to(torch.bfloat16 if half else torch.float32).to(device).eval().requires_grad_(False)
         c = timm.data.resolve_model_data_config(self.net)
         self.device, self.kind = device, torch.bfloat16 if half else torch.float32
         self.side = 224 if "dinov2" in name else c["input_size"][-1]

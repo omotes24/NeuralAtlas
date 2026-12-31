@@ -1,4 +1,4 @@
-"""The common way of all transformers and the places of the layers on it (Section 3, 4.3 and 4.6, Appendix C).
+"""The common way of all transformers and the places of the layers on it (Section 3, 4.3 and 4.7, Appendix C).
 
     ln d'_i (network n, layer l)  =  G_n + F_i(s)        the law:  s never falls along the layers, and F_i has one peak
 
@@ -17,7 +17,7 @@ DEPTHS = np.linspace(0, 1, 14)
 
 
 def family(name):
-    return next((f for f in FAMILIES if f in name), name)
+    return next((f for f in FAMILIES if f in name.lower()), name)
 
 
 def depth(blocks):

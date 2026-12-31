@@ -1,0 +1,17 @@
+% written by a script from the measured values
+\small\begin{tabular}{@{}llcccccc@{}}
+\toprule
+&& \multicolumn{2}{c}{位置の倍率} & \multicolumn{2}{c}{位置の誤差(\%)} & \multicolumn{2}{c}{正答率(\%)}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+初期値 & \two{遮断する}{ブロック} & \two{ブロック}{1--9} & \two{ブロック}{10--12} & \two{1つの}{倍率} & \two{変わら}{ない} & 物体 & 色\\
+\midrule
+ViT-S/32 & なし & \multicolumn{2}{c}{0.80} & 2.0 & 12.3 & 74.9 & 99.3 \\
+ & 1--9 & 1.10 & 0.15 & 6.9 & 7.0 & 70.9 & 65.0 \\
+\addlinespace
+ViT-Ti/16 & なし & \multicolumn{2}{c}{0.82} & 1.8 & 11.4 & 74.0 & 99.4 \\
+ & 1--9 & 1.11 & $-$0.86 & 4.6 & 7.3 & 72.5 & 58.0 \\
+\addlinespace
+DeiT-Ti/16 & なし & \multicolumn{2}{c}{0.89} & 1.6 & 6.1 & 72.5 & 99.4 \\
+ & 1--9 & 1.10 & $-$0.18 & 3.4 & 5.8 & 70.5 & 63.9 \\
+\bottomrule
+\end{tabular}

@@ -7,11 +7,11 @@ separability.py   d' of all pairs of classes in one layer (Section 3, Appendix A
 cues.py           colour, texture, layout and outline of an image, computed from its pixels (Appendix D)
 names.py          the public networks and the tasks (Appendix D, E, F and H)
 networks.py       the features of the layers of a public network (Appendix E)
-regions.py        d' of small regions (Section 4.6, Appendix F)
+regions.py        d' of small regions (Section 4.7, Appendix F)
 detection.py      a detector on the tokens of one layer (Section 5.3, Appendix G)
 reason.py         why the way is common: the straight line, the way between two ends, directions (Section 6, Appendix J.2 and K)
 eye.py            responses of fixed filters to an image, for the two ends of the way (Section 6.3, Appendix K)
 questions.py      ResNet-18, and the questions that it is asked (Section 6.3, Appendix L)
 models.py         the 12-block networks that are trained here (Section 7, Appendix M)
 tasks.py          the object task and the colour task (Section 7, Appendix M)
-stopping.py       the layer for a new task: where the search can stop (Section 9, Appendix R)"""
+stopping.py       the layer for a new task: where the search can stop (Section 9, Appendix Q)"""

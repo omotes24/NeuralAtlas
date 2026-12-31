@@ -1,4 +1,4 @@
-"""ln d' of small regions in the layers of public transformers (Section 4.6, Table 4, Appendix F):   python scripts/14_regions.py <pictures> <networks> [grey]
+"""ln d' of small regions in the layers of public transformers (Section 4.7, Tables 3 and 5, Appendix F):   python scripts/14_regions.py <pictures> <networks> [grey]
 
 <pictures>   names     ADE20K: the names of things and stuff (segmentation)
              boxes     COCO: kinds of things (kind), distances to the four sides of the box (box), kinds of the things in the boxes (roi)
@@ -6,7 +6,7 @@
              joints    COCO: the joints of people (pose)
              depth     SUN RGB-D: depth, directions of surfaces (normal)
              videos    YouTube-VOS: the objects and the background of one video (track);  grey: the frames without their colours
-<networks>   eleven | new | <name of a network in timm> ...
+<networks>   eleven | new | amount | <name of a network in timm> ...
 
 reads   data/regions/ (scripts/13_region_labels.py), data/ade.npy (scripts/1_images.py)
 writes  tables/regions_<pictures>.npz: <task>|<network> = ln d' [2 halves, at most 14 layers, pairs of classes];  networks that are there already are not measured again

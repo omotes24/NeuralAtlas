@@ -1,4 +1,4 @@
-\begin{thebibliography}{37}
+\begin{thebibliography}{39}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -159,6 +159,13 @@ Tsung-Yi Lin, Michael Maire, Serge Belongie, James Hays, Pietro Perona, Deva
 \newblock Microsoft {COCO}: Common objects in context.
 \newblock In \emph{European Conference on Computer Vision}, 2014.
 
+\bibitem[Gadre et~al.(2023)Gadre, Ilharco, Fang, Hayase, Smyrnis, Nguyen,
+  et~al.]{gadre2023datacomp}
+Samir~Yitzhak Gadre, Gabriel Ilharco, Alex Fang, Jonathan Hayase, Georgios
+  Smyrnis, Thao Nguyen, et~al.
+\newblock {DataComp}: In search of the next generation of multimodal datasets.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
+
 \bibitem[Sim{\'e}oni et~al.(2025)Sim{\'e}oni, Vo, Seitzer, Baldassarre, Oquab,
   Jose, Khalidov, Szafraniec, Yi, Ramamonjisoa, et~al.]{simeoni2025dinov3}
 Oriane Sim{\'e}oni, Huy~V. Vo, Maximilian Seitzer, Federico Baldassarre, Maxime
@@ -246,19 +253,29 @@ Enric Boix-Adser{\`a}, Neil Mallinar, James~B. Simon, and Mikhail Belkin.
   for how networks learn representations.
 \newblock In \emph{International Conference on Learning Representations}, 2026.
 
-\bibitem[Touvron et~al.(2021)Touvron, Bojanowski, Caron, Cord, El-Nouby, Grave,
-  Izacard, Joulin, Synnaeve, Verbeek, and J{\'e}gou]{touvron2021resmlp}
+\bibitem[Touvron et~al.(2021{\natexlab{a}})Touvron, Bojanowski, Caron, Cord,
+  El-Nouby, Grave, Izacard, Joulin, Synnaeve, Verbeek, and
+  J{\'e}gou]{touvron2021resmlp}
 Hugo Touvron, Piotr Bojanowski, Mathilde Caron, Matthieu Cord, Alaaeldin
   El-Nouby, Edouard Grave, Gautier Izacard, Armand Joulin, Gabriel Synnaeve,
   Jakob Verbeek, and Herv{\'e} J{\'e}gou.
 \newblock {ResMLP}: Feedforward networks for image classification with
   data-efficient training.
-\newblock \emph{arXiv preprint arXiv:2105.03404}, 2021.
+\newblock \emph{arXiv preprint arXiv:2105.03404}, 2021{\natexlab{a}}.
 
 \bibitem[Graham(2011)]{graham2011beyond}
 Norma~V. Graham.
 \newblock Beyond multiple pattern analyzers modeled as linear filters (as
   classical {V1} simple cells): Useful additions of the last 25 years.
 \newblock \emph{Vision Research}, 51\penalty0 (13):\penalty0 1397--1430, 2011.
+
+\bibitem[Touvron et~al.(2021{\natexlab{b}})Touvron, Cord, Douze, Massa,
+  Sablayrolles, and J{\'e}gou]{touvron2021deit}
+Hugo Touvron, Matthieu Cord, Matthijs Douze, Francisco Massa, Alexandre
+  Sablayrolles, and Herv{\'e} J{\'e}gou.
+\newblock Training data-efficient image transformers \& distillation through
+  attention.
+\newblock In \emph{International Conference on Machine Learning}, pages
+  10347--10357, 2021{\natexlab{b}}.
 
 \end{thebibliography}

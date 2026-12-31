@@ -1,4 +1,4 @@
-"""The 16 tasks of VTAB (Section 4.5, Appendix D):   python scripts/3_vtab.py
+"""The 16 tasks of VTAB (Section 4.6, Appendix D):   python scripts/3_vtab.py
 
 reads   huggingface.co/datasets/clip-benchmark/wds_vtab-<task>
 writes  data/vtab/<task>_train.npy (at most 10,000 images), data/vtab/<task>_test.npy (at most 5,000), data/vtab/<task>.npz (labels)

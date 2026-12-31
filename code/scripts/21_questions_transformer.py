@@ -1,4 +1,4 @@
-"""The same transformer sees the same images, and only the question is changed (Section 6.3, Figure 6d, Table 14, Appendix L)
+"""The same transformer sees the same images, and only the question is changed (Section 6.3, Figure 7d, Table 17, Appendix L)
 
 python scripts/21_questions_transformer.py names       the class of the image, one of 1,000
 python scripts/21_questions_transformer.py pairs       which of the other 511 crops comes from the same image?  the colours of every crop are changed at random

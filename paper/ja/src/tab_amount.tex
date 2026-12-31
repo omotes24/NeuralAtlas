@@ -1,0 +1,13 @@
+% written by a script from the measured values
+\small\setlength{\tabcolsep}{4.6pt}\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+&&&& \multicolumn{3}{c}{クラス対の可分性の誤差(\%)} & \multicolumn{2}{c}{小領域の名称(\%)}\\
+\cmidrule(lr){5-7}\cmidrule(l){8-9}
+\two{学習量}{(組)} & ViT & 個数 & \two{最後の層}{の位置} & 水準のみ & 深さ & 位置 & 深さ & 位置\\
+\midrule
+1\,280万 & B/32 & 6 & 0.08 & 36.8 & 41.3 & \textbf{10.6} & 44.3 & \textbf{15.6} \\
+1.28億 & B/32 & 7 & 0.32 & 25.2 & 26.5 & \textbf{7.4} & 31.6 & \textbf{10.1} \\
+12.8億 & B/16 & 7 & 0.88 & 21.2 & 6.4 & \textbf{4.9} & 12.2 & \textbf{10.5} \\
+128億 & B/16, B/32 & 2 & 1.00 & 26.5 & 7.3 & \textbf{3.6} & 9.5 & \textbf{8.5} \\
+\bottomrule
+\end{tabular}

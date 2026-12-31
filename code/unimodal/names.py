@@ -132,7 +132,7 @@ TASKS = (  # 16 of the 19 tasks of VTAB (all but SUN397, Diabetic Retinopathy an
     "pets",
     "resisc45",
 )
-REGIONS = {  # the tasks of small regions (Table 4, Appendix F)
+REGIONS = {  # the tasks of small regions (Table 5, Appendix F)
     "names": "segmentation",
     "kind": "detection: kind",
     "box": "detection: box",
@@ -148,7 +148,7 @@ REGIONS = {  # the tasks of small regions (Table 4, Appendix F)
     "track": "tracking",
 }
 
-OTHER = {  # transformers that were trained for another task than image classification, by their names in the library transformers (Table 12, Appendix H)
+OTHER = {  # transformers that were trained for another task than image classification, by their names in the library transformers (Table 15, Appendix H)
     "hustvl/yolos-small": "detection",
     "hustvl/yolos-base": "detection",
     "google/owlvit-base-patch16": "detection",
@@ -205,4 +205,58 @@ BLOCKS = {  # the networks with more than 14 blocks, of which 14 at equal distan
     "eva02_enormous_patch14_clip_224.laion2b": 64,
 }
 
-SETS = dict(new=NEW, big=BIG, eleven=ELEVEN, deep=DEEP, large=LARGE, later=LATER)
+# CommonPool.S.image is left out:  its file at Hugging Face is the file of DataComp.S (same SHA-256)
+AMOUNT = {  # one build (ViT-B) and one objective (pairs of images and texts): the number of pairs shown in the training (Section 4.4);  huggingface.co/laion/<name>
+    "CLIP-ViT-B-32-DataComp.S-s13M-b4K": 12.8e6,
+    "CLIP-ViT-B-32-CommonPool.S-s13M-b4K": 12.8e6,
+    "CLIP-ViT-B-32-CommonPool.S.basic-s13M-b4K": 12.8e6,
+    "CLIP-ViT-B-32-CommonPool.S.clip-s13M-b4K": 12.8e6,
+    "CLIP-ViT-B-32-CommonPool.S.laion-s13M-b4K": 12.8e6,
+    "CLIP-ViT-B-32-CommonPool.S.text-s13M-b4K": 12.8e6,
+    "CLIP-ViT-B-32-DataComp.M-s128M-b4K": 128e6,
+    "CLIP-ViT-B-32-CommonPool.M-s128M-b4K": 128e6,
+    "CLIP-ViT-B-32-CommonPool.M.basic-s128M-b4K": 128e6,
+    "CLIP-ViT-B-32-CommonPool.M.clip-s128M-b4K": 128e6,
+    "CLIP-ViT-B-32-CommonPool.M.image-s128M-b4K": 128e6,
+    "CLIP-ViT-B-32-CommonPool.M.laion-s128M-b4K": 128e6,
+    "CLIP-ViT-B-32-CommonPool.M.text-s128M-b4K": 128e6,
+    "CLIP-ViT-B-16-DataComp.L-s1B-b8K": 1.28e9,
+    "CLIP-ViT-B-16-CommonPool.L-s1B-b8K": 1.28e9,
+    "CLIP-ViT-B-16-CommonPool.L.basic-s1B-b8K": 1.28e9,
+    "CLIP-ViT-B-16-CommonPool.L.clip-s1B-b8K": 1.28e9,
+    "CLIP-ViT-B-16-CommonPool.L.image-s1B-b8K": 1.28e9,
+    "CLIP-ViT-B-16-CommonPool.L.laion-s1B-b8K": 1.28e9,
+    "CLIP-ViT-B-16-CommonPool.L.text-s1B-b8K": 1.28e9,
+    "CLIP-ViT-B-32-DataComp.XL-s13B-b90K": 12.8e9,
+    "CLIP-ViT-B-16-DataComp.XL-s13B-b90K": 12.8e9,
+}
+
+NAMED = (  # all of the 61 that give the 1,000 names of ImageNet (Section 6.4)
+    "cait_xxs24_224.fb_dist_in1k",
+    "cait_xxs36_224.fb_dist_in1k",
+    "convit_base.fb_in1k",
+    "convit_tiny.fb_in1k",
+    "deit3_huge_patch14_224.fb_in22k_ft_in1k",
+    "deit_base_distilled_patch16_224.fb_in1k",
+    "deit_tiny_distilled_patch16_224.fb_in1k",
+    "gmixer_24_224.ra3_in1k",
+    "resmlp_12_224.fb_in1k",
+    "resmlp_36_224.fb_in1k",
+    "vit_base_patch16_224.sam_in1k",
+    "vit_base_patch16_rope_224.naver_in1k",
+    "vit_little_patch16_reg4_gap_256.sbb_in1k",
+    "vit_pwee_patch16_reg1_gap_256.sbb_in1k",
+    "vit_relpos_base_patch16_224.sw_in1k",
+    "vit_relpos_medium_patch16_224.sw_in1k",
+    "vit_small_patch16_rope_224.naver_in1k",
+    "vit_srelpos_small_patch16_224.sw_in1k",
+    "vit_wee_patch16_reg1_gap_256.sbb_in1k",
+)
+
+GO_ON = {  # these go on learning with the colour task (Section 7.5)
+    "ViT-S/32": "vit_small_patch32_224.augreg_in21k",
+    "ViT-Ti/16": "vit_tiny_patch16_224.augreg_in21k",
+    "DeiT-Ti/16": "deit_tiny_patch16_224.fb_in1k",
+}
+
+SETS = dict(new=NEW, big=BIG, eleven=ELEVEN, deep=DEEP, large=LARGE, later=LATER, amount=tuple(AMOUNT))

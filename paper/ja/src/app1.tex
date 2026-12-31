@@ -48,6 +48,8 @@
 \section{ネットワーク}
 \label{app:networks}
 本研究は timm~\cite{wightman2019timm}で公開されている重みと著者らが公開した ImageGPT の重みを用い, 入力の解像度を各ネットワークの学習時の値に合わせた. 特徴は画像の各位置のトークンの平均であり, クラストークンを含まない. 表\ref{tab:new}は\nNew 個のトランスフォーマーの $\rho$ を, 表\ref{tab:big}は4億以上のパラメータをもつ\nBig 個のトランスフォーマーの $\rho$ を示す. ネットワークの名称はtimm の表記に従う. 表\ref{tab:task}はVTAB の課題別の $\rho$ を示す.
+
+\ref{sec:amount}節の\amtN 個は, DataComp と, その候補のデータ集合である CommonPool を用いて学習した ViT-B である. 重みは Hugging Face の laion が公開している. 学習量は1\,280万組, 1.28億組, 12.8億組, 128億組の4段階であり, 小領域の大きさは前の2段階で32画素, 12.8億組で16画素, 128億組で両方である. 1\,280万組には画像と文の組の選び方の異なる6個, 1.28億組と12.8億組には7個ずつ, 128億組には2個がある. 公開されている CommonPool.S.image の重みは DataComp.S の重みと同一なので, 本研究は2つを1個と数えた. 入力の解像度はすべて$224\times224$ 画素である.
 \begin{table}[H]
 \centering
 \caption{\textbf{\nNew 個のトランスフォーマーの $\rho$.} 行はADE20K で測定した $\rho$ の昇順に並ぶ.}

@@ -1,11 +1,11 @@
 """Both ends of the common way, calculated from images and names without any trained network (Section 6.3, Appendix K)
 
-python scripts/17_two_ends.py features      reads   data/ade.npy, data/ade_names.npy (scripts/1_images.py ade;  scripts/1_images.py names)
-                                            writes  data/ends_features.npy (8.8 GB), data/ends_things.npz
-python scripts/17_two_ends.py measure       reads   these files and data/ade_labels.npz
-                                            writes  data/two_ends.npz: ln d' of the pairs of classes at the start (start|p), at the end (end|p), and at the end when the names are dealt out at random (dealt|768)
+python scripts/17_two_ends.py features [coco]      reads   data/ade.npy, data/ade_names.npy (scripts/1_images.py ade;  scripts/1_images.py names), or those of COCO
+                                                   writes  data/ends_features.npy (8.8 GB), data/ends_things.npz
+python scripts/17_two_ends.py measure [coco]       reads   these files and data/ade_labels.npz, or data/coco_labels.npz
+                                                   writes  data/two_ends.npz, or data/two_ends_coco.npz: ln d' of the pairs of classes at the start (start|p), at the end (end|p), and at the end when the names are dealt out at random (dealt|768)
 
-p is the number of features: the numbers of features of the 61 networks.  The features are drawn from 16,384 without repetition, up to 8 times."""
+p is the number of features: the numbers of features of the 61 networks, for COCO 768.  The features are drawn from 16,384 without repetition, up to 8 times."""
 
 import os
 import sys
@@ -18,12 +18,13 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from unimodal.eye import Eye
 
 MANY, STEP, FLOOR, dev = 16384, 8, 0.05, "cuda"
-WIDTHS = (192, 256, 320, 384, 512, 640, 768, 896, 1024, 1152, 1280, 1408, 1536, 1664, 1792, 2048, 3072, 4096)
+IMAGES = "coco" if "coco" in sys.argv else "ade"
+WIDTHS = (768,) if IMAGES == "coco" else (192, 256, 320, 384, 512, 640, 768, 896, 1024, 1152, 1280, 1408, 1536, 1664, 1792, 2048, 3072, 4096)
 
 
 def features():
     """for every thing in every image: the sum of the features over the places that the thing covers, divided by the number of places of the image"""
-    x, maps = np.load("data/ade.npy", mmap_mode="r"), np.load("data/ade_names.npy")
+    x, maps = np.load(f"data/{IMAGES}.npy", mmap_mode="r"), np.load(f"data/{IMAGES}_names.npy")
     names, number = np.unique(maps, return_inverse=True)
     number = torch.tensor(number.reshape(len(x), -1))
     things = sum(len(np.unique(m)) for m in maps)
@@ -78,7 +79,7 @@ class Classes:
 
 
 def measure():
-    labels = {k: v.astype(int) for k, v in np.load("data/ade_labels.npz").items()}
+    labels = {k: v.astype(int) for k, v in np.load(f"data/{IMAGES}_labels.npz").items()}
     first = labels[next(iter(labels))]
     draw, half = np.random.default_rng(7), np.zeros(len(first), int)
     for k in np.unique(first):
@@ -101,7 +102,7 @@ def measure():
             d = np.mean([np.concatenate([c(x[:, k * p : (k + 1) * p]) for c in classes]) for k in range(min(8, MANY // p))], 0)
             out[f"{end}|{p}"] = 0.5 * np.log(np.maximum(d, FLOOR))
             print(end, p, *(f"{out[f'{end}|{p}'][a:b].mean():.3f}" for a, b in zip(out["ends"], out["ends"][1:])), flush=True)
-    np.savez("data/two_ends.npz", **out)
+    np.savez("data/two_ends_coco.npz" if IMAGES == "coco" else "data/two_ends.npz", **out)
 
 
 if __name__ == "__main__":

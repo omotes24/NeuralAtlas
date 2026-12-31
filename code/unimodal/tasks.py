@@ -13,8 +13,8 @@ SIDE = 112
 AXES = torch.tensor([[1 / 3, 1 / 3, 1 / 3], [0.5, 0.0, -0.5], [-0.25, 0.5, -0.25]])
 
 
-def crop(x, least=0.25):
-    """x: uint8 [n, H, W, 3]  ->  random crops of at least this share of the area, mirrored at random, [n, 3, SIDE, SIDE] in [-1, 1]"""
+def crop(x, least=0.25, side=SIDE):
+    """x: uint8 [n, H, W, 3]  ->  random crops of at least this share of the area, mirrored at random, [n, 3, side, side] in [-1, 1]"""
     n, dev = len(x), x.device
     x = x.permute(0, 3, 1, 2).float() / 127.5 - 1
 
@@ -27,7 +27,7 @@ def crop(x, least=0.25):
     t = torch.zeros(n, 2, 3, device=dev)
     t[:, 0, 0], t[:, 1, 1] = w * torch.where(u(0, 1) < 0.5, -1.0, 1.0), h
     t[:, 0, 2], t[:, 1, 2] = cx, cy
-    return F.grid_sample(x, F.affine_grid(t, (n, 3, SIDE, SIDE), align_corners=False), mode="bilinear", padding_mode="reflection", align_corners=False)
+    return F.grid_sample(x, F.affine_grid(t, (n, 3, side, side), align_corners=False), mode="bilinear", padding_mode="reflection", align_corners=False)
 
 
 class Colour(nn.Module):
