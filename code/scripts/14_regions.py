@@ -1,4 +1,4 @@
-"""ln d' of small regions in the layers of public transformers (Section 4.7, Tables 3 and 5, Appendix F):   python scripts/14_regions.py <pictures> <networks> [grey]
+"""ln d' of small regions in the layers of public transformers (Section 3.4, Tables 9 and 10, Appendix E):   python scripts/14_regions.py <pictures> <networks> [grey]
 
 <pictures>   names     ADE20K: the names of things and stuff (segmentation)
              boxes     COCO: kinds of things (kind), distances to the four sides of the box (box), kinds of the things in the boxes (roi)

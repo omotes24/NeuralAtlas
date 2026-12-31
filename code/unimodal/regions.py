@@ -1,4 +1,4 @@
-"""ln d' of small regions: one sample is one token of one block (Section 4.7, Appendix F)."""
+"""ln d' of small regions: one sample is one token of one block (Section 3.4, Appendix E)."""
 
 import math
 

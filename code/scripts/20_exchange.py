@@ -1,9 +1,9 @@
-"""Two neighbouring blocks of a trained transformer change places, or one block is left out (Appendix J.1):   python scripts/20_exchange.py <networks in timm>
+"""Two neighbouring blocks of a trained transformer change places, or one block is left out (Appendix I.1):   python scripts/20_exchange.py <networks in timm>
 
 reads   data/ade.npy, data/ade_labels.npz (scripts/1_images.py ade);  half of the images are used
 writes  tables/exchange.json: <network> = the change of ln d' in the last layer (root mean square over the pairs of classes, without the noise of the measurement)
         exchange: blocks l and l + 1 change places, l = 1, 2, ...;   left_out: block l is left out
-If all blocks computed the same, as in Theorem 2, the exchange would change nothing."""
+If all blocks computed the same, as in Theorem 1, the exchange would change nothing."""
 
 import json
 import os

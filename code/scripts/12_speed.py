@@ -1,4 +1,4 @@
-"""The time that a transformer needs for one image when only its first l blocks are kept (Section 9):   python scripts/12_speed.py
+"""The time that a transformer needs for one image when only its first l blocks are kept (Section 5, Appendix N):   python scripts/12_speed.py
 
 writes  tables/speed.npz: <network> = milliseconds for each number of kept blocks (1 ... all), median of 12 batches of 64 images (8 images of more than 300 x 300 pixels), half precision
 The time does not depend on the values of the weights:  no weights are downloaded."""

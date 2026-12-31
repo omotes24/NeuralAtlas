@@ -1,9 +1,10 @@
-"""Numerical check of Theorem 2 and of Equation 9 (Section 6.1 and 6.2, Appendix J.1):   python scripts/19_equal_factors.py      (numpy only, about ten seconds)
+"""Numerical check of Theorem 1, of Equation 7 (Section 4.3, Appendix I.1) and of Proposition 2 (Appendix I.3):   python scripts/19_equal_factors.py      (numpy only, about ten seconds)
 
 A linear residual network  x_l = x_{l-1} + A_l x_{l-1}  of 6 components.  All blocks start at 0.  Gradient descent changes the shares of the components in the last layer into wanted shares.
-1  at every moment all blocks multiply a component by the same factor, and the shares of the layers follow Equation 9
+1  at every moment all blocks multiply a component by the same factor, and the shares of the layers follow Equation 7
 2  networks with other numbers of blocks lie on the same way
-3  when the blocks learn at different speeds, they still go nearly the same way"""
+3  when the blocks learn at different speeds, they still go nearly the same way
+4  when the loss depends equally on the strengths in all layers, the layers slow down:  place = x + x (1 - x)"""
 
 import numpy as np
 
@@ -48,6 +49,18 @@ def at_different_speeds(blocks, seed, steps=40000):
     return np.sqrt((off**2).mean(1)).max() / np.sqrt((along**2).mean())
 
 
+def equal_worth(blocks, total=1.0, steps=2000):
+    """the strength of every layer is worth the same;  the factors follow the gradient flow until ln(strength) in the last layer has changed by about `total`  ->  largest distance of the places of the layers from x + x (1 - x)"""
+    worth = np.array([1.0, 0.6, 0.2, -0.3, -0.7, -1.0])
+    value = np.arange(blocks, 0, -1.0)
+    value, change = value / value.sum(), np.zeros((blocks, 6))
+    for _ in range(steps):
+        change = change + total / steps * value[:, None] * worth / (1 + change)
+    gone = np.vstack([np.zeros(6), np.cumsum(np.log(1 + change), 0)])
+    x = np.linspace(0, 1, blocks + 1)[:, None]
+    return abs(gone / gone[-1] - (x + x * (1 - x))).max()
+
+
 last = {}
 for blocks, decay, speed, steps in ((4, 0, 0.004, 20000), (12, 0, 0.002, 20000), (12, 0.01, 0.002, 20000), (24, 0, 0.001, 40000)):
     spread, off = 0, 0
@@ -56,7 +69,7 @@ for blocks, decay, speed, steps in ((4, 0, 0.004, 20000), (12, 0, 0.002, 20000),
         said = p[0] ** (1 - s) * p[-1] ** s
         spread, off = max(spread, np.ptp(c[1:] / c[:-1], 0).max()), max(off, abs(np.log(p) - np.log(said / said.sum(1, keepdims=True))).max())
     last[blocks, decay] = np.log(p)
-    print(f"{blocks:3d} blocks, weight decay {decay:4}:  largest difference between the factors of two blocks {spread:.0e},  from Equation 9 {off:.0e}", flush=True)
+    print(f"{blocks:3d} blocks, weight decay {decay:4}:  largest difference between the factors of two blocks {spread:.0e},  from Equation 7 {off:.0e}", flush=True)
 s = np.linspace(0, 1, 13)
 for blocks in (4, 24):
     there = np.linspace(0, 1, blocks + 1)
@@ -65,3 +78,5 @@ for blocks in (4, 24):
     print(f"{blocks:3d} and 12 blocks: ln share at the same place differs by at most {max(abs(np.interp(at, np.linspace(0, 1, len(fine)), fine[:, a]) - few[:, a]).max() for a in range(6)):.3f}")
 for blocks in (12, 24):
     print(f"{blocks:3d} blocks that learn at different speeds: at most {100 * max(at_different_speeds(blocks, seed) for seed in range(5)):.1f} % of the length of the way beside it", flush=True)
+for blocks in (12, 48, 200):
+    print(f"{blocks:3d} blocks, every layer is worth the same: places at most {equal_worth(blocks):.3f} from x + x (1 - x)", flush=True)

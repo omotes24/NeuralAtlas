@@ -1,6 +1,9 @@
-"""The names of the public networks (in timm) and of the tasks (Appendix D, E, F and H)."""
+"""The names of the public networks (in timm) and of the tasks (Appendix C, D, E and F)."""
 
-NEW = (  # the 48 transformers of Tables 2, 4 and 12; six of them (Mixer, gMixer, ResMLP) mix the positions with an MLP
+import json
+import os
+
+NEW = (  # the 48 transformers of Table 6; six of them (Mixer, gMixer, ResMLP) mix the positions with an MLP
     "vit_base_patch16_224.orig_in21k",
     "vit_large_patch16_224.augreg_in21k",
     "vit_base_patch32_224.augreg_in21k",
@@ -51,7 +54,7 @@ NEW = (  # the 48 transformers of Tables 2, 4 and 12; six of them (Mixer, gMixer
     "vit_base_patch16_siglip_gap_224.webli",
 )
 
-BIG = (  # the 13 transformers of Tables 2, 4 and 13 with 0.4 to 6.7 billion parameters
+BIG = (  # the 13 transformers of Table 7 with 0.4 to 6.7 billion parameters
     "vit_so400m_patch14_siglip_224.webli",
     "deit3_huge_patch14_224.fb_in22k_ft_in1k",
     "vit_huge_patch14_clip_224.dfn5b",
@@ -81,7 +84,7 @@ ELEVEN = (  # the networks of the 16 tasks of VTAB and of the tasks of small reg
     "vit_so400m_patch14_siglip_224.webli",
 )
 
-DEEP = (  # 32 or 40 layers, for the choice of a layer (Section 9)
+DEEP = (  # 32 or 40 layers, for the choice of a layer (Section 5)
     "vit_huge_patch14_clip_224.dfn5b",
     "vit_huge_plus_patch16_dinov3.lvd1689m",
     "deit3_huge_patch14_224.fb_in22k_ft_in1k",
@@ -90,7 +93,7 @@ DEEP = (  # 32 or 40 layers, for the choice of a layer (Section 9)
     "vit_giant_patch16_gap_224.in22k_ijepa",
 )
 
-LARGE = (  # 24 layers, for the choice of a layer (Section 9)
+LARGE = (  # 24 layers, for the choice of a layer (Section 5)
     "vit_large_patch16_224.augreg_in21k",
     "vit_large_patch14_clip_224.datacompxl",
     "vit_large_patch16_siglip_256.v2_webli",
@@ -99,7 +102,7 @@ LARGE = (  # 24 layers, for the choice of a layer (Section 9)
     "beitv2_large_patch16_224.in1k_ft_in22k",
 )
 
-LATER = (  # of other families, for the choice of a layer (Section 9)
+LATER = (  # of other families, for the choice of a layer (Section 5)
     "vit_base_patch16_224.orig_in21k",
     "deit_base_distilled_patch16_224.fb_in1k",
     "vit_relpos_base_patch16_224.sw_in1k",
@@ -132,7 +135,7 @@ TASKS = (  # 16 of the 19 tasks of VTAB (all but SUN397, Diabetic Retinopathy an
     "pets",
     "resisc45",
 )
-REGIONS = {  # the tasks of small regions (Table 5, Appendix F)
+REGIONS = {  # the tasks of small regions (Table 9, Appendix E)
     "names": "segmentation",
     "kind": "detection: kind",
     "box": "detection: box",
@@ -148,7 +151,7 @@ REGIONS = {  # the tasks of small regions (Table 5, Appendix F)
     "track": "tracking",
 }
 
-OTHER = {  # transformers that were trained for another task than image classification, by their names in the library transformers (Table 16, Appendix H)
+OTHER = {  # transformers that were trained for another task than image classification, by their names in the library transformers (Table 11, Appendix F)
     "hustvl/yolos-small": "detection",
     "hustvl/yolos-base": "detection",
     "google/owlvit-base-patch16": "detection",
@@ -206,7 +209,7 @@ BLOCKS = {  # the networks with more than 14 blocks, of which 14 at equal distan
 }
 
 # CommonPool.S.image is left out:  its file at Hugging Face is the file of DataComp.S (same SHA-256)
-AMOUNT = {  # one build (ViT-B) and one objective (pairs of images and texts): the number of pairs shown in the training (Section 4.4);  huggingface.co/laion/<name>
+AMOUNT = {  # one build (ViT-B) and one objective (pairs of images and texts): the number of pairs shown in the training (Appendix L.3);  huggingface.co/laion/<name>
     "CLIP-ViT-B-32-DataComp.S-s13M-b4K": 12.8e6,
     "CLIP-ViT-B-32-CommonPool.S-s13M-b4K": 12.8e6,
     "CLIP-ViT-B-32-CommonPool.S.basic-s13M-b4K": 12.8e6,
@@ -231,7 +234,7 @@ AMOUNT = {  # one build (ViT-B) and one objective (pairs of images and texts): t
     "CLIP-ViT-B-16-DataComp.XL-s13B-b90K": 12.8e9,
 }
 
-NAMED = (  # all of the 61 that give the 1,000 names of ImageNet (Section 6.5)
+NAMED = (  # all of the 61 that give the 1,000 names of ImageNet (Section 4.3)
     "cait_xxs24_224.fb_dist_in1k",
     "cait_xxs36_224.fb_dist_in1k",
     "convit_base.fb_in1k",
@@ -253,11 +256,14 @@ NAMED = (  # all of the 61 that give the 1,000 names of ImageNet (Section 6.5)
     "vit_wee_patch16_reg1_gap_256.sbb_in1k",
 )
 
-GO_ON = {  # these go on learning with the colour task (Section 7.5)
+GO_ON = {  # these go on learning with the colour task (Section 4.3, Appendix K)
     "ViT-S/32": "vit_small_patch32_224.augreg_in21k",
     "ViT-Ti/16": "vit_tiny_patch16_224.augreg_in21k",
     "DeiT-Ti/16": "deit_tiny_patch16_224.fb_in1k",
     "CLIP ViT-B/32": "vit_base_patch32_clip_224.laion2b",
 }
 
-SETS = dict(new=NEW, big=BIG, eleven=ELEVEN, deep=DEEP, large=LARGE, later=LATER, amount=tuple(AMOUNT))
+# the transformers with which the formula for the layers in between was found and tested (Section 4.1, Appendix H);  four of them do not come from timm (hf_: transformers, hub_: torch.hub, tv_: torchvision)
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "between.json")) as _file:
+    BETWEEN = tuple(dict.fromkeys(n for g in json.load(_file).values() for n in g["ade"] if not n.startswith(("hf_", "hub_", "tv_"))))
+SETS = dict(new=NEW, big=BIG, eleven=ELEVEN, deep=DEEP, large=LARGE, later=LATER, amount=tuple(AMOUNT), between=BETWEEN)

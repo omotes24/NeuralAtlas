@@ -1,4 +1,4 @@
-"""A public transformer goes on learning, now the object task and the colour task;  the gradient of the colour task can be kept from the first blocks (Section 7.5)
+"""A public transformer goes on learning, now the object task and the colour task;  the gradient of the colour task can be kept from the first blocks (Section 4.3, Appendix K)
 
 python scripts/22_go_on.py --net vit_tiny_patch16_224.augreg_in21k --out vit_ti                         the gradient of both tasks reaches all blocks
 python scripts/22_go_on.py --net vit_tiny_patch16_224.augreg_in21k --out vit_ti_cut9 --cut 9            the gradient of the colour task does not reach the patch embedding and the blocks 1-9

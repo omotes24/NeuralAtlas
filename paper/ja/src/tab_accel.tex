@@ -1,0 +1,16 @@
+% written by a script from the measured values
+\small\setlength{\tabcolsep}{3.4pt}\begin{tabular}{@{}llcccccc@{}}
+\toprule
+&& \multicolumn{4}{c}{ADE20K} & \multicolumn{2}{c}{COCO}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-8}
+予測の方法 & 当てはめる数 & \two{探索}{112個} & \two{検証1}{28個} & \two{検証2}{58個} & \two{他の課題}{18個} & \two{探索}{58個} & \two{検証}{80個}\\
+\midrule
+共通の経路を使う方法 & 1つと層ごとに1つ & 6.9 & 8.4 & 7.0 & 7.9 & 6.6 & 7.7 \\
+自身の両端を結ぶ直線 & 2つ & 7.8 & 10.3 & 8.1 & 8.4 & 9.5 & 10.1 \\
+共通の経路を両端に合わせる & 2つ & 6.2 & 7.7 & 6.3 & 7.3 & 6.8 & 7.5 \\
+\textbf{途中の層の式} & \textbf{2つ} & \textbf{5.9} & \textbf{7.5} & \textbf{6.1} & \textbf{7.0} & \textbf{6.4} & \textbf{7.0} \\
+\addlinespace
+\quad $\kappa=0.2$ に固定した場合 & 1つ & 7.3 & 10.7 & 7.8 & 8.3 & 8.2 & 10.2 \\
+\quad 位置を層ごとに求めた場合 & 1つと層ごとに1つ & 5.4 & 7.1 & 5.8 & 6.5 & 5.8 & 6.4 \\
+\bottomrule
+\end{tabular}

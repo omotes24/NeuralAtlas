@@ -1,4 +1,4 @@
-"""The scores of detection and segmentation by layer (Section 5.3, Figure 6, Appendix G):   python scripts/15_heads.py detection | segmentation <networks>
+"""The scores of detection and segmentation by layer (Section 5.1, Figure 11, Appendix M.2):   python scripts/15_heads.py detection | segmentation <networks>
 
 detection      the head of unimodal/detection.py learns on 29,320 images of COCO (6 passes) and is tested on 4,952 images of the validation part:  AP, AP50
 segmentation   one linear map after a normalisation learns on 25,574 images of ADE20K (8 passes) and is tested on the 2,000 images of the validation part:  mean IoU of 173 names

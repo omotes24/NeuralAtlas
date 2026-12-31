@@ -1,4 +1,4 @@
-\begin{thebibliography}{42}
+\begin{thebibliography}{31}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -10,19 +10,13 @@ Guillaume Alain and Yoshua Bengio.
 \newblock Understanding intermediate layers using linear classifier probes.
 \newblock \emph{arXiv preprint arXiv:1610.01644}, 2016.
 
-\bibitem[He and Su(2023)]{he2023law}
-Hangfeng He and Weijie~J. Su.
-\newblock A law of data separation in deep learning.
-\newblock \emph{Proceedings of the National Academy of Sciences}, 120\penalty0
-  (36):\penalty0 e2221704120, 2023.
-
-\bibitem[Masarczyk et~al.(2023)Masarczyk, Ostaszewski, Imani, Pascanu,
-  Mi{\l}o{\'s}, and Trzci{\'n}ski]{masarczyk2023tunnel}
-Wojciech Masarczyk, Mateusz Ostaszewski, Ehsan Imani, Razvan Pascanu, Piotr
-  Mi{\l}o{\'s}, and Tomasz Trzci{\'n}ski.
-\newblock The tunnel effect: Building data representations in deep neural
-  networks.
-\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
+\bibitem[Chen et~al.(2020)Chen, Radford, Child, Wu, Jun, Luan, and
+  Sutskever]{chen2020igpt}
+Mark Chen, Alec Radford, Rewon Child, Jeffrey Wu, Heewoo Jun, David Luan, and
+  Ilya Sutskever.
+\newblock Generative pretraining from pixels.
+\newblock In \emph{International Conference on Machine Learning}, pages
+  1691--1703, 2020.
 
 \bibitem[Skean et~al.(2025)Skean, Arefin, Zhao, Patel, Naghiyev, LeCun, and
   Shwartz-Ziv]{skean2025layer}
@@ -30,6 +24,13 @@ Oscar Skean, Md~Rifat Arefin, Dan Zhao, Niket Patel, Jalal Naghiyev, Yann
   LeCun, and Ravid Shwartz-Ziv.
 \newblock Layer by layer: Uncovering hidden representations in language models.
 \newblock In \emph{International Conference on Machine Learning}, 2025.
+
+\bibitem[Ciernik et~al.(2026)Ciernik, Morik, Thede, Eyring, Nakajima, Akata,
+  and Muttenthaler]{ciernik2026fusion}
+Laure Ciernik, Marco Morik, Lukas Thede, Luca Eyring, Shinichi Nakajima, Zeynep
+  Akata, and Lukas Muttenthaler.
+\newblock Attentive multi-layer fusion for vision transformers.
+\newblock In \emph{International Conference on Machine Learning}, 2026.
 
 \bibitem[Bolya et~al.(2025)Bolya, Huang, Sun, Cho, Madotto, Wei, Ma, Zhi,
   Rajasegaran, Bangalath, et~al.]{bolya2025perception}
@@ -39,87 +40,39 @@ Daniel Bolya, Po-Yao Huang, Peize Sun, Jang~Hyun Cho, Andrea Madotto, Chen Wei,
   of the network.
 \newblock In \emph{Advances in Neural Information Processing Systems}, 2025.
 
+\bibitem[He and Su(2023)]{he2023law}
+Hangfeng He and Weijie~J. Su.
+\newblock A law of data separation in deep learning.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 120\penalty0
+  (36):\penalty0 e2221704120, 2023.
+
+\bibitem[Odonnat et~al.(2026)Odonnat, Feofanov, Chapel, Tavenard, and
+  Redko]{odonnat2026module}
+Ambroise Odonnat, Vasilii Feofanov, Laetitia Chapel, Romain Tavenard, and
+  Ievgen Redko.
+\newblock Layer by layer, module by module: Choose both for optimal {OOD}
+  probing of {ViT}.
+\newblock \emph{arXiv preprint arXiv:2603.05280}, 2026.
+
+\bibitem[Masarczyk et~al.(2023)Masarczyk, Ostaszewski, Imani, Pascanu,
+  Mi{\l}o{\'s}, and Trzci{\'n}ski]{masarczyk2023tunnel}
+Wojciech Masarczyk, Mateusz Ostaszewski, Ehsan Imani, Razvan Pascanu, Piotr
+  Mi{\l}o{\'s}, and Tomasz Trzci{\'n}ski.
+\newblock The tunnel effect: Building data representations in deep neural
+  networks.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
+
+\bibitem[Meng et~al.(2026)Meng, Huang, Liu, and Lin]{meng2026wrong}
+Benyuan Meng, Longtao Huang, Yang Liu, and Liang Lin.
+\newblock We have been interpreting diffusion transformer backbone behaviors
+  wrong.
+\newblock \emph{arXiv preprint arXiv:2610.14517}, 2026.
+
 \bibitem[Sawmya et~al.(2025)Sawmya, Adler, and Shavit]{sawmya2025birth}
 Shashata Sawmya, Micah Adler, and Nir Shavit.
 \newblock The birth of knowledge: Emergent features across time, space, and
   scale in large language models.
 \newblock \emph{arXiv preprint arXiv:2505.19440}, 2025.
-
-\bibitem[Chen et~al.(2020)Chen, Radford, Child, Wu, Jun, Luan, and
-  Sutskever]{chen2020igpt}
-Mark Chen, Alec Radford, Rewon Child, Jeffrey Wu, Heewoo Jun, David Luan, and
-  Ilya Sutskever.
-\newblock Generative pretraining from pixels.
-\newblock In \emph{International Conference on Machine Learning}, pages
-  1691--1703, 2020.
-
-\bibitem[Kornblith et~al.(2019)Kornblith, Norouzi, Lee, and
-  Hinton]{kornblith2019cka}
-Simon Kornblith, Mohammad Norouzi, Honglak Lee, and Geoffrey Hinton.
-\newblock Similarity of neural network representations revisited.
-\newblock In \emph{ICML}, 2019.
-
-\bibitem[Huh et~al.(2024)Huh, Cheung, Wang, and Isola]{huh2024platonic}
-Minyoung Huh, Brian Cheung, Tongzhou Wang, and Phillip Isola.
-\newblock Position: The {Platonic} representation hypothesis.
-\newblock In \emph{ICML}, 2024.
-
-\bibitem[Mahaut and Baroni(2026)]{mahaut2026similarity}
-Mat{\'e}o Mahaut and Marco Baroni.
-\newblock Similarity of processing steps in vision model representations.
-\newblock \emph{arXiv preprint arXiv:2601.21621}, 2026.
-
-\bibitem[Yosinski et~al.(2014)Yosinski, Clune, Bengio, and
-  Lipson]{yosinski2014transferable}
-Jason Yosinski, Jeff Clune, Yoshua Bengio, and Hod Lipson.
-\newblock How transferable are features in deep neural networks?
-\newblock In \emph{Advances in Neural Information Processing Systems}, 2014.
-
-\bibitem[Simon et~al.(2026)Simon, Kunin, Atanasov, Boix-Adser{\`a}, Bordelon,
-  Cohen, Ghosh, Guth, Jacot, Kamb, Karkada, Michaud, Ottlik, and
-  Turnbull]{simon2026theory}
-Jamie Simon, Daniel Kunin, Alexander Atanasov, Enric Boix-Adser{\`a}, Blake
-  Bordelon, Jeremy Cohen, Nikhil Ghosh, Florentin Guth, Arthur Jacot, Mason
-  Kamb, Dhruva Karkada, Eric~J. Michaud, Berkan Ottlik, and Joseph Turnbull.
-\newblock There will be a scientific theory of deep learning.
-\newblock arXiv preprint arXiv:2604.21691, 2026.
-
-\bibitem[Ziyin and Chuang(2025)]{ziyin2025platonic}
-Liu Ziyin and Isaac Chuang.
-\newblock Proof of a perfect {P}latonic representation hypothesis.
-\newblock \emph{arXiv preprint arXiv:2507.01098}, 2025.
-
-\bibitem[Karkar et~al.(2020)Karkar, Ayed, de~B{\'e}zenac, and
-  Gallinari]{karkar2020least}
-Skander Karkar, Ibrahim Ayed, Emmanuel de~B{\'e}zenac, and Patrick Gallinari.
-\newblock A principle of least action for the training of neural networks.
-\newblock In \emph{Machine Learning and Knowledge Discovery in Databases (ECML
-  PKDD)}, 2020.
-
-\bibitem[Gai and Zhang(2021)]{gai2021geodesic}
-Kuo Gai and Shihua Zhang.
-\newblock Deep residual networks learn the geodesic curve in the {W}asserstein
-  space.
-\newblock \emph{arXiv preprint arXiv:2102.09235}, 2021.
-
-\bibitem[Owhadi(2020)]{owhadi2020ideas}
-Houman Owhadi.
-\newblock Do ideas have shape? {I}dea registration as the continuous limit of
-  artificial neural networks.
-\newblock \emph{arXiv preprint arXiv:2008.03920}, 2020.
-
-\bibitem[Jacot and Kaiser(2024)]{jacot2024hamiltonian}
-Arthur Jacot and Alexandre Kaiser.
-\newblock Hamiltonian mechanics of feature learning: Bottleneck structure in
-  leaky {ResNets}.
-\newblock \emph{arXiv preprint arXiv:2405.17573}, 2024.
-
-\bibitem[Lange et~al.(2022)Lange, Kwok, Matelsky, Wang, Rolnick, and
-  Kording]{lange2022paths}
-Richard~D. Lange, Devin Kwok, Jordan Matelsky, Xinyue Wang, David~S. Rolnick,
-  and Konrad~P. Kording.
-\newblock Neural networks as paths through the space of representations.
-\newblock \emph{arXiv preprint arXiv:2206.10999}, 2022.
 
 \bibitem[Saxe et~al.(2014)Saxe, McClelland, and Ganguli]{saxe2014exact}
 Andrew~M. Saxe, James~L. McClelland, and Surya Ganguli.
@@ -133,12 +86,6 @@ Peng Wang, Xiao Li, Can Yaras, Zhihui Zhu, Laura Balzano, Wei Hu, and Qing Qu.
 \newblock Understanding deep representation learning via layerwise feature
   compression and discrimination.
 \newblock \emph{arXiv preprint arXiv:2311.02960}, 2023.
-
-\bibitem[Wang et~al.(2021)Wang, Ni, Song, Yang, and Huang]{wang2021infopro}
-Yulin Wang, Zanlin Ni, Shiji Song, Le~Yang, and Gao Huang.
-\newblock Revisiting locally supervised learning: An alternative to end-to-end
-  training.
-\newblock In \emph{International Conference on Learning Representations}, 2021.
 
 \bibitem[Evci et~al.(2022)Evci, Dumoulin, Larochelle, and
   Mozer]{evci2022head2toe}
@@ -170,13 +117,6 @@ Tsung-Yi Lin, Michael Maire, Serge Belongie, James Hays, Pietro Perona, Deva
 \newblock Microsoft {COCO}: Common objects in context.
 \newblock In \emph{European Conference on Computer Vision}, 2014.
 
-\bibitem[Gadre et~al.(2023)Gadre, Ilharco, Fang, Hayase, Smyrnis, Nguyen,
-  et~al.]{gadre2023datacomp}
-Samir~Yitzhak Gadre, Gabriel Ilharco, Alex Fang, Jonathan Hayase, Georgios
-  Smyrnis, Thao Nguyen, et~al.
-\newblock {DataComp}: In search of the next generation of multimodal datasets.
-\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
-
 \bibitem[Sim{\'e}oni et~al.(2025)Sim{\'e}oni, Vo, Seitzer, Baldassarre, Oquab,
   Jose, Khalidov, Szafraniec, Yi, Ramamonjisoa, et~al.]{simeoni2025dinov3}
 Oriane Sim{\'e}oni, Huy~V. Vo, Maximilian Seitzer, Federico Baldassarre, Maxime
@@ -194,11 +134,14 @@ Xiaohua Zhai, Joan Puigcerver, Alexander Kolesnikov, Pierre Ruyssen, Carlos
   {T}ask {A}daptation {B}enchmark.
 \newblock \emph{arXiv preprint arXiv:1910.04867}, 2019.
 
-\bibitem[He et~al.(2016)He, Zhang, Ren, and Sun]{he2016resnet}
-Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
-\newblock Deep residual learning for image recognition.
-\newblock In \emph{IEEE Conference on Computer Vision and Pattern Recognition},
-  2016.
+\bibitem[Woo et~al.(2023)Woo, Debnath, Hu, Chen, Liu, Kweon, and
+  Xie]{woo2023convnextv2}
+Sanghyun Woo, Shoubhik Debnath, Ronghang Hu, Xinlei Chen, Zhuang Liu, In~So
+  Kweon, and Saining Xie.
+\newblock {ConvNeXt} {V2}: Co-designing and scaling {ConvNets} with masked
+  autoencoders.
+\newblock In \emph{IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition}, 2023.
 
 \bibitem[Russakovsky et~al.(2015)Russakovsky, Deng, Su, Krause, Satheesh, Ma,
   Huang, Karpathy, Khosla, Bernstein, Berg, and
@@ -210,19 +153,17 @@ Olga Russakovsky, Jia Deng, Hao Su, Jonathan Krause, Sanjeev Satheesh, Sean Ma,
 \newblock \emph{International Journal of Computer Vision}, 115\penalty0
   (3):\penalty0 211--252, 2015.
 
-\bibitem[Woo et~al.(2023)Woo, Debnath, Hu, Chen, Liu, Kweon, and
-  Xie]{woo2023convnextv2}
-Sanghyun Woo, Shoubhik Debnath, Ronghang Hu, Xinlei Chen, Zhuang Liu, In~So
-  Kweon, and Saining Xie.
-\newblock {ConvNeXt} {V2}: Co-designing and scaling {ConvNets} with masked
-  autoencoders.
-\newblock In \emph{IEEE/CVF Conference on Computer Vision and Pattern
-  Recognition}, 2023.
-
 \bibitem[Wightman(2019)]{wightman2019timm}
 Ross Wightman.
 \newblock {PyTorch} image models.
 \newblock \url{https://github.com/huggingface/pytorch-image-models}, 2019.
+
+\bibitem[Gadre et~al.(2023)Gadre, Ilharco, Fang, Hayase, Smyrnis, Nguyen,
+  et~al.]{gadre2023datacomp}
+Samir~Yitzhak Gadre, Gabriel Ilharco, Alex Fang, Jonathan Hayase, Georgios
+  Smyrnis, Thao Nguyen, et~al.
+\newblock {DataComp}: In search of the next generation of multimodal datasets.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
 
 \bibitem[Song et~al.(2015)Song, Lichtenberg, and Xiao]{song2015sunrgbd}
 Shuran Song, Samuel~P. Lichtenberg, and Jianxiong Xiao.
@@ -237,11 +178,6 @@ Ning Xu, Linjie Yang, Yuchen Fan, Dingcheng Yue, Yuchen Liang, Jianchao Yang,
 \newblock {YouTube-VOS}: A large-scale video object segmentation benchmark.
 \newblock \emph{arXiv preprint arXiv:1809.03327}, 2018.
 
-\bibitem[Tian et~al.(2019)Tian, Shen, Chen, and He]{tian2019fcos}
-Zhi Tian, Chunhua Shen, Hao Chen, and Tong He.
-\newblock {FCOS}: Fully convolutional one-stage object detection.
-\newblock In \emph{IEEE/CVF International Conference on Computer Vision}, 2019.
-
 \bibitem[Wolf et~al.(2020)Wolf, Debut, Sanh, Chaumond, Delangue, Moi, Cistac,
   Rault, Louf, Funtowicz, et~al.]{wolf2020transformers}
 Thomas Wolf, Lysandre Debut, Victor Sanh, Julien Chaumond, Clement Delangue,
@@ -250,12 +186,6 @@ Thomas Wolf, Lysandre Debut, Victor Sanh, Julien Chaumond, Clement Delangue,
 \newblock Transformers: State-of-the-art natural language processing.
 \newblock In \emph{Conference on Empirical Methods in Natural Language
   Processing: System Demonstrations}, 2020.
-
-\bibitem[Vitale(2000)]{vitale2000comparisons}
-Richard~A. Vitale.
-\newblock Some comparisons for {Gaussian} processes.
-\newblock \emph{Proceedings of the American Mathematical Society},
-  128:\penalty0 3043--3046, 2000.
 
 \bibitem[Boix-Adser{\`a} et~al.(2026)Boix-Adser{\`a}, Mallinar, Simon, and
   Belkin]{boix2026fact}
@@ -274,11 +204,16 @@ Hugo Touvron, Piotr Bojanowski, Mathilde Caron, Matthieu Cord, Alaaeldin
   data-efficient training.
 \newblock \emph{arXiv preprint arXiv:2105.03404}, 2021{\natexlab{a}}.
 
-\bibitem[Graham(2011)]{graham2011beyond}
-Norma~V. Graham.
-\newblock Beyond multiple pattern analyzers modeled as linear filters (as
-  classical {V1} simple cells): Useful additions of the last 25 years.
-\newblock \emph{Vision Research}, 51\penalty0 (13):\penalty0 1397--1430, 2011.
+\bibitem[Vitale(2000)]{vitale2000comparisons}
+Richard~A. Vitale.
+\newblock Some comparisons for {Gaussian} processes.
+\newblock \emph{Proceedings of the American Mathematical Society},
+  128:\penalty0 3043--3046, 2000.
+
+\bibitem[Tian et~al.(2019)Tian, Shen, Chen, and He]{tian2019fcos}
+Zhi Tian, Chunhua Shen, Hao Chen, and Tong He.
+\newblock {FCOS}: Fully convolutional one-stage object detection.
+\newblock In \emph{IEEE/CVF International Conference on Computer Vision}, 2019.
 
 \bibitem[Wortsman et~al.(2022)Wortsman, Ilharco, Kim, Li, Kornblith, Roelofs,
   Lopes, Hajishirzi, Farhadi, Namkoong, and Schmidt]{wortsman2022robust}

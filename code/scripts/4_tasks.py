@@ -1,4 +1,4 @@
-"""All layers of transformers on the 16 tasks of VTAB (Section 4.6 and Section 9):   python scripts/4_tasks.py eleven | deep | large | later | amount
+"""All layers of transformers on the 16 tasks of VTAB (Section 3.4 and Section 5):   python scripts/4_tasks.py eleven | deep | large | later | amount
 
 reads   data/vtab (scripts/3_vtab.py)
 writes  tables/tasks_<set>.npz:  probe|<network>|<task> = share of right answers of a linear probe [layers, 2]: leave-one-out on the training images, and on the test images

@@ -1,4 +1,4 @@
-"""d' of all pairs of classes in one layer (Section 3, Appendix A)."""
+"""d' of all pairs of classes in one layer (Section 3.1, Appendix A)."""
 
 import numpy as np
 import torch
@@ -21,7 +21,7 @@ class Classes:
 
     def __call__(self, x):
         """x: features [images, p]  ->  ln d' of all pairs
-        the difference of the means is taken once from each part of the images, so that the estimate of d'^2 is not biased (Equation 11)"""
+        the difference of the means is taken once from each part of the images, so that the estimate of d'^2 is not biased (Equation 8)"""
         x = x[self.order].double()
         free, p = len(x) - 2 * self.number, x.shape[1]
         within, means = x.T @ x, []

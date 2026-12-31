@@ -1,4 +1,4 @@
-"""The features of the layers of a public network (Appendix E and F).
+"""The features of the layers of a public network (Appendix D and E).
 
 A layer is the output of one block;  its features are the means of the channels over the positions, class tokens are not used.
 All weights come from timm (Hugging Face)."""
@@ -15,12 +15,19 @@ def evenly(layers, most=14):
     return np.unique(np.linspace(0, layers - 1, min(most, layers)).round().astype(int)).tolist()
 
 
+def smaller(name):
+    """networks that were trained with pictures of more than 260 pixels are measured with 224 (timm resizes the position embedding;  it cannot do so for CaiT)"""
+    import timm
+
+    return name not in AMOUNT and "cait" not in name and timm.get_pretrained_cfg(name).input_size[-1] > 260
+
+
 def build(name):
     """a network of timm by its name, or the vision part of a CLIP of huggingface.co/laion (names.AMOUNT)"""
     import timm
 
     if name not in AMOUNT:
-        return timm.create_model(name, pretrained=True, **({"img_size": 224} if "dinov2" in name else {}))
+        return timm.create_model(name, pretrained=True, **({"img_size": 224} if smaller(name) else {}))
     from huggingface_hub import list_repo_files
 
     repo = f"laion/{name}"
@@ -42,7 +49,7 @@ class Layers:
         self.net = build(name).to(torch.bfloat16 if half else torch.float32).to(device).eval().requires_grad_(False)
         c = timm.data.resolve_model_data_config(self.net)
         self.device, self.kind = device, torch.bfloat16 if half else torch.float32
-        self.side = 224 if "dinov2" in name else c["input_size"][-1]
+        self.side = 224 if smaller(name) else c["input_size"][-1]
         self.mean, self.std = (torch.tensor(q, device=device)[None, :, None, None] for q in (c["mean"], c["std"]))
         self.first = getattr(self.net, "num_prefix_tokens", 0)
         self.number = len(self.net.blocks)
@@ -52,6 +59,7 @@ class Layers:
             self.net.blocks[l].register_forward_hook(lambda m, i, o, l=l: self.got.__setitem__(l, self.pool(o)))
 
     def pool(self, o):
+        o = o[1] if isinstance(o, tuple) else o  # TNT: the second output holds the tokens of the patches
         return o[:, self.first :].float().mean(1) if o.ndim == 3 else o.float().mean((2, 3))
 
     @torch.no_grad()

@@ -1,9 +1,9 @@
-"""The unimodality ratio rho (Section 3, Appendix B).
+"""The unimodality ratio rho (Section 3.1, Appendix B).
 
 v[half, layer, pair]   ln d' of every pair of classes in every layer, measured on two halves of the images without a common image
 total variation        the sum of all rises and falls between neighbouring layers
 needed variation       from the first layer up to the highest value, and from there down to the last layer
-rho                    needed / total;   1 if and only if no pair is ever rebuilt
+rho                    needed / total;   1 if and only if no trajectory rises again after a fall
 
 Directions and the place of the maximum are taken from one half of the images, amounts from the other half, and the other way round.
 Changes that are smaller than the noise of the measurement are hidden, so the ratio of unimodal trajectories is not exactly 1 when it is measured.

@@ -1,4 +1,4 @@
-"""A small one-stage detector on the tokens of one layer (Section 5.3, Appendix G), of the form of FCOS (Tian et al., 2019).
+"""A small one-stage detector on the tokens of one layer (Section 5.1, Appendix M.2), of the form of FCOS (Tian et al., 2019).
 
 Every token is divided into 2 x 2 places.  For each place the head gives the scores of the 80 kinds, the distances to the four sides of the box, and how close the place is to the centre of the box."""
 

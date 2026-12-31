@@ -1,4 +1,4 @@
-"""Where the score of a task is highest (Theorem 1, Section 5).
+"""Where the score of a task is highest (Theorem 2, Section 5.1).
 
 A score that never falls when an ability rises is highest in a layer between the first and the last peak of the abilities, and never recovers after the last one."""
 

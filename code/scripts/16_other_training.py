@@ -1,4 +1,4 @@
-"""Transformers that were trained for detection, segmentation, depth, pose or reading (Section 4.6, Table 16, Appendix H):   python scripts/16_other_training.py <networks>
+"""Transformers that were trained for detection, segmentation, depth, pose or reading (Section 3.4, Table 11, Appendix F):   python scripts/16_other_training.py <networks>
 
 <networks>   other (all of unimodal/names.py) | <name of a network in the library transformers> ...
 

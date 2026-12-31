@@ -1,11 +1,11 @@
-"""The layer for a new task (Section 9, Appendix R).
+"""The layer for a new task (Section 5, Appendix N).
 
 By the Single-Peak Law, what a layer has lost does not come back.  So the blocks can be computed one after the other, and the search can stop at the first layer whose rate of right answers is
 significantly lower than the best so far.  The best layer is used, and all later blocks are taken away;  those after the stop have never been computed."""
 
 
 def lower(best, rate, n, z=1.96):
-    """is `rate` significantly lower than `best`?  the usual two-sided test of two rates of n images, 5 % level (Equation 26)"""
+    """is `rate` significantly lower than `best`?  the usual two-sided test of two rates of n images, 5 % level (Equation 29)"""
     return best - rate > z * ((best * (1 - best) + rate * (1 - rate)) / n) ** 0.5
 
 

@@ -1,0 +1,70 @@
+% written by a script from the measured values
+\scriptsize\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{.94}\begin{tabular}{@{}lcccc@{}}
+\toprule
+&& \multicolumn{3}{c}{誤差(\%)}\\
+\cmidrule(l){3-5}
+名称(timm) & $\kappa$ & \two{途中の}{層の式} & \two{共通の}{経路} & \two{自身の両端を}{結ぶ直線}\\
+\midrule
+\multicolumn{5}{@{}l}{無作為に抽出した40個}\\
+\texttt{vit\_base\_patch16\_384.augreg\_in1k} & 0.20 & 3.7 & 5.2 & 5.2 \\
+\texttt{deit\_small\_distilled\_patch16\_224.fb\_in1k} & 0.75 & 4.5 & 7.3 & 5.8 \\
+\texttt{deit3\_large\_patch16\_384.fb\_in1k} & 0.28 & 4.6 & 3.9 & 6.2 \\
+\texttt{xcit\_small\_24\_p16\_224.fb\_dist\_in1k} & $-$0.24 & 4.6 & 5.3 & 5.5 \\
+\texttt{vit\_base\_mci\_224.apple\_mclip2\_dfndr2b} & 0.78 & 4.7 & 6.8 & 5.9 \\
+\texttt{vit\_relpos\_medium\_patch16\_cls\_224.sw\_in1k} & 0.51 & 4.7 & 4.9 & 7.1 \\
+\texttt{xcit\_large\_24\_p8\_224.fb\_in1k} & $-$0.12 & 4.8 & 4.2 & 5.0 \\
+\texttt{vit\_small\_patch16\_dinov3\_qkvb.lvd1689m} & $-$0.06 & 5.2 & 7.8 & 8.9 \\
+\texttt{vit\_base\_patch16\_224.augreg2\_in21k\_ft\_in1k} & $-$0.09 & 5.2 & 4.5 & 7.7 \\
+\texttt{beit3\_base\_patch16\_224.indomain\_pt} & 0.66 & 5.3 & 8.6 & 5.2 \\
+\texttt{vit\_base\_patch16\_clip\_224.laion2b\_ft\_in12k\_in1k} & 0.23 & 5.4 & 5.5 & 6.8 \\
+\texttt{flexivit\_base.patch30\_in21k} & $-$0.16 & 5.4 & 4.3 & 8.0 \\
+\texttt{flexivit\_large.600ep\_in1k} & 0.19 & 5.4 & 4.6 & 9.8 \\
+\texttt{vit\_little\_patch16\_reg1\_gap\_256.sbb\_in12k} & 0.16 & 5.5 & 5.9 & 7.6 \\
+\texttt{vit\_base\_patch16\_clip\_224.openai\_ft\_in12k} & 0.46 & 5.5 & 4.0 & 6.3 \\
+\texttt{vit\_base\_patch16\_siglip\_256.webli} & 0.39 & 5.5 & 6.8 & 7.1 \\
+\texttt{deit3\_large\_patch16\_224.fb\_in22k\_ft\_in1k} & 0.53 & 5.6 & 5.7 & 6.8 \\
+\texttt{vit\_base\_patch16\_siglip\_256.webli\_i18n} & 0.42 & 5.6 & 7.2 & 7.5 \\
+\texttt{vit\_large\_patch14\_clip\_224.laion400m\_e32} & 0.59 & 5.6 & 4.8 & 7.4 \\
+\texttt{flexivit\_small.600ep\_in1k} & $-$0.14 & 5.7 & 6.1 & 7.7 \\
+\texttt{flexivit\_large.300ep\_in1k} & 0.25 & 5.7 & 4.6 & 9.9 \\
+\texttt{vit\_dpwee\_patch16\_reg1\_gap\_256.sbb\_in1k} & $-$0.35 & 5.7 & 10.7 & 8.4 \\
+\texttt{vit\_mediumd\_patch16\_reg4\_gap\_256.sbb\_in12k} & 0.26 & 5.9 & 5.7 & 8.1 \\
+\texttt{vit\_relpos\_base\_patch32\_plus\_rpn\_256.sw\_in1k} & $-$0.35 & 5.9 & 6.1 & 8.7 \\
+\texttt{vit\_betwixt\_patch16\_reg4\_gap\_256.sbb2\_e200\_in12k\_ft\_in1k} & 0.28 & 6.1 & 4.0 & 7.4 \\
+\texttt{vit\_base\_patch16\_clip\_quickgelu\_224.metaclip\_400m} & 0.32 & 6.1 & 6.0 & 6.9 \\
+\texttt{aimv2\_large\_patch14\_336.apple\_pt\_dist} & 0.56 & 6.2 & 8.1 & 7.9 \\
+\texttt{vit\_mediumd\_patch16\_reg4\_gap\_256.sbb2\_e200\_in12k\_ft\_in1k} & 0.03 & 6.2 & 4.4 & 8.6 \\
+\texttt{xcit\_nano\_12\_p8\_224.fb\_in1k} & 0.24 & 6.4 & 15.8 & 7.3 \\
+\texttt{vit\_large\_patch32\_384.orig\_in21k\_ft\_in1k} & 0.26 & 6.6 & 6.8 & 8.7 \\
+\texttt{vit\_mediumd\_patch16\_rope\_reg1\_gap\_256.sbb\_in1k} & $-$0.20 & 6.7 & 5.3 & 10.3 \\
+\texttt{vit\_large\_patch14\_clip\_224.openai\_ft\_in12k\_in1k} & 0.50 & 6.9 & 5.7 & 8.0 \\
+\texttt{vit\_dpwee\_patch16\_reg1\_gap\_256.sbb\_nadamuon\_in1k} & $-$0.11 & 6.9 & 10.8 & 10.4 \\
+\texttt{eva02\_large\_patch14\_224.mim\_in22k} & 0.62 & 7.4 & 9.8 & 9.3 \\
+\texttt{vit\_large\_patch16\_dinov3.sat493m} & 0.55 & 7.5 & 7.5 & 6.8 \\
+\texttt{eva02\_tiny\_patch14\_336.mim\_in22k\_ft\_in1k} & 0.34 & 7.6 & 12.9 & 8.6 \\
+\texttt{cait\_xxs36\_384.fb\_dist\_in1k} & $-$1.38 & 9.7 & 10.0 & 24.1 \\
+\texttt{beit3\_large\_patch16\_224.in22k\_ft\_in1k} & 0.80 & 9.8 & 6.9 & 8.9 \\
+\texttt{cait\_m36\_384.fb\_dist\_in1k} & $-$1.08 & 9.9 & 7.6 & 16.6 \\
+\texttt{beit3\_large\_patch16\_224.indomain\_in22k\_ft\_in1k} & 0.83 & 10.0 & 6.8 & 9.0 \\
+\addlinespace
+\multicolumn{5}{@{}l}{測定の前に一覧を固定した18個}\\
+\texttt{xcit\_large\_24\_p16\_224.fb\_in1k} & 0.04 & 4.2 & 3.7 & 4.8 \\
+\texttt{tnt\_s\_patch16\_224.in1k} & 0.60 & 4.4 & 6.3 & 5.1 \\
+\texttt{vit\_relpos\_medium\_patch16\_rpn\_224.sw\_in1k} & $-$0.30 & 4.7 & 5.2 & 8.5 \\
+\texttt{vit\_base\_patch16\_lingbot.robbyant} & 0.17 & 5.0 & 6.9 & 6.6 \\
+\texttt{vit\_pe\_lang\_large\_patch14\_448.fb} & 0.13 & 5.2 & 7.2 & 8.5 \\
+\texttt{vit\_small\_patch16\_lingbot.robbyant} & $-$0.02 & 5.5 & 7.8 & 7.7 \\
+\texttt{vit\_large\_patch14\_reg1\_tipsv2.webli} & 0.53 & 5.7 & 6.4 & 7.5 \\
+\texttt{xcit\_nano\_12\_p16\_224.fb\_in1k} & 0.52 & 5.9 & 15.7 & 6.0 \\
+\texttt{vit\_large\_patch16\_224.orig\_in21k} & 0.81 & 5.9 & 6.6 & 7.8 \\
+\texttt{vit\_pe\_core\_large\_patch14\_336.fb} & 0.12 & 5.9 & 7.3 & 7.2 \\
+\texttt{vit\_so400m\_patch16\_radio\_v4.c\_radio} & 0.56 & 5.9 & 8.5 & 7.1 \\
+\texttt{beit3\_large\_patch16\_224.pt} & 1.03 & 6.0 & 8.8 & 6.4 \\
+\texttt{vit\_large\_patch16\_lingbot.robbyant} & 0.27 & 6.1 & 8.4 & 9.9 \\
+\texttt{vit\_base\_patch16\_rope\_reg1\_gap\_256.sbb\_in1k} & $-$0.08 & 6.3 & 4.3 & 8.1 \\
+\texttt{vit\_intern300m\_patch14\_448.ogvl\_2pt5} & 0.27 & 6.7 & 5.6 & 8.3 \\
+\texttt{eva\_large\_patch14\_196.in22k\_ft\_in1k} & 0.49 & 7.5 & 6.8 & 8.9 \\
+\texttt{vit\_large\_patch16\_radio\_v3.c\_radio} & 0.23 & 8.2 & 8.4 & 11.4 \\
+\texttt{eva02\_large\_patch14\_clip\_224.merged2b} & 1.15 & 8.7 & 11.7 & 9.7 \\
+\bottomrule
+\end{tabular}

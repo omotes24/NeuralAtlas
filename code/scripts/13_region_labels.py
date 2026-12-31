@@ -1,4 +1,4 @@
-"""The pictures and the right answers of the tasks of small regions (Appendix F and G):   python scripts/13_region_labels.py ade | coco | sun | vos | classes
+"""The pictures and the right answers of the tasks of small regions (Appendix E and M.2):   python scripts/13_region_labels.py ade | coco | sun | vos | classes
 
 ade      reads   data/ade/*.parquet (as scripts/1_images.py)
          writes  data/regions/ade_names.npy, ade_parts.npy, ade_objects.npy: the name, the name of the part and the number of the object at every pixel, 0 for none
