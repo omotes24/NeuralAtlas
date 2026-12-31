@@ -1,4 +1,4 @@
-\begin{thebibliography}{39}
+\begin{thebibliography}{41}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -63,6 +63,17 @@ Simon Kornblith, Mohammad Norouzi, Honglak Lee, and Geoffrey Hinton.
 Minyoung Huh, Brian Cheung, Tongzhou Wang, and Phillip Isola.
 \newblock Position: The {Platonic} representation hypothesis.
 \newblock In \emph{ICML}, 2024.
+
+\bibitem[Mahaut and Baroni(2026)]{mahaut2026similarity}
+Mat{\'e}o Mahaut and Marco Baroni.
+\newblock Similarity of processing steps in vision model representations.
+\newblock \emph{arXiv preprint arXiv:2601.21621}, 2026.
+
+\bibitem[Yosinski et~al.(2014)Yosinski, Clune, Bengio, and
+  Lipson]{yosinski2014transferable}
+Jason Yosinski, Jeff Clune, Yoshua Bengio, and Hod Lipson.
+\newblock How transferable are features in deep neural networks?
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2014.
 
 \bibitem[Simon et~al.(2026)Simon, Kunin, Atanasov, Boix-Adser{\`a}, Bordelon,
   Cohen, Ghosh, Guth, Jacot, Kamb, Karkada, Michaud, Ottlik, and

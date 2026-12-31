@@ -9,7 +9,7 @@
 
 \para{小領域の課題における最後のブロック.} 深度推定と面の向きの推定では, 再構築は最後のブロックに集中した. 最後のブロックを除くと, $\rho$ の平均は深度推定で\depMean から\depNoLast に, 面の向きの推定で\norMean から\norNoLast に上昇した. DINOv3 で\colThree であった色の $\rho$ も\colThreeNoLast に上昇した. CLIP のように損失がクラストークンだけを読むトランスフォーマーでは, 最後のブロックが出力する小領域のトークンは損失に影響しない. このトークンの成分の価値は0であり, \ref{sec:why}章の理論は最後のブロックでの変化を制約しない. 一方, DINOv2 と DINOv3 の損失は小領域のトークンも読むので, この説明はこれらのネットワークには当てはまらない.
 
-\para{画素を予測する学習.} 画素を予測する学習では, 層が共通の経路を後戻りする. ImageGPT~\cite{chen2020igpt}は画素を逐次的に予測する. 規模の異なる3個の ImageGPT の後戻りは\pixBackS, \pixBackM, \pixBackL であった(図\ref{fig:glance}(b)). 後戻りは色の可分性の再構築として現れ, 色の $\rho$ は\igptColS, \igptColM, \igptColL であった(図\ref{fig:all}(b)). 色以外の分類の $\rho$ は\igptOther 以上であった. 画素を予測するネットワークは, 入力として受け取った色を一度弱め, 出力として返す色を後の層で再び強めると考えられる. そのため, 本研究は画素の予測または復元だけを目的に学習したネットワークを対象外とする.
+\para{画素を予測する学習.} 画素を予測する学習では, 層が共通の経路を後戻りする. ImageGPT~\cite{chen2020igpt}は画素を逐次的に予測する. 規模の異なる3個の ImageGPT の後戻りは\pixBackS, \pixBackM, \pixBackL であった(図\ref{fig:glance}(b)). 後戻りは色の可分性の再構築として現れ, 色の $\rho$ は\igptColS, \igptColM, \igptColL であった(図\ref{fig:all}(b)). 色以外の分類の $\rho$ は\igptOther 以上であった. 画素を予測するネットワークは, 入力として受け取った色を一度弱め, 出力として返す色を後の層で再び強めると考えられる. そのため, 本研究は画素の予測または復元だけを目的に学習したネットワークを対象外とする. 一方, 経由点の法則のもとでは ImageGPT は例外ではない. 3個の ImageGPT の層も, 自身の最初の層, 経由点, 自身の最後の層を結ぶ2本の直線の上を前へ進み, 後戻りは直線の全長の\wpPixBack\%以下である(\ref{sec:waypoint}節).
 
 学習の目的を替えると再構築は消失した. ConvNeXt V2~\cite{woo2023convnextv2}の色の $\rho$ は, マスク画像の復元で学習した重みで\fcmaeCol, その重みを物体分類で追加学習した重みで\fcmaeAfter であった(図\ref{fig:goal}).
 \begin{figure}[t]

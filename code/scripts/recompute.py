@@ -76,7 +76,7 @@ show("COCO", seen, depths, of_coco, half_of_pairs(e))
 moved = []
 for n in NEW:  # the places that ADE20K gives, for the pairs of COCO
     points = of_coco(n).at(way(n).locate(every[n].mean(0))[1])
-    moved.append(error(seen[n], ((seen[n].mean(0) - points) @ w_).mean() + points, w_))
+    moved.append(error(of_coco(n).own(seen[n], way(n).locate(every[n].mean(0))[1]), ((seen[n].mean(0) - points) @ w_).mean() + points, w_))
 print(f"  COCO, with the places from ADE20K: {100 * np.mean(moved):.1f}")
 more, names = read("ade_other")
 more = {n: more(n) for n in names if n != "ends"}
@@ -102,7 +102,8 @@ for shown in sorted(set(AMOUNT.values())):
     for n in nets:
         v = amount(f"names|{n}")
         m = v.mean(0)
-        carried.append([error(v, ((m - p) @ w_names).mean() + p, w_names) for p in (segments.at(even), segments.at(places[n]), segments.locate(m)[2])])
+        u = segments.own(v, places[n])
+        carried.append([error(u, ((m - p) @ w_names).mean() + p, w_names) for p in (segments.at(even), segments.at(places[n]), segments.locate(m)[2])])
     print(f"  {shown / 1e6:7,.1f} million pairs, {len(nets)} networks   place of the last layer {np.mean([p[-1] for p in places.values()]):.2f}   " + "  ".join(f"{k} {100 * np.mean([s[k] for s in said]):.1f}" for k in ("level", "depth", "law")) + "   segmentation: depth {:.1f}  place {:.1f}  its own place {:.1f}".format(*100 * np.mean(carried, 0)) + f"   rho {np.mean([ratio(grown[n], sets, weight)['rho'] for n in nets]):.2f}", flush=True)
 
 print("Table 4   the unimodality ratio (predicted: 1)")
@@ -128,7 +129,8 @@ for t, text in REGIONS.items():
         x, w = {n: depth(BLOCKS.get(n, 12)) for n in v}, np.full(pairs, 1 / pairs)
         of, missed = ways(v, x, w), []
         for n, q in v.items():
-            missed.append([error(q, (q.mean(0) - p).mean() + p, w) for p in (of(n).at(x[n]), of(n).at(place[n]))])
+            u = of(n).own(q, place[n])
+            missed.append([error(u, (q.mean(0) - p).mean() + p, w) for p in (of(n).at(x[n]), of(n).at(place[n]))])
     r = np.array([one_task(q) for q in v.values()])
     print(f"  {text:26s} rho mean {r.mean():.2f}  least {r.min():.2f}  within 0.05: {(abs(r - 1) <= 0.05).sum()}/{len(r)}" + ("   depth {:.1f}  place {:.1f}".format(*100 * np.mean(missed, 0)) if pairs else ""), flush=True)
 
@@ -161,6 +163,8 @@ print(f"  detection: the layer is foretold from the relative depth of the best l
 
 print("Section 6   why the way is common")
 whole = Way(list(every.values()), list(depths.values()), weight)
+alone = {n: way(n).own(v, way(n).locate(v.mean(0))[1]) for n, v in every.items()}  # without the difference between the two halves of the images that all networks share;  the mean of the halves stays as it is
+alone_coco = {n: of_coco(n).own(v, of_coco(n).locate(v.mean(0))[1]) for n, v in seen.items()}
 
 
 def by_layer(name, v, of, weight, halves):
@@ -169,8 +173,8 @@ def by_layer(name, v, of, weight, halves):
     print(f"  {name}: a shared quantity for every layer, and a place on   the common way {100 * np.mean([r['curve'] for r in said]):.1f},  the straight line {100 * np.mean([r['line'] for r in said]):.1f},  no place {100 * np.mean([r['level'] for r in said]):.1f}", flush=True)
 
 
-by_layer("ADE20K", every, way, weight, halves)
-by_layer("COCO  ", seen, of_coco, w_, half_of_pairs(e))
+by_layer("ADE20K", alone, way, weight, halves)
+by_layer("COCO  ", alone_coco, of_coco, w_, half_of_pairs(e))
 middle = unshared(whole.values, weight)
 size = np.linalg.svd((middle - middle.mean(0)) * np.sqrt(weight), compute_uv=False) ** 2
 along = direction(whole.values, weight)
@@ -188,7 +192,7 @@ print("  two ends from images and names;  correlation with the ends of the commo
 for text, (a, b, shared) in {"calculated way": (start, end, True), "without the shared quantity": (start, end, False), "names dealt out at random": (start, dealt, True)}.items():
     given = Way.given(way_between(a, b, weight, shared), weight)
     missed, steps = [], []
-    for v in every.values():
+    for v in alone.values():
         for x, y in (halves, halves[::-1]):
             level_, _, points = given.locate(v.mean(0), x)
             missed.append(error(v, level_ + points, y))
@@ -198,7 +202,7 @@ first_, last_ = whole.values[0], whole.values[-1]
 shift = lambda a, b: a - a @ weight + b @ weight  # the measured level stays, so that only the pattern of the pairs is calculated
 for text, (a, b) in {"both ends measured": (first_, last_), "only the start measured": (first_, shift(end, last_)), "only the end measured": (shift(start, first_), last_)}.items():
     given, missed = Way.given(way_between(a, b, weight), weight), []
-    for v in every.values():
+    for v in alone.values():
         for x, y in (halves, halves[::-1]):
             level_, _, points = given.locate(v.mean(0), x)
             missed.append(error(v, level_ + points, y))
@@ -208,7 +212,7 @@ whole_coco, half_coco = Way(list(seen.values()), [depths[n] for n in seen], w_),
 for text, (a, b) in {"COCO, calculated way": ("start|768", "end|768"), "COCO, names at random": ("start|768", "dealt|768"), "COCO, both ends measured": (None, None)}.items():
     a, b = (said_coco(a), said_coco(b)) if a else (whole_coco.values[0], whole_coco.values[-1])
     given, missed, steps = Way.given(way_between(a, b, w_), w_), [], []
-    for v in seen.values():
+    for v in alone_coco.values():
         for x, y in (half_coco, half_coco[::-1]):
             level_, _, points = given.locate(v.mean(0), x)
             missed.append(error(v, level_ + points, y))
@@ -226,19 +230,19 @@ print("  the same with a transformer:  " + "  ".join(f"{k} {cosine(direction(ask
 swapped = [np.mean(r["exchange"]) / np.mean((np.array(r["left_out"])[1:] + np.array(r["left_out"])[:-1]) / 2) for r in other["exchange"].values()]
 print(f"  neighbouring blocks change places: {min(swapped):.1f} to {max(swapped):.1f} times the change when one block is left out ({len(swapped)} networks)")
 
-print("Table 7   the value of a component in public transformers: layers with a value above zero / within two standard errors of zero / below zero")
+print("Table 8   the value of a component in public transformers: layers with a value above zero / within two standard errors of zero / below zero")
 value, _ = read("value")
 for text, networks in (("transformers that give the 1,000 names", NAMED), ("pairs of images and texts", AMOUNT)):
     v, s = np.concatenate([value(n)[..., 0].sum(1) for n in networks]), np.concatenate([np.sqrt((value(n)[..., 1] ** 2).sum(1)) for n in networks])
     print(f"  {text:44s} networks {len(networks)}, layers {len(v)}   " + "   ".join(f"{part} {(v[:, i] > 2 * s[:, i]).sum()} / {(abs(v[:, i]) <= 2 * s[:, i]).sum()} / {(v[:, i] < -2 * s[:, i]).sum()}" for i, part in enumerate(("names", "colour", "texture", "layout", "outline"))))
 
-print("Table 8   the interventions      back     all  places colour texture layout outline   right answers (%): objects, colour      (t_both, t_cut6: a transformer, Appendix P)")
+print("Table 9   the interventions      back     all  places colour texture layout outline   right answers (%): objects, colour      (t_both, t_cut6: a transformer, Appendix Q)")
 for k in ("both", "cut6", "cut9", "release6", "release9", "keep6", "small6", "small9", "small6_fixed", "small9_fixed", "t_both", "t_cut6"):
     all_, alone = rho(trained(k), ends)
     right = other["right"].get(k)
     print(f"  {k:28s} {back(whole.locate(trained(k).mean(0))[1]):6.2f}   {all_:5.2f}   " + "   ".join(f"{q:.2f}" for q in alone) + (f"     {100 * right[0]:.1f}  {100 * right[1]:.1f}" if right else ""), flush=True)
 
-print("Table 9, Appendix P   public transformers that went on learning with the colour task;  places on the line between the two ends of the way, measured from the first layer")
+print("Table 10, Appendix Q   public transformers that went on learning with the colour task;  places on the line between the two ends of the way, measured from the first layer")
 went, names = read("go_on")
 for key in dict.fromkeys(k.rsplit("|", 1)[0] for k in names):
     net, run = key.split("|")
@@ -257,7 +261,7 @@ for key in dict.fromkeys(k.rsplit("|", 1)[0] for k in names):
     right = went(f"{key}|right")
     print(f"  {net:26s} {run:22s} {text:78s} step back {100 * back(now):4.1f} %   rho of colour {rho(after, ends)[1][1]:.2f}, with the class token {both}   right answers {100 * right[0]:.1f}  {100 * right[1]:.1f}", flush=True)
 
-print("Table 10   the search for the best layer stops at the first significant decline")
+print("Table 11   the search for the best layer stops at the first significant decline")
 kept_time = {n: v / v[-1] for n, v in np.load(f"{R}/speed.npz").items()}
 images = {t: int(tasks(f"images|{t}")[0]) for t in TASKS}
 first = ELEVEN + DEEP + LARGE  # the layer is also foretold from the best layers of these networks, as far as they are of another family
@@ -277,7 +281,7 @@ for text, networks in (("11 networks, on which the test was chosen", ELEVEN), ("
     rate, kept, seconds = 100 * np.mean(told, 0)
     print(f"  {'':42s} no layer evaluated, the layer foretold from other networks: {rate:.1f} %, kept {kept:.0f} % of the layers, {seconds:.0f} % of the time")
 
-print("Appendix Q   the place or the relative depth of the layers: the layer without any evaluation, and the rate of right answers of all layers up to one level")
+print("Appendix R   the place or the relative depth of the layers: the layer without any evaluation, and the rate of right answers of all layers up to one level")
 X, probed = np.linspace(0, 1, 201), {n: tasks(f"probe|{n}|{TASKS[0]}").shape[0] for n in first + LATER}
 at_layer = lambda n, s: np.interp(np.arange(probed[n]), np.unique(np.linspace(0, probed[n] - 1, min(14, probed[n])).round().astype(int)), s)
 along_way = {
@@ -323,12 +327,12 @@ for t in ("depth", "normal"):
 c = np.array([v["quarters"] for v in other["convolution"].values() if v["group"] == "main"])
 print(f"  {len(c)} networks with convolutions: median {np.median(c):.2f}, {(abs(c - 1) <= 0.05).sum()} between 0.95 and 1.05, least {c.min():.2f}")
 
-print("Table 14   tasks of small regions in all transformers: rho as it was measured (results/regions_all.json)")
+print("Table 15   tasks of small regions in all transformers: rho as it was measured (results/regions_all.json)")
 for t, r in json.load(open(f"{R}/regions_all.json")).items():
     both = [[v for n, v in r.items() if ("mixer" in n or "resmlp" in n) == q] for q in (False, True)]
     print(f"  {REGIONS[t]:26s}" + "".join(f" {text}: {len(v):2d} networks, mean {np.mean(v):.2f}, least {min(v):.2f}, within 0.05 {100 * np.mean(abs(np.array(v) - 1) <= 0.05):3.0f} %   " for text, v in zip(("attention", "MLP"), both) if v))
 
-print("Table 15   transformers that were trained for other tasks: rho of the five classifications, rho of segmentation, step back")
+print("Table 16   transformers that were trained for other tasks: rho of the five classifications, rho of segmentation, step back")
 looks, names = read("other_training")
 for n, task in OTHER.items():
     if f"looks|{n}" in names:

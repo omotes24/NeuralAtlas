@@ -1,6 +1,6 @@
 """The names of the public networks (in timm) and of the tasks (Appendix D, E, F and H)."""
 
-NEW = (  # the 48 transformers of Tables 2, 3 and 8; six of them (Mixer, gMixer, ResMLP) mix the positions with an MLP
+NEW = (  # the 48 transformers of Tables 2, 4 and 12; six of them (Mixer, gMixer, ResMLP) mix the positions with an MLP
     "vit_base_patch16_224.orig_in21k",
     "vit_large_patch16_224.augreg_in21k",
     "vit_base_patch32_224.augreg_in21k",
@@ -51,7 +51,7 @@ NEW = (  # the 48 transformers of Tables 2, 3 and 8; six of them (Mixer, gMixer,
     "vit_base_patch16_siglip_gap_224.webli",
 )
 
-BIG = (  # the 13 transformers of Tables 2, 3 and 9 with 0.4 to 6.7 billion parameters
+BIG = (  # the 13 transformers of Tables 2, 4 and 13 with 0.4 to 6.7 billion parameters
     "vit_so400m_patch14_siglip_224.webli",
     "deit3_huge_patch14_224.fb_in22k_ft_in1k",
     "vit_huge_patch14_clip_224.dfn5b",
@@ -148,7 +148,7 @@ REGIONS = {  # the tasks of small regions (Table 5, Appendix F)
     "track": "tracking",
 }
 
-OTHER = {  # transformers that were trained for another task than image classification, by their names in the library transformers (Table 15, Appendix H)
+OTHER = {  # transformers that were trained for another task than image classification, by their names in the library transformers (Table 16, Appendix H)
     "hustvl/yolos-small": "detection",
     "hustvl/yolos-base": "detection",
     "google/owlvit-base-patch16": "detection",
@@ -231,7 +231,7 @@ AMOUNT = {  # one build (ViT-B) and one objective (pairs of images and texts): t
     "CLIP-ViT-B-16-DataComp.XL-s13B-b90K": 12.8e9,
 }
 
-NAMED = (  # all of the 61 that give the 1,000 names of ImageNet (Section 6.4)
+NAMED = (  # all of the 61 that give the 1,000 names of ImageNet (Section 6.5)
     "cait_xxs24_224.fb_dist_in1k",
     "cait_xxs36_224.fb_dist_in1k",
     "convit_base.fb_in1k",

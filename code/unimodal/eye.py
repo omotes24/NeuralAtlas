@@ -1,4 +1,4 @@
-"""Responses of fixed filters to an image (Section 6.3, Appendix K).  Nothing is learned and nothing is fitted."""
+"""Responses of fixed filters to an image (Section 6.4, Appendix L).  Nothing is learned and nothing is fitted."""
 
 import math
 

@@ -1,8 +1,8 @@
-"""Why the way is common (Section 6, Appendix J.2 and K).
+"""Why the way is common (Section 6, Appendix J.2 and L).
 
 In a linear residual network every block multiplies a component by the same factor (Theorem 2).  With s = layer / number of layers, every pair i of classes then follows
 
-    ln d'_i(s)  =  (1 - s) ln d'_i(0) + s ln d'_i(1) + common(s)        (Equation 18)
+    ln d'_i(s)  =  (1 - s) ln d'_i(0) + s ln d'_i(1) + common(s)        (Equation 19)
 
 Apart from a quantity that all pairs share, the way is the straight line between its two ends."""
 
@@ -38,7 +38,7 @@ def foretell_by_layer(v, curve, line, halves):
 
 
 def way_between(start, end, weight, shared=True):
-    """Equation 18 between two ends, at 401 places from 0 to 1.  The ratios of the shares are taken as log-normal:  common(s) = s (1 - s) * variance of end - start over the pairs"""
+    """Equation 19 between two ends, at 401 places from 0 to 1.  The ratios of the shares are taken as log-normal:  common(s) = s (1 - s) * variance of end - start over the pairs"""
     s, d = np.linspace(0, 1, 401)[:, None], unshared(end - start, weight)
     return (1 - s) * start + s * end + shared * ((d**2) @ weight) * s * (1 - s)
 

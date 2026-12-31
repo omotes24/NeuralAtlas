@@ -1,0 +1,13 @@
+% written by a script from the measured values
+\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{ADE20K} & \multicolumn{2}{c}{COCO} & ADE20K\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(l){7-7}
+予測に用いる状態 & \two{対象の}{61個} & \two{新しい}{36個} & \two{他の課題}{18個} & \two{対象の}{48個} & \two{新しい}{17個} & \two{ImageGPT}{3個}\\
+\midrule
+最初の層, 最後の層(1本の直線) & 10.1 & 8.4 & 10.8 & 10.8 & 10.6 & 13.7 \\
+共通の経路の全体(単峰則) & 7.6 & 7.0 & 7.9 & 7.3 & 6.6 & 12.4 \\
+共通の経路の全体, 最初の層, 最後の層 & 6.3 & 6.0 & 6.2 & 7.1 & 6.9 & 10.0 \\
+\textbf{経由点, 最初の層, 最後の層(経由点の法則)} & \textbf{6.0} & \textbf{5.4} & \textbf{5.9} & \textbf{6.2} & \textbf{5.9} & \textbf{6.0} \\
+\bottomrule
+\end{tabular}

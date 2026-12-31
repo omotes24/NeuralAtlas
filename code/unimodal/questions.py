@@ -1,4 +1,4 @@
-"""One network, the same images, and different questions (Section 6.3, Appendix L).
+"""One network, the same images, and different questions (Section 6.4, Appendix M).
 
 names           the class of the image, one of 1,000
 mixed_100       the 1,000 classes are thrown into 100 groups at random

@@ -1,4 +1,4 @@
-"""Both ends of the common way, calculated from images and names without any trained network (Section 6.3, Appendix K)
+"""Both ends of the common way, calculated from images and names without any trained network (Section 6.4, Appendix L)
 
 python scripts/17_two_ends.py features [coco]      reads   data/ade.npy, data/ade_names.npy (scripts/1_images.py ade;  scripts/1_images.py names), or those of COCO
                                                    writes  data/ends_features.npy (8.8 GB), data/ends_things.npz

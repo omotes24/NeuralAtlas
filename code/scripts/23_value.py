@@ -1,4 +1,4 @@
-"""The value of a component in every layer of public transformers (Section 6.4, Table 7, Appendix P)
+"""The value of a component in every layer of public transformers (Section 6.5, Table 8, Appendix Q)
 
 python scripts/23_value.py images              20 images of each of the 1,000 names from the validation part of ImageNet (Hugging Face: evanarlian/imagenet_1k_resized_256)
 python scripts/23_value.py names [networks]    the 19 of the 61 transformers that give the 1,000 names;  loss: cross-entropy of their own output

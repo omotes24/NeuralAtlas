@@ -1,4 +1,4 @@
-"""Where the colours are in a transformer that went on learning (Appendix P):   python scripts/24_class_token.py --net <network in timm> [--state nets/<out>.pt of scripts/22_go_on.py] --out <name>
+"""Where the colours are in a transformer that went on learning (Appendix Q):   python scripts/24_class_token.py --net <network in timm> [--state nets/<out>.pt of scripts/22_go_on.py] --out <name>
 
 writes  tables/class_token.npz: <name>|positions, <name>|class, <name>|both = ln d' [2 halves, 12 layers, pairs of classes of ADE20K] from the mean of the position tokens, from the class token, from both together;  ends
         with --state also <name>|value = [layers, tokens (positions, class), loss (object task, colour task), (value of the mean colour, standard error)] on images that were not learned

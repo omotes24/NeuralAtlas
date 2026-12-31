@@ -42,6 +42,7 @@ class Way:
     def __init__(self, v, depths, weight):
         rows = [read_at(q.mean(0), x, DEPTHS) for q, x in zip(v, depths)]
         self.weight, self.values = weight, np.mean([r - (r @ weight).mean() for r in rows], 0)
+        self.shared = np.mean([read_at((q[0] - q[1]) / 2, x, DEPTHS) for q, x in zip(v, depths)], 0)
         self.fine = np.linspace(0, 1, 401)
         self.curve, self.mean = self.at(self.fine), self.values.mean(0)
 
@@ -57,6 +58,14 @@ class Way:
     def at(self, x):
         return PchipInterpolator(DEPTHS, self.values, axis=0)(x)
 
+    def own(self, v, places):
+        """ln d' [2 halves of the pictures, layers, pairs] of a network without the difference between the halves that all networks share
+
+        All networks were measured with the same pictures, so a part of the sampling error is common to all of them, and it is in the way as well.
+        The errors of a foretelling (function error) would come out too small if it stayed in the network."""
+        d = read_at(self.shared, DEPTHS, places)
+        return np.stack([v[0] - d, v[1] + d])
+
     def locate(self, v, weight=None, steps=30):
         """v: ln d' [layers, pairs] of a network  ->  its level, the places of its layers, the points of the way at these places"""
         w = self.weight if weight is None else weight
@@ -70,11 +79,12 @@ class Way:
         """level and places are taken from one half of the pairs, the other half is foretold, and the other way round
         ->  dict of errors (square roots of mean squares of ln d', without the noise of the measurement):  law,  depth: the relative depth in place of s,  level: no place at all,  noise"""
         m, out = v.mean(0), []
+        u = self.own(v, self.locate(m)[1])
         for a, b in (halves, halves[::-1]):
             level, _, points = self.locate(m, a)
             by_depth = self.at(depths)
             said = (level + points, ((m - by_depth) @ a).mean() + by_depth, ((m - self.mean) @ a).mean() + self.mean)
-            out.append([error(v, p, b) for p in said] + [np.sqrt((((v[0] - v[1]) ** 2 / 4) @ b).mean())])
+            out.append([error(u, p, b) for p in said] + [np.sqrt((((v[0] - v[1]) ** 2 / 4) @ b).mean())])
         return dict(zip(("law", "depth", "level", "noise"), np.mean(out, 0)))
 
 

@@ -1,4 +1,4 @@
-"""The same network sees the same 100,000 images in the same way, and only the question is changed (Section 6.3, Figure 7d, Table 17, Appendix L)
+"""The same network sees the same 100,000 images in the same way, and only the question is changed (Section 6.4, Figure 7d, Table 19, Appendix M)
 
 python scripts/18_questions.py images <folder with one folder of JPEG files for each of the 1,000 classes of ImageNet>
                                                     writes  data/questions/{x, names, meaning_10, meaning_1000, meaning_10000, looks_1000, teacher}.npy
