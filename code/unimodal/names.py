@@ -257,6 +257,7 @@ GO_ON = {  # these go on learning with the colour task (Section 7.5)
     "ViT-S/32": "vit_small_patch32_224.augreg_in21k",
     "ViT-Ti/16": "vit_tiny_patch16_224.augreg_in21k",
     "DeiT-Ti/16": "deit_tiny_patch16_224.fb_in1k",
+    "CLIP ViT-B/32": "vit_base_patch32_clip_224.laion2b",
 }
 
 SETS = dict(new=NEW, big=BIG, eleven=ELEVEN, deep=DEEP, large=LARGE, later=LATER, amount=tuple(AMOUNT))

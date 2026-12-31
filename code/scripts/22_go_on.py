@@ -7,8 +7,8 @@ python scripts/22_go_on.py --net vit_tiny_patch16_224.augreg_in21k --out vit_ti_
 reads   data/imagenet (scripts/5_imagenet.py), data/ade.npy, data/ade_labels.npz (scripts/1_images.py)
 writes  nets/<out>.pt;  tables/go_on.npz: <out>|<share of the training> = ln d' [2 halves, 12 layers, pairs of classes], <out>|<share>|right = shares of right answers of the object task and of the colour task on images that were not learned, ends
 
-The images have 128 pixels, those of ADE20K are brought to 128 pixels as well;  both are enlarged to the 224 pixels of the network (in the paper: ViT-Ti/16 and DeiT-Ti/16;  ViT-S/32 saw images of 256 pixels).
-The learning rate follows the rule of DeiT, 5e-4 for 512 images in a batch."""
+The images have 128 pixels, those of ADE20K are brought to 128 pixels as well;  both are enlarged to the 224 pixels of the network (in the paper: ViT-Ti/16 and DeiT-Ti/16;  ViT-S/32 and CLIP ViT-B/32 saw images of 256 pixels).
+The learning rate follows the rule of DeiT, 5e-4 for 512 images in a batch;  for CLIP ViT-B/32 (vit_base_patch32_clip_224.laion2b): --rate 3e-5."""
 
 import argparse
 import os

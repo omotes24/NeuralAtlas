@@ -10,7 +10,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, f"{HERE}/..")
-from unimodal.names import AMOUNT, BIG, NEW
+from unimodal.names import AMOUNT, BIG, ELEVEN, NEW, REGIONS, TASKS
 from unimodal.ratio import classifications, only, ratio
 from unimodal.universal import family, half_of_pairs
 from unimodal.waypoint import Common, apart, distance, foretell, law, near_level, on_way, passes, said_layers
@@ -102,3 +102,29 @@ def at_depths(v, common, depths):
 
 for depths in ((0.1,), (0.2,), (0.3,), (0.4,), (0.5,), (0.6,), (0.8,), (0.15, 0.45)):
     print(f"  {', '.join(map(str, depths)):12s} {100 * np.mean([at_depths(v, of(n), depths) for n, v in every.items()]):.1f}   new networks {100 * np.mean([at_depths(v, of(n), depths) for n, v in later.items()]):.1f}", flush=True)
+
+print("Appendix   one task at a time (error in per cent of d'):  the waypoint is the state of the common way of the task at the depth 0.3")
+(tasks, _), (regions, measured) = read("tasks"), read("regions")
+
+
+def one_task(v):
+    """v: {network: ln d'} for one task  ->  mean errors of the waypoint law, the single-peak law, one line, the common way moved to both ends"""
+    sizes = [q.shape[2] for q in v.values()]
+    pairs = max(set(sizes), key=lambda k: (sizes.count(k), k))
+    v = {n: q for n, q in v.items() if q.shape[2] == pairs}
+    first = np.zeros(pairs, bool)
+    first[np.random.default_rng(0).permutation(pairs)[: pairs // 2]] = True
+    ways = Ways(v, np.full(pairs, 1 / pairs))
+    said = [foretell(q, ways(n), ways(n).state(DEPTH), (first / first.sum(), ~first / (~first).sum())) for n, q in v.items()]
+    return [100 * np.mean([r[k] for r in said]) for k in ("law", "way", "line", "bent")]
+
+
+for title, groups in (
+    ("16 tasks of VTAB but one (one pair of classes)", {t: {n: tasks(f"pairs|{n}|{t}") for n in ELEVEN if (n, t) != ("vit_so400m_patch14_siglip_224.webli", "flowers")} for t in TASKS if t != "pcam"}),
+    ("13 tasks of small regions", {t: {n: regions(f"{t}|{n}") for n in ELEVEN if f"{t}|{n}" in measured} for t in REGIONS}),
+):
+    r = {t: one_task(v) for t, v in groups.items()}
+    for t, q in r.items():
+        print(f"     {t:32s} waypoint law {q[0]:.1f}   single-peak law {q[1]:.1f}   one line {q[2]:.1f}   common way moved to both ends {q[3]:.1f}", flush=True)
+    a = np.array(list(r.values()))
+    print(f"  {title}: mean {' '.join(f'{x:.1f}' for x in a.mean(0))};  the waypoint law is better than the single-peak law in {(a[:, 0] < a[:, 1]).sum()}, than one line in {(a[:, 0] < a[:, 2]).sum()} of {len(a)} tasks", flush=True)
